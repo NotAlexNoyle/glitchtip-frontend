@@ -44,9 +44,9 @@
   }
   <div class="table-container">
     <gt-loading-overlay i18n-label [loading]="loading()" label="Loading release files">
-      @if (fileListErrors()?.length) {
+      @if (errors()?.length) {
         <div class="table-empty-states">
-          @if (fileListErrors()?.length === 1) {
+          @if (errors()?.length === 1) {
             <h3 i18n class="body-text-strong">
               There was an error processing your request
             </h3>
@@ -56,7 +56,7 @@
             </h3>
           }
           <ul>
-            @for (error of fileListErrors(); track $index) {
+            @for (error of errors(); track $index) {
               <li>{{ error.msg || error }}</li>
             }
           </ul>
@@ -103,7 +103,7 @@
               @if (
                 initialLoadComplete() === true &&
                 loading() === false &&
-                !fileListErrors()?.length
+                !errors()?.length
               ) {
                 <gt-empty-state
                   icon="rocket_launch"
