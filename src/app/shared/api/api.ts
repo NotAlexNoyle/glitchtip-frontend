@@ -23,6 +23,21 @@ const csrfMiddleware: Middleware = {
   },
 };
 
+/**
+ * Where to send a user whose session ended while the app was open: the login
+ * page, with the current page as `next` so logging in returns them to it, the
+ * same as `loggedInGuard` does for a visitor who was never logged in.
+ */
+export function expiredSessionLoginUrl(
+  location: Pick<Location, "pathname" | "search" | "hash">,
+): string {
+  const next = location.pathname + location.search + location.hash;
+  if (next === "/") {
+    return "/login";
+  }
+  return `/login?${new URLSearchParams({ next })}`;
+}
+
 const authErrorResponseMiddleware: Middleware = {
   async onResponse({ response, schemaPath }) {
     if (schemaPath === "/_allauth/browser/v1/auth/session") {
@@ -38,7 +53,7 @@ const authErrorResponseMiddleware: Middleware = {
         body?.detail === "Authentication credentials were not provided."
       ) {
         localStorage.setItem("isAuthenticated", "false");
-        window.location.href = "/";
+        window.location.href = expiredSessionLoginUrl(window.location);
         return new Promise(() => {});
       }
     }
