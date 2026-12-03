@@ -29,14 +29,14 @@ The MCP server supports two ways to authenticate:
 
 Custom connectors are available on all Claude plans. Free plans are limited to one custom connector.
 
-1. Open **Customize → Connectors**, click **+ Add**, then **Add custom connector**.
-2. Enter a name and your MCP endpoint:
+1. Open **Customize → Connectors** (**Plugins** on some accounts), click **Add**, then **Add custom connector**.
+2. Enter your MCP endpoint and click **Continue**:
 
    ```
    https://your-glitchtip.example.com/mcp
    ```
 
-3. Under **OAuth client**, choose **Register automatically**.
+3. Enter a name. Leave **OAuth client** set to **Automatic registration (DCR)**; GlitchTip does not support the CIMD option.
 4. Click **Add**, then sign in to GlitchTip when prompted.
 
 On Team and Enterprise plans, an Owner first adds the connector under **Organization settings → Connectors**. Members then click **Connect** on it under **Customize → Connectors**.
