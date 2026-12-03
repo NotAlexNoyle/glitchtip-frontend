@@ -27,13 +27,21 @@ The MCP server supports two ways to authenticate:
 
 ### Claude Desktop
 
-In Claude Desktop, open **Settings → Connectors → Add custom connector** and enter your MCP endpoint:
+Custom connectors are available on all Claude plans. Free plans are limited to one custom connector.
 
-```
-https://your-glitchtip.example.com/mcp
-```
+1. Open **Customize → Connectors**, click **+ Add**, then **Add custom connector**.
+2. Enter a name and your MCP endpoint:
 
-Claude Desktop walks you through signing in to GlitchTip the first time you connect. Custom connectors are reached from Anthropic's servers, so your GlitchTip must be reachable from the internet over HTTPS.
+   ```
+   https://your-glitchtip.example.com/mcp
+   ```
+
+3. Under **OAuth client**, choose **Register automatically**.
+4. Click **Add**, then sign in to GlitchTip when prompted.
+
+On Team and Enterprise plans, an Owner first adds the connector under **Organization settings → Connectors**. Members then click **Connect** on it under **Customize → Connectors**.
+
+Claude connects to custom connectors from Anthropic's servers, not from your computer. Your GlitchTip must be reachable from the internet over HTTPS on port 443; URLs with another port, such as `:8443`, are rejected. If a firewall sits in front of GlitchTip, allow [Anthropic's IP addresses](https://platform.claude.com/docs/en/api/ip-addresses).
 
 For GlitchTip on a private network, use the [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) bridge. Add it under **Settings → Developer → Edit Config** and restart Claude Desktop:
 
