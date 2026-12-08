@@ -1,0 +1,14 @@
+mat-dialog-actions {
+  padding: 0 24px 24px 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.match-target {
+  word-break: break-all;
+}

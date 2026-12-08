@@ -45,13 +45,13 @@ import { BackLinkComponent } from "src/app/shared/detail/back-link/back-link.com
 import { MatIconModule } from "@angular/material/icon";
 import { TopAppBar } from "src/app/shared/top-app-bar/top-app-bar";
 import { MatDialog } from "@angular/material/dialog";
-import { ConfirmDialogComponent } from "src/app/shared/confirm-dialog/confirm-dialog.component";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
 import { mapFormErrors } from "src/app/shared/forms/form.utils";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 import { ProjectAlertsService } from "./project-alerts/project-alerts.service";
 import { ProjectEnvironmentsService } from "./project-environments/project-environments.service";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
+import { DestructiveConfirmDialogComponent } from "src/app/shared/destructive-confirm-dialog/destructive-confirm-dialog.component";
 
 function autocompleteStringValidator(
   validOptions: Array<FlatPlatform>,
@@ -247,11 +247,12 @@ export class ProjectDetailComponent implements OnInit {
 
   deleteProject() {
     const name = this.activeProject()?.name;
-    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+    const dialogRef = this.dialog.open(DestructiveConfirmDialogComponent, {
       data: {
         title: $localize`Delete ${name}:name:?`,
         message: $localize`All of its issues, events and settings will be deleted. This cannot be undone.`,
         confirmText: $localize`Delete`,
+        matchTarget: this.projectSlug(),
       },
     });
 

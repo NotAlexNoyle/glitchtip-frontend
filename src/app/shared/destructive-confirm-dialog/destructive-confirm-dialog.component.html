@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+<mat-dialog-content>
+  <p>{{ data.message }}</p>
+  <p i18n>
+    Type <strong class="match-target">{{ data.matchTarget // i18n(ph="target") }}</strong> to confirm.
+  </p>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <input
+      matInput
+      cdkFocusInitial
+      autocomplete="off"
+      spellcheck="false"
+      aria-label="Confirmation"
+      i18n-aria-label
+      [formControl]="typedConfirmation"
+      (keydown.enter)="respond(true)"
+      data-cy="dialog-match-input"
+    />
+    @if (typedConfirmation.hasError("mismatch")) {
+      <mat-error i18n>Doesn't match {{ data.matchTarget // i18n(ph="target") }}</mat-error>
+    }
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button data-cy="dialog-cancel" mat-button (click)="respond(false)">
+    {{ data.cancelText || defaultCancelText }}
+  </button>
+  <button
+    mat-stroked-button
+    [color]="destructive ? 'warn' : 'primary'"
+    data-cy="dialog-confirm"
+    (click)="respond(true)"
+  >
+    {{ data.confirmText }}
+  </button>
+</mat-dialog-actions>
