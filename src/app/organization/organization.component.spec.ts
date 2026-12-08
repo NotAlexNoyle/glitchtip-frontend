@@ -10,6 +10,7 @@ import { UserService } from "../api/user/user.service";
 
 describe("OrganizationFrameComponent org sync", () => {
   const selected = signal<string | null>(null);
+  const organizations = signal([{ slug: "free-org" }, { slug: "paid-org" }]);
   let navigate: ReturnType<typeof vi.spyOn>;
 
   function render(urlSlug: string) {
@@ -29,9 +30,11 @@ describe("OrganizationFrameComponent org sync", () => {
         {
           provide: OrganizationsService,
           useValue: {
-            organizations: signal([{ slug: "free-org" }, { slug: "paid-org" }]),
+            organizations,
             organizationsResource: { hasValue: () => true },
-            activeOrganizationSlug: computed(() => selected()),
+            activeOrganizationSlug: computed(
+              () => selected() ?? organizations()[0]?.slug ?? null,
+            ),
             activeOrganization: signal(undefined),
             setActiveOrganizationSlug: (slug: string | null) =>
               selected.set(slug),
@@ -71,5 +74,18 @@ describe("OrganizationFrameComponent org sync", () => {
 
     expect(navigate).toHaveBeenCalledOnce();
     expect(navigate.mock.calls[0][0]).toEqual(["../", "paid-org"]);
+    // A push, so Back returns to the org the user switched from.
+    expect(navigate.mock.calls[0][1]).toMatchObject({ replaceUrl: false });
+  });
+
+  it("replaces the URL of an org the user can't see, so Back doesn't return to it", () => {
+    const fixture = render("paid-org");
+
+    fixture.componentRef.setInput("org-slug", "deleted-org");
+    fixture.detectChanges();
+
+    expect(navigate).toHaveBeenCalledOnce();
+    expect(navigate.mock.calls[0][0]).toEqual(["../", "free-org"]);
+    expect(navigate.mock.calls[0][1]).toMatchObject({ replaceUrl: true });
   });
 });
