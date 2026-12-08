@@ -6,11 +6,11 @@ import {
   input,
   OnDestroy,
   OnInit,
+  untracked,
 } from "@angular/core";
 import {
   ActivatedRoute,
   NavigationEnd,
-  NavigationStart,
   Router,
   RouterOutlet,
 } from "@angular/router";
@@ -36,22 +36,33 @@ export class OrganizationFrameComponent implements OnDestroy, OnInit {
   private snackBar = inject(MatSnackBar);
   private childRoutePath: string[] = [];
   private subscriptions: Subscription[] = [];
-  private isNavigationFromBackButton = false;
   // Orgs whose throttle warning has already been opened this session.
   private throttleWarningShownFor = new Set<string>();
   organizationService = inject(OrganizationsService);
   orgSlug = input.required<string>({ alias: "org-slug" });
 
   constructor() {
+    // The active org is held twice: in the URL and in OrganizationsService,
+    // which the org picker sets. A URL change (Back, Forward, a link) moves the
+    // active org to the URL's org; a picker change moves the URL to the active
+    // org. Each effect tracks only its own source. If the second also tracked
+    // the URL, Back would see the old picker org as a mismatch and navigate
+    // forward to it again.
+    effect(() => {
+      const orgSlug = this.orgSlug();
+      untracked(() =>
+        this.organizationService.setActiveOrganizationSlug(orgSlug),
+      );
+    });
+
     effect(() => {
       const organizations = this.organizationService.organizations();
       const activeOrganizationSlug =
         this.organizationService.activeOrganizationSlug();
-      const orgSlug = this.orgSlug();
+      const orgSlug = untracked(this.orgSlug);
 
-      // Check if the organizations have loaded. If so, ensure the active organization slug
-      // is valid.  If the current slug doesn't match any existing organization,
-      // clear the active organization slug.
+      // Once the organizations have loaded, clear an active slug that matches
+      // none of them so activeOrganizationSlug falls back to the first org.
       if (
         this.organizationService.organizationsResource.hasValue() &&
         !organizations.find((org) => org.slug === activeOrganizationSlug)
@@ -61,14 +72,10 @@ export class OrganizationFrameComponent implements OnDestroy, OnInit {
 
       if (activeOrganizationSlug) {
         if (activeOrganizationSlug !== orgSlug) {
-          if (this.isNavigationFromBackButton) {
-            this.organizationService.setActiveOrganizationSlug(orgSlug);
-          } else {
-            this.router.navigate(
-              ["../", activeOrganizationSlug, ...this.childRoutePath],
-              { relativeTo: this.route },
-            );
-          }
+          this.router.navigate(
+            ["../", activeOrganizationSlug, ...this.childRoutePath],
+            { relativeTo: this.route },
+          );
         }
       } else {
         this.router.navigate(["/"]);
@@ -134,14 +141,6 @@ export class OrganizationFrameComponent implements OnDestroy, OnInit {
 
   private subscribeToRouteChanges() {
     this.subscriptions.push(
-      this.router.events
-        .pipe(filter((event) => event instanceof NavigationStart))
-        .subscribe((event) => {
-          this.isNavigationFromBackButton =
-            (event as NavigationStart).navigationTrigger === "popstate";
-          // The back button is synchronous. We must note and revert it back immediately after.
-          setTimeout(() => (this.isNavigationFromBackButton = false));
-        }),
       this.router.events
         .pipe(filter((event) => event instanceof NavigationEnd))
         .subscribe(() => {
