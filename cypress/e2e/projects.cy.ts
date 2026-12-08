@@ -89,6 +89,7 @@ describe("Edit and Delete a project", () => {
     cy.get("h1").should("contain", "New Project Name");
     // delete from db
     cy.get("#delete-project").click();
+    cy.get("[data-cy='dialog-match-input']").type(seededProject1.slug);
     cy.get("[data-cy='dialog-confirm']").click();
   });
 
@@ -102,6 +103,7 @@ describe("Edit and Delete a project", () => {
   it("should remove the project and redirect to projects page", () => {
     cy.get("#delete-project").click();
     cy.contains("All of its issues, events and settings will be deleted.");
+    cy.get("[data-cy='dialog-match-input']").type(seededProject1.slug);
     cy.get("[data-cy='dialog-confirm']").click();
     cy.contains("Your project has been successfully deleted");
     cy.url().should(

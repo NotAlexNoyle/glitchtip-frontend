@@ -19,6 +19,10 @@ describe("Organization Settings", () => {
       cy.get("#delete-org").click();
       cy.contains("Its projects, teams and events are deleted too.");
       cy.intercept("GET", `api/0/projects/*`).as("getProjectsRequest");
+      cy.get("[data-cy='dialog-match-input']").type("wrong-slug");
+      cy.get("[data-cy='dialog-confirm']").click();
+      cy.contains("Doesn't match");
+      cy.get("[data-cy='dialog-match-input']").clear().type(seededOrg.slug);
       cy.get("[data-cy='dialog-confirm']").click();
       cy.contains("successfully deleted");
       cy.url().should("eq", "http://localhost:4200/");
