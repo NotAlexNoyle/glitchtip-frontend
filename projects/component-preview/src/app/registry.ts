@@ -9,14 +9,27 @@ import { ConfirmDialogPreview } from "./previews/confirm-dialog.preview";
 import { ButtonsPreview } from "./previews/buttons.preview";
 import { TopAppBarPreview } from "./previews/top-app-bar.preview";
 import { DetailPagePreview } from "./previews/detail-page.preview";
+import { PageHeaderPreview } from "./previews/page-header.preview";
+import { RecordBandPreview } from "./previews/record-band.preview";
+import { StatusPillPreview } from "./previews/status-pill.preview";
+import { SettingsSectionPreview } from "./previews/settings-section.preview";
+import { PanelPreview } from "./previews/panel.preview";
+import { PanelRowsPreview } from "./previews/panel-rows.preview";
 import { PermissionGatingPreview } from "./previews/permission-gating.preview";
 import { BrandTypographyPreview } from "./previews/brand-typography.preview";
 import { BrandColorsPreview } from "./previews/brand-colors.preview";
+import { BrandCtaPreview } from "./previews/brand-cta.preview";
+import { BrandCardPreview } from "./previews/brand-card.preview";
 import { BrandOverviewPreview } from "./previews/brand-overview.preview";
 import { BrandPricingCardPreview } from "./previews/brand-pricing-card.preview";
 import { BrandQaPreview } from "./previews/brand-qa.preview";
 import { BrandSimpleTablePreview } from "./previews/brand-simple-table.preview";
-import { ProjectCardPreview } from "./previews/project-card.preview";
+import { BrandLayoutPreview } from "./previews/brand-layout.preview";
+import { BrandSectionHeaderPreview } from "./previews/brand-section-header.preview";
+import { BrandCodeCardPreview } from "./previews/brand-code-card.preview";
+import { BrandPageShellPreview } from "./previews/brand-page-shell.preview";
+import { BrandBannerPreview } from "./previews/brand-banner.preview";
+import { BrandMotionPreview } from "./previews/brand-motion.preview";
 import { BannersPreview } from "./previews/banners.preview";
 import { IconsPreview } from "./previews/icons.preview";
 import { SymbolsPreview } from "./previews/symbols.preview";
@@ -28,7 +41,6 @@ import { FoundationsAccessibilityPreview } from "./previews/foundations-accessib
 import { OverviewPreview } from "./previews/overview.preview";
 import { PaginationPreview } from "./previews/pagination.preview";
 import { IconUsagePreview } from "./previews/icon-usage.preview";
-import { EntryDataPreview } from "./previews/entry-data.preview";
 import { SummaryCardPreview } from "./previews/summary-card.preview";
 import { TokensCatalogPreview } from "./previews/tokens-catalog.preview";
 import { TabsPreview } from "./previews/tabs.preview";
@@ -36,6 +48,11 @@ import { ToastsPreview } from "./previews/toasts.preview";
 import { DialogsPreview } from "./previews/dialogs.preview";
 import { LoadingOverlayPreview } from "./previews/loading-overlay.preview";
 import { EmptyStatePreview } from "./previews/empty-state.preview";
+import { ListPreview } from "./previews/list.preview";
+import { GhostSelectPreview } from "./previews/ghost-select.preview";
+import { SplitButtonPreview } from "./previews/split-button.preview";
+import { TagChipPreview } from "./previews/tag-chip.preview";
+import { CodePreview } from "./previews/code.preview";
 
 /**
  * Component lifecycle status, following the practice of published design
@@ -145,13 +162,6 @@ export const PREVIEWS: PreviewEntry[] = [
     status: "stable",
   },
   {
-    id: "project-card",
-    label: "Project card",
-    group: "Components",
-    component: ProjectCardPreview,
-    status: "legacy",
-  },
-  {
     id: "banners",
     label: "Banners",
     group: "Components",
@@ -180,13 +190,6 @@ export const PREVIEWS: PreviewEntry[] = [
     status: "stable",
   },
   {
-    id: "entry-data",
-    label: "Entry data",
-    group: "Components",
-    component: EntryDataPreview,
-    status: "stable",
-  },
-  {
     id: "summary-card",
     label: "Summary card",
     group: "Components",
@@ -198,6 +201,83 @@ export const PREVIEWS: PreviewEntry[] = [
     label: "Empty state",
     group: "Components",
     component: EmptyStatePreview,
+    status: "stable",
+  },
+  {
+    id: "page-header",
+    label: "Page header",
+    group: "Components",
+    component: PageHeaderPreview,
+    status: "stable",
+  },
+  {
+    id: "record-band",
+    label: "Record band",
+    group: "Components",
+    component: RecordBandPreview,
+    status: "stable",
+  },
+  {
+    id: "status-pill",
+    label: "Status pill",
+    group: "Components",
+    component: StatusPillPreview,
+    status: "stable",
+  },
+  {
+    id: "settings-section",
+    label: "Settings section",
+    group: "Components",
+    component: SettingsSectionPreview,
+    status: "stable",
+  },
+  {
+    id: "list",
+    label: "List",
+    group: "Components",
+    component: ListPreview,
+    status: "stable",
+  },
+  {
+    id: "panel",
+    label: "Panel",
+    group: "Components",
+    component: PanelPreview,
+    status: "stable",
+  },
+  {
+    id: "panel-rows",
+    label: "Panel rows",
+    group: "Components",
+    component: PanelRowsPreview,
+    status: "stable",
+  },
+  {
+    id: "ghost-select",
+    label: "Ghost select",
+    group: "Components",
+    component: GhostSelectPreview,
+    status: "stable",
+  },
+  {
+    id: "split-button",
+    label: "Split button",
+    group: "Components",
+    component: SplitButtonPreview,
+    status: "stable",
+  },
+  {
+    id: "tag-chip",
+    label: "Tag chip",
+    group: "Components",
+    component: TagChipPreview,
+    status: "stable",
+  },
+  {
+    id: "code",
+    label: "Code",
+    group: "Components",
+    component: CodePreview,
     status: "stable",
   },
   {
@@ -285,6 +365,37 @@ export const PREVIEWS: PreviewEntry[] = [
     component: BrandColorsPreview,
   },
   {
+    id: "brand-layout",
+    label: "Layout",
+    group: "Foundations",
+    section: "brand",
+    component: BrandLayoutPreview,
+  },
+  {
+    id: "brand-cta",
+    label: "Buttons & CTAs",
+    group: "Patterns",
+    section: "brand",
+    component: BrandCtaPreview,
+    status: "stable",
+  },
+  {
+    id: "brand-card",
+    label: "Cards & surfaces",
+    group: "Patterns",
+    section: "brand",
+    component: BrandCardPreview,
+    status: "stable",
+  },
+  {
+    id: "brand-motion",
+    label: "Motion",
+    group: "Patterns",
+    section: "brand",
+    component: BrandMotionPreview,
+    status: "stable",
+  },
+  {
     id: "brand-pricing-card",
     label: "Pricing card",
     group: "Components",
@@ -306,6 +417,38 @@ export const PREVIEWS: PreviewEntry[] = [
     group: "Components",
     section: "brand",
     component: BrandSimpleTablePreview,
+    status: "stable",
+  },
+  {
+    id: "brand-section-header",
+    label: "Section header",
+    group: "Components",
+    section: "brand",
+    component: BrandSectionHeaderPreview,
+    status: "stable",
+  },
+  {
+    id: "brand-code-card",
+    label: "Code card",
+    group: "Components",
+    section: "brand",
+    component: BrandCodeCardPreview,
+    status: "stable",
+  },
+  {
+    id: "brand-page-shell",
+    label: "Page shell",
+    group: "Components",
+    section: "brand",
+    component: BrandPageShellPreview,
+    status: "stable",
+  },
+  {
+    id: "brand-banner",
+    label: "Banner",
+    group: "Components",
+    section: "brand",
+    component: BrandBannerPreview,
     status: "stable",
   },
   {

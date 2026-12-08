@@ -15,10 +15,11 @@ import {
   PaginationState,
 } from "../pagination.utils";
 import {
+  ApiError,
   apiPaths,
   client,
+  getNinjaErrorResponse,
   handleError,
-  isNinjaErrorResponse,
   NinjaErrorResponse,
 } from "./api";
 
@@ -104,19 +105,20 @@ function createObjectResource<
 
       if (error) {
         if (abortSignal.aborted) return undefined;
-        throw handleError(error, response);
+        throw new ApiError(handleError(error, response));
       }
       return data as TData;
     },
   });
 
-  const serverError = computed(() => {
-    const err = res.error();
-    return isNinjaErrorResponse(err) ? err : undefined;
-  });
+  const serverError = computed(() => getNinjaErrorResponse(res.error()));
 
   return Object.assign(res, { serverError });
 }
+
+// The API's largest page; the page cap only guards against a cursor loop.
+const FETCH_ALL_PAGE_LIMIT = 100;
+export const FETCH_ALL_MAX_PAGES = 100;
 
 // Overload for static requests (no params).
 function createFetchAllResource<TUrl extends PathsWithMethod<apiPaths, "get">>(
@@ -149,8 +151,8 @@ function createFetchAllResource<
 >;
 
 /**
- * The internal implementation for creating a resource that fetches all pages of a
- * paginated endpoint up to a hardcoded limit.
+ * The internal implementation for creating a resource that fetches every page of a
+ * paginated endpoint, stopping only at a safety ceiling.
  * @private Not exported directly. Consumed by the public `apiResource` constant.
  */
 function createFetchAllResource<
@@ -179,15 +181,13 @@ function createFetchAllResource<
 
       const allData: any[] = [];
       let pageCount = 0;
-      const MAX_PAGES = 5;
-      const PAGE_LIMIT = 200;
       let cursor: string | null = null;
 
       do {
         // Construct query parameters for the current page
         const queryParams = {
           ...(options?.params?.query as object),
-          limit: PAGE_LIMIT,
+          limit: FETCH_ALL_PAGE_LIMIT,
           cursor: cursor,
         };
 
@@ -202,7 +202,7 @@ function createFetchAllResource<
 
         if (error) {
           if (abortSignal.aborted) return undefined;
-          throw handleError(error, response);
+          throw new ApiError(handleError(error, response));
         }
 
         if (data && Array.isArray(data)) {
@@ -211,16 +211,17 @@ function createFetchAllResource<
 
         pageCount++;
         cursor = getCursor(response);
-      } while (cursor && pageCount < MAX_PAGES && !abortSignal.aborted);
+      } while (
+        cursor &&
+        pageCount < FETCH_ALL_MAX_PAGES &&
+        !abortSignal.aborted
+      );
 
       return allData as TData;
     },
   });
 
-  const serverError = computed(() => {
-    const err = res.error();
-    return isNinjaErrorResponse(err) ? err : undefined;
-  });
+  const serverError = computed(() => getNinjaErrorResponse(res.error()));
 
   return Object.assign(res, { serverError });
 }
@@ -264,7 +265,7 @@ function createPaginatedResource<
         if (abortSignal.aborted) {
           return { data: undefined, pagination: undefined };
         }
-        throw handleError(error, response);
+        throw new ApiError(handleError(error, response));
       }
 
       return {
@@ -275,14 +276,15 @@ function createPaginatedResource<
   });
 
   const paginator = computed(() => {
+    // .value() throws in the error state, and there is no pagination anyway.
+    if (res.error()) {
+      return undefined;
+    }
     const paginationState = res.value()?.pagination;
     return getPaginator(paginationState);
   });
 
-  const serverError = computed(() => {
-    const err = res.error();
-    return isNinjaErrorResponse(err) ? err : undefined;
-  });
+  const serverError = computed(() => getNinjaErrorResponse(res.error()));
 
   return Object.assign(res, { paginator, serverError });
 }

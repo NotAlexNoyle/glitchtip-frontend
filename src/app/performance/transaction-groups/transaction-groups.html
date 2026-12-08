@@ -1,4 +1,4 @@
-<gt-list-app-bar
+<gt-list-app-bar i18n-listTitle
   listTitle="Transaction groups"
   [searchHits]="$safeNavigationMigration(paginator()?.count)"
   [queriedProjects]="projects()"
@@ -20,10 +20,28 @@
   }
   @if (transactionGroupsDisplay(); as transactionGroups) {
     <div class="table-container">
-      <gt-loading-overlay
+      <gt-loading-overlay i18n-label
         [loading]="loading()"
         label="Loading transaction groups"
       >
+        @if (errors()?.length) {
+          <div class="table-empty-states">
+            @if (errors()?.length === 1) {
+              <h3 i18n class="body-text-strong">
+                There was an error processing your request
+              </h3>
+            } @else {
+              <h3 i18n class="body-text-strong">
+                There were errors while processing your request
+              </h3>
+            }
+            <ul>
+              @for (error of errors(); track $index) {
+                <li>{{ error.msg || error }}</li>
+              }
+            </ul>
+          </div>
+        }
         <table
           mat-table
           class="mat-elevation-z2"
@@ -35,14 +53,15 @@
           </ng-container>
           <ng-container matColumnDef="pagination">
             <th mat-header-cell *matHeaderCellDef class="table-header__actions">
-              <div>
-                <!-- Loading shown by the top progress bar; keep prev/next stable during reload. -->
-                <gt-pagination-buttons [paginator]="paginator()" />
-              </div>
+              <!-- Loading shown by the top progress bar; keep prev/next stable during reload. -->
+              <gt-pagination-buttons
+                [paginator]="paginator()"
+                [settled]="initialLoadComplete()"
+              />
             </th>
           </ng-container>
           <ng-container matColumnDef="name-and-project">
-            <th mat-header-cell *matHeaderCellDef>Title</th>
+            <th i18n mat-header-cell *matHeaderCellDef>Title</th>
             <td mat-cell *matCellDef="let group">
               <div class="name-and-project">
                 <div
@@ -80,21 +99,18 @@
                     @if (appliedProjectCount() !== 1) {
                       &mdash;
                     }
-                    {{
-                      group.transactionCount
-                        | i18nPlural: transactionCountPluralMapping
-                    }}
+                    @if (group.transactionCount !== null && group.transactionCount !== undefined) {<ng-container i18n>{group.transactionCount, plural, =1 {1 Transaction} other {{{ group.transactionCount }} Transactions}}</ng-container>}
                   </span>
                 </div>
               </div>
             </td>
           </ng-container>
           <ng-container matColumnDef="avgDuration">
-            <th mat-header-cell *matHeaderCellDef>Average Duration</th>
+            <th i18n mat-header-cell *matHeaderCellDef class="table-numeric">Average Duration</th>
             <td
               mat-cell
               *matCellDef="let group"
-              class="avg-duration-cell mat-body-1"
+              class="table-numeric mat-body-1"
             >
               {{ group.avgDuration | humanizeDuration }}
             </td>
@@ -118,33 +134,19 @@
           ></tr>
           <tr *matNoDataRow>
             <td [attr.colspan]="displayedColumns.length">
-              @if (initialLoadComplete() === true && loading() === false) {
-                @if (errors()?.length) {
-                  <div class="table-empty-states">
-                    @if (errors()?.length === 1) {
-                      <h3 class="body-text-strong">
-                        There was an error processing your request
-                      </h3>
-                    } @else {
-                      <h3 class="body-text-strong">
-                        There were errors while processing your request
-                      </h3>
-                    }
-                    <ul>
-                      @for (error of errors(); track error) {
-                        <li>{{ error }}</li>
-                      }
-                    </ul>
-                  </div>
-                } @else {
-                  <gt-empty-state
-                    icon="avg_pace"
-                    i18n-title
-                    title="No transactions"
-                    i18n-message
-                    message="Performance data appears here once your app sends transactions."
-                  />
-                }
+              @if (
+                initialLoadComplete() === true &&
+                loading() === false &&
+                !errors()?.length
+              ) {
+                <gt-empty-state
+                  tall
+                  icon="avg_pace"
+                  i18n-title
+                  title="No transactions"
+                  i18n-message
+                  message="Performance data appears here once your app sends transactions."
+                />
               }
             </td>
           </tr>

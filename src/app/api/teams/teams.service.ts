@@ -1,72 +1,127 @@
-import { Injectable, computed, inject, signal } from "@angular/core";
+import {
+  Injectable,
+  computed,
+  inject,
+  linkedSignal,
+  signal,
+} from "@angular/core";
 import { TeamErrors, TeamLoading } from "./teams.interfaces";
 import { UserService } from "../user/user.service";
 import { Router } from "@angular/router";
 import { MatSnackBar } from "@angular/material/snack-bar";
-import { client, handleError } from "../../shared/api/api";
+import { OrganizationsService } from "../organizations.service";
+import { apiErrorMessage, client, handleError } from "../../shared/api/api";
 import { StatefulService } from "src/app/shared/stateful-service/signal-state.service";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
 import { components } from "../api-schema";
 type Team = components["schemas"]["TeamProjectSchema"];
 
 interface TeamsState {
-  errors: TeamErrors;
+  errors: Omit<TeamErrors, "deleteTeam">;
   loading: TeamLoading;
 }
 
 const initialState: TeamsState = {
-  errors: { updateName: "", deleteTeam: "" },
+  errors: { updateName: "" },
   loading: { updateName: false, deleteTeam: false },
 };
 
-interface TeamKey {
+export interface TeamKey {
   orgSlug: string;
   teamSlug: string;
 }
+
+// Setting the same team again must not refetch.
+export const sameTeamKey = (a: TeamKey | null, b: TeamKey | null) =>
+  a?.orgSlug === b?.orgSlug && a?.teamSlug === b?.teamSlug;
 
 @Injectable({
   providedIn: "root",
 })
 export class TeamsService extends StatefulService<TeamsState> {
+  private organizationsService = inject(OrganizationsService);
   private userService = inject(UserService);
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
 
   private teamsOrgSlug = signal<string>("");
   teamsResource = apiResource(this.teamsOrgSlug, (slug) => ({
-    url: "/api/0/organizations/{organization_slug}/teams/",
-    options: { params: { path: { organization_slug: slug } } },
+    url: "/api/0/organizations/{organization_id_or_slug}/teams/",
+    options: {
+      params: {
+        path: this.organizationsService.orgPath(slug),
+      },
+    },
   }));
   readonly teams = computed(() => this.teamsResource.value() ?? null);
 
-  private teamKey = signal<TeamKey | null>(null);
+  private teamKey = signal<TeamKey | null>(null, { equal: sameTeamKey });
   teamResource = apiResource(this.teamKey, ({ orgSlug, teamSlug }) => ({
-    url: "/api/0/teams/{organization_slug}/{team_slug}/",
+    url: "/api/0/teams/{organization_id_or_slug}/{team_slug}/",
     options: {
-      params: { path: { organization_slug: orgSlug, team_slug: teamSlug } },
+      params: {
+        path: {
+          ...this.organizationsService.orgPath(orgSlug),
+          team_slug: teamSlug,
+        },
+      },
     },
   }));
-  readonly team = computed(() => this.teamResource.value() ?? null);
+  // value() throws on a failed load (e.g. an unknown team).
+  readonly team = computed(
+    () => (this.teamResource.hasValue() && this.teamResource.value()) || null,
+  );
 
-  private teamMembersKey = signal<TeamKey | null>(null);
+  private teamMembersKey = signal<TeamKey | null>(null, {
+    equal: sameTeamKey,
+  });
   teamMembersResource = apiResource(
     this.teamMembersKey,
     ({ orgSlug, teamSlug }) => ({
-      url: "/api/0/teams/{organization_slug}/{team_slug}/members/",
+      url: "/api/0/teams/{organization_id_or_slug}/{team_slug}/members/",
       options: {
-        params: { path: { organization_slug: orgSlug, team_slug: teamSlug } },
+        params: {
+          path: {
+            ...this.organizationsService.orgPath(orgSlug),
+            team_slug: teamSlug,
+          },
+        },
       },
     }),
   );
-  readonly teamMembers = computed(() => this.teamMembersResource.value() ?? []);
+  readonly teamMembers = computed(
+    () =>
+      (this.teamMembersResource.hasValue() &&
+        this.teamMembersResource.value()) ||
+      [],
+  );
+  /** The loaded roster's size when it is this team's, else the team's count. */
+  readonly teamMemberCount = computed(() =>
+    this.teamMembersResource.hasValue() &&
+    sameTeamKey(this.teamMembersKey(), this.teamKey())
+      ? this.teamMembers().length
+      : this.team()?.memberCount,
+  );
   readonly loading = computed(() => this.state().loading);
-  readonly errors = computed(() => this.state().errors);
-  readonly userTeamRole = computed(() => {
+  // A failed delete belongs to the team it was tried on.
+  private deleteTeamError = linkedSignal({
+    source: this.teamKey,
+    computation: () => "",
+  });
+  readonly errors = computed<TeamErrors>(() => ({
+    ...this.state().errors,
+    deleteTeam: this.deleteTeamError(),
+  }));
+  /**
+   * Add/remove others on the team whose members are loaded. Mirrors the
+   * backend: Admin+ (team:write) if you're on the team, Manager+ (org:write)
+   * if you aren't, which is also the answer while the roster loads.
+   */
+  readonly canModifyTeam = computed(() => {
     const userEmail = this.userService.activeUserEmail();
-    const activeTeamMember = this.teamMembers().find(
-      (teamMember) => teamMember.email === userEmail,
-    );
-    return activeTeamMember?.role;
+    return this.teamMembers().some((member) => member.email === userEmail)
+      ? this.organizationsService.canWriteTeam()
+      : this.organizationsService.canWriteOrg();
   });
 
   constructor() {
@@ -88,13 +143,14 @@ export class TeamsService extends StatefulService<TeamsState> {
   }
 
   async updateTeamSlug(orgSlug: string, teamSlug: string, newTeamSlug: string) {
+    this.setUpdateTeamSlugError("");
     this.setUpdateTeamSlugLoading(true);
     const { data, error, response } = await client.PUT(
-      "/api/0/teams/{organization_slug}/{team_slug}/",
+      "/api/0/teams/{organization_id_or_slug}/{team_slug}/",
       {
         params: {
           path: {
-            organization_slug: orgSlug,
+            ...this.organizationsService.orgPath(orgSlug),
             team_slug: teamSlug,
           },
         },
@@ -125,19 +181,33 @@ export class TeamsService extends StatefulService<TeamsState> {
   }
 
   async deleteTeam(orgSlug: string, teamSlug: string) {
+    this.deleteTeamError.set("");
     this.setDeleteTeamLoading(true);
     const result = await client.DELETE(
-      "/api/0/teams/{organization_slug}/{team_slug}/",
+      "/api/0/teams/{organization_id_or_slug}/{team_slug}/",
       {
-        params: { path: { organization_slug: orgSlug, team_slug: teamSlug } },
+        params: {
+          path: {
+            ...this.organizationsService.orgPath(orgSlug),
+            team_slug: teamSlug,
+          },
+        },
       },
     );
     this.setDeleteTeamLoading(false);
-    if (result.error) {
-      // this.setDeleteTeamError(result.response);
-    } else {
-      this.snackBar.open(`You have successfully deleted #${teamSlug}`);
+    if (result.response.ok) {
+      this.snackBar.open($localize`You have successfully deleted #${teamSlug}:teamSlug:`);
       this.router.navigate([orgSlug, "settings", "teams"]);
+    } else {
+      // The schema lists no error body, so the error is typed never.
+      const { error } = result as { error?: unknown };
+      this.deleteTeamError.set(
+        apiErrorMessage(
+          error,
+          result.response,
+          $localize`Could not delete the team.`,
+        ),
+      );
     }
     return result;
   }

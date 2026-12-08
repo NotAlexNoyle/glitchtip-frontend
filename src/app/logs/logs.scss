@@ -1,30 +1,6 @@
+@use "variables" as vars;
+
 // Log stream styled with Material Design 3 tokens
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-}
-
-.search-form {
-  flex: 1;
-  min-width: 200px;
-  max-width: 400px;
-}
-
-.search-field {
-  width: 100%;
-}
-
-.filter-field {
-  min-width: 120px;
-}
-
-.clear-btn {
-  white-space: nowrap;
-}
 
 // Log container
 .log-container {
@@ -32,15 +8,16 @@
   flex-direction: column;
   flex: 1;
   min-height: 400px;
-  background: var(--mat-sys-surface);
-  border-radius: 8px;
+  border-radius: vars.$surface-radius;
   border: 1px solid var(--mat-sys-outline-variant);
-  margin: 0 16px 16px;
+  // Same as .table-container, so every list box ends on one line.
+  margin-bottom: var(--gt-page-inset);
   overflow: hidden;
 }
 
 .log-output {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-x: auto;
   overflow-y: auto;
   padding: 12px 16px;
@@ -180,19 +157,6 @@
 
 // Responsive adjustments
 @media (max-width: 768px) {
-  .filter-bar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .search-form {
-    max-width: none;
-  }
-
-  .filter-field {
-    width: 100%;
-  }
-
   .log-output {
     font-size: 12px;
   }

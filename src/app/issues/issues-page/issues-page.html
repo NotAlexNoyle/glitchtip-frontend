@@ -1,4 +1,4 @@
-<gt-list-app-bar
+<gt-list-app-bar i18n-listTitle
   listTitle="Issues"
   [searchHits]="$safeNavigationMigration(paginator()?.count)"
   [queriedProjects]="projects()"
@@ -21,11 +21,19 @@
       [statsPeriodToggleDisabled]="issues().length === 0"
       (filterByEnvironment)="filterByEnvironment($event)"
       (searchSubmit)="searchSubmit()"
+      [filtersActive]="filtersActive()"
+      (clearFilters)="clearFilters()"
       (sortByChanged)="sortByChanged($event)"
-    />
+    >
+      <gt-assignee-filter
+        gtFilterBarField
+        [value]="assigneeFilter()"
+        (changed)="filterByAssignee($event)"
+      />
+    </gt-data-filter-bar>
   }
   <div class="table-container">
-    <gt-loading-overlay [loading]="loading()" label="Loading issues">
+    <gt-loading-overlay i18n-label [loading]="loading()" label="Loading issues">
       @if (issues(); as issues) {
         <table
           mat-table
@@ -50,8 +58,6 @@
             <td
               mat-cell
               *matCellDef="let row"
-              [class.resolved]="row.status === 'resolved'"
-              [class.ignored]="row.status === 'ignored'"
               class="checkbox-cell level level--{{ row.level }}"
             >
               <mat-checkbox
@@ -74,8 +80,7 @@
                   <div class="status-button-group">
                     <button
                       data-cy="bulkMarkResolved"
-                      mat-flat-button
-                      color="primary"
+                      mat-stroked-button
                       (click)="updateStatus('resolved')"
                       [disabled]="thereAreSelectedIssues() === false"
                       i18n
@@ -94,6 +99,13 @@
                       [disabled]="thereAreSelectedIssues() === false"
                       i18n
                       >Mark ignored</button
+                    >
+                    <button
+                      mat-stroked-button
+                      [matMenuTriggerFor]="bulkPicker.menu()"
+                      [disabled]="thereAreSelectedIssues() === false"
+                      i18n
+                      >Assign</button
                     >
                     <button
                       mat-stroked-button
@@ -141,6 +153,12 @@
                     >
                     <button
                       mat-menu-item
+                      [matMenuTriggerFor]="bulkPicker.menu()"
+                      i18n
+                      >Assign</button
+                    >
+                    <button
+                      mat-menu-item
                       (click)="mergeSelectedIssues()"
                       [disabled]="
                         numberOfSelectedIssues() < 2 ||
@@ -160,12 +178,15 @@
                   </mat-menu>
                 }
                 <!-- Loading shown by the top progress bar; keep prev/next stable during reload. -->
-                <gt-pagination-buttons [paginator]="paginator()" />
+                <gt-pagination-buttons
+                  [paginator]="paginator()"
+                  [settled]="initialLoadComplete()"
+                />
               </div>
             </th>
           </ng-container>
           <ng-container matColumnDef="title">
-            <th
+            <th i18n
               mat-header-cell
               *matHeaderCellDef
               mat-sort-header
@@ -176,29 +197,25 @@
             <td
               mat-cell
               *matCellDef="let element"
-              [class.resolved]="element.status === 'resolved'"
-              [class.ignored]="element.status === 'ignored'"
               class="title-cell"
             >
               <div class="table-group-label">
-                @if (element.status === "resolved") {
-                  <mat-icon inline="true" class="resolved-icon">
-                    done
-                  </mat-icon>
-                }
-                @if (element.status === "ignored") {
-                  <mat-icon inline="true" class="mute-icon">
-                    notifications_off
-                  </mat-icon>
-                }
                 <a [routerLink]="element.id" queryParamsHandling="merge">{{
                   element.title
                 }}</a>
               </div>
               <div class="small-screen-event-count caption-text">
-                {{ element.count | i18nPlural: eventCountPluralMapping }}
+                <ng-container i18n>{element.count, plural, =1 {1 event} other {{{ element.count }} events}}</ng-container>
               </div>
               <div>
+                @if (showStatus(element.status)) {
+                  @let status = statusOf(element.status);
+                  <gt-status-pill
+                    class="row-status"
+                    [label]="status.label"
+                    [color]="status.color"
+                  />
+                }
                 @if (appliedProjectCount() !== 1) {
                   <span class="caption-text"> {{ element.projectSlug }} </span>
                 }
@@ -213,21 +230,32 @@
                     {{ element.firstSeen | daysOld }}</time
                   >
                   @if (element.firstSeen !== element.lastSeen) {
-                    , seen
+                    <ng-container i18n>, seen
                     <time
                       [dateTime]="element.lastSeen"
                       [title]="element.lastSeen | date: 'medium'"
                     >
                       {{ element.lastSeen | daysAgo }}
-                    </time>
+                    </time></ng-container>
                   }
                 </span>
+                @if (element.assignedTo; as actor) {
+                  <a
+                    class="caption-text row-assignee"
+                    [routerLink]="[]"
+                    [queryParams]="{ query: assigneeQuery(actor), cursor: null }"
+                    queryParamsHandling="merge"
+                    [title]="linkLabel(actor)"
+                    ><span class="cdk-visually-hidden" i18n>Assigned to </span
+                    >{{ assigneeLabel(actor) }}</a
+                  >
+                }
                 @if (element.type && element.type === "csp") {
                   <span class="caption-text">
                     @if (appliedProjectCount() !== 1 && element.type) {
                       <span> &mdash; </span>
                     }
-                    {{ element.type }} report</span
+                    <ng-container i18n>{{ element.type }} report</ng-container></span
                   >
                 }
               </div>
@@ -242,30 +270,25 @@
             >
               @if (showBulkSelectProject() === true) {
                 @if (allResultsSelected() === false) {
-                  <span class="bulk-project-select__text"
+                  <span i18n class="bulk-project-select__text"
                     >{{ numberOfSelectedIssues() }} issues on this page
                     selected.</span
                   >
                   <button
                     data-cy="bulkUpdateProject"
                     mat-stroked-button
-                    color="primary"
                     (click)="selectAllResults()"
                   >
                     @if (paginator()?.hits; as hits) {
-                      Select all {{ hits }} issues that match this query
+                      <ng-container i18n>Select all {{ hits }} issues that match this query</ng-container>
                     }
                   </button>
                 } @else {
-                  <span class="bulk-project-select__text"
+                  <span i18n class="bulk-project-select__text"
                     >All {{ paginator()?.hits }} issues are currently
                     selected.</span
                   >
-                  <button
-                    mat-stroked-button
-                    color="primary"
-                    (click)="clearSelectAllResults()"
-                  >
+                  <button i18n mat-stroked-button (click)="clearSelectAllResults()">
                     Undo
                   </button>
                 }
@@ -273,35 +296,32 @@
             </th>
           </ng-container>
           <ng-container matColumnDef="events">
-            <th
+            <th i18n
               mat-header-cell
               *matHeaderCellDef
               mat-sort-header
-              class="status-header-cell"
+              arrowPosition="before"
+              class="status-header-cell table-numeric"
             >
               Events
             </th>
             <td
               mat-cell
               *matCellDef="let element"
-              [class.resolved]="element.status === 'resolved'"
-              [class.ignored]="element.status === 'ignored'"
-              class="event-cell body-text"
+              class="event-cell body-text table-numeric"
             >
-              <p>{{ element.count }}</p>
+              <p>{{ element.count | number }}</p>
             </td>
           </ng-container>
           <ng-container matColumnDef="trend">
             <th mat-header-cell *matHeaderCellDef>
               <div class="stats-cell-content">
-                <div class="stats-header-label">Trend</div>
+                <div i18n class="stats-header-label">Trend</div>
               </div>
             </th>
             <td
               mat-cell
               *matCellDef="let element"
-              [class.resolved]="element.status === 'resolved'"
-              [class.ignored]="element.status === 'ignored'"
             >
               <div class="stats-cell-content">
                 <gt-issue-chart
@@ -333,7 +353,7 @@
           <tr
             mat-header-row
             *matHeaderRowDef="displayedColumns()"
-            [hidden]="(issues.length === 0 && !loading()) || !isLargeScreen()"
+            [hidden]="issues.length === 0 && !loading()"
           ></tr>
           <tr mat-row *matRowDef="let row; columns: displayedColumns()"></tr>
           <tr class="mat-row" *matNoDataRow>
@@ -344,11 +364,19 @@
               @if (initialLoad()) {
                 <gt-issue-zero-states
                   [projects]="projects()"
+                  [filtersActive]="searchClearable()"
+                  [narrowed]="narrowed()"
+                  (cleared)="clearFilters()"
                 ></gt-issue-zero-states>
               }
             </td>
           </tr>
         </table>
+        <gt-assignee-picker
+          #bulkPicker="gtAssigneePicker"
+          xPosition="after"
+          (picked)="assignSelected($event)"
+        />
       }
     </gt-loading-overlay>
   </div>

@@ -44,6 +44,10 @@
     line-height: 1.2;
   }
 
+  .check-icon {
+    color: var(--mat-sys-on-surface-variant);
+  }
+
   .tooltip-icon {
     float: none;
     font-size: 0.9em;
@@ -71,8 +75,14 @@ mat-card {
 
   .mat-mdc-card-header {
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     min-height: 48px;
+  }
+
+  // Reserve two lines so wrapping plan names stay aligned with single-line ones.
+  .mat-mdc-card-title {
+    min-height: 2.4em;
+    line-height: 1.2;
   }
 }
 

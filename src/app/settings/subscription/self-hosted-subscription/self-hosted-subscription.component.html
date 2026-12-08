@@ -1,12 +1,11 @@
 <gt-top-app-bar>
   <ng-container slot="left">
-    <h1 class="section-header-text" i18n>Subscription</h1>
+    <h1 class="gt-bar-title" i18n>Subscription</h1>
   </ng-container>
   <ng-container slot="right">
     @if (paidForGlitchTip()) {
       <button
-        mat-flat-button
-        color="primary"
+        mat-stroked-button
         class="manage-billing-button"
         (click)="manageBilling()"
         [disabled]="manageBillingLoading()"
@@ -100,8 +99,7 @@
           >
         </div>
         <a
-          mat-flat-button
-          color="primary"
+          mat-stroked-button
           href="https://app.glitchtip.com"
           target="_blank"
           rel="noopener"

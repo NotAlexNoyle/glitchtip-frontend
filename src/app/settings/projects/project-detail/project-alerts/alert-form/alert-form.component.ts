@@ -1,7 +1,9 @@
-import { I18nPluralPipe } from "@angular/common";
 import {
   Component,
+  DestroyRef,
   OnInit,
+  inject,
+  computed,
   input,
   output,
   ChangeDetectionStrategy,
@@ -17,14 +19,16 @@ import {
   ValidationErrors,
   ReactiveFormsModule,
 } from "@angular/forms";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { ErrorStateMatcher } from "@angular/material/core";
+import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 import { LessAnnoyingErrorStateMatcher } from "src/app/shared/less-annoying-error-state-matcher";
 import { intRegex } from "src/app/shared/validators";
-import { LoadingButtonComponent } from "../../../../../shared/loading-button/loading-button.component";
 import { MatInputModule } from "@angular/material/input";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MatSelectModule } from "@angular/material/select";
 
 export class NewAlertErrorStateMatcher implements ErrorStateMatcher {
   isErrorState(
@@ -52,40 +56,45 @@ export const selectionRequiredValidator: ValidatorFn = (
   styleUrls: ["./alert-form.component.scss"],
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    I18nPluralPipe,
     ReactiveFormsModule,
     MatCheckboxModule,
     MatTooltipModule,
     MatFormFieldModule,
     MatInputModule,
-    LoadingButtonComponent,
+    MatSelectModule,
+    FormErrorComponent,
   ],
 })
 export class AlertFormComponent implements OnInit {
-  readonly loading = input<boolean | null>(false);
   readonly timespan = input<number | null>(1);
   readonly quantity = input<number | null>(1);
   readonly uptime = input<boolean | null>(false);
   readonly errorAlert = input<boolean>(true);
+  /**
+   * Environments already selected on this alert. Undefined when the API predates
+   * the field, so every read has to tolerate it.
+   */
+  readonly environments = input<string[] | undefined>([]);
+  /** Environment names seen on this project, offered as options */
+  readonly availableEnvironments = input<string[] | undefined>([]);
   readonly alertSubmit = output<{
     timespanMinutes: number;
     quantity: number;
     uptime: boolean;
+    environments: string[];
   }>();
   readonly newAlert = input<boolean | undefined>(false);
-
-  timesI18nMapping = {
-    "=1": $localize`time`,
-    other: $localize`times`,
-  };
-
-  minutesI18nMapping = {
-    "=1": $localize`minute`,
-    other: $localize`minutes`,
-  };
+  /** The conditions after each edit, valid or not, for live summaries. */
+  readonly conditionsChange = output<{
+    timespanMinutes: number | null;
+    quantity: number | null;
+    uptime: boolean;
+    environments: string[];
+  }>();
+  readonly #destroyRef = inject(DestroyRef);
 
   intervalValidators = [
-    Validators.min(0),
+    Validators.min(1),
     Validators.pattern(intRegex),
     Validators.required,
   ];
@@ -100,6 +109,7 @@ export class AlertFormComponent implements OnInit {
     ),
     timespanMinutes: new FormControl(""),
     quantity: new FormControl(""),
+    environments: new FormControl<string[]>([]),
   });
 
   projectFormTimespan = this.projectAlertForm.get(
@@ -115,6 +125,21 @@ export class AlertFormComponent implements OnInit {
   projectFormOptionsGroup = this.projectAlertForm.get(
     "optionsGroup",
   ) as FormGroup;
+  projectFormEnvironments = this.projectAlertForm.get(
+    "environments",
+  ) as FormControl;
+
+  /**
+   * Already-selected environments are kept as options even when the project has
+   * stopped reporting them, otherwise an existing selection would silently
+   * vanish from the dropdown while still filtering the alert.
+   */
+  environmentOptions = computed(() => [
+    ...new Set([
+      ...(this.availableEnvironments() ?? []),
+      ...(this.environments() ?? []),
+    ]),
+  ]);
 
   matcher = new LessAnnoyingErrorStateMatcher();
   newFormMatcher = new NewAlertErrorStateMatcher();
@@ -124,9 +149,12 @@ export class AlertFormComponent implements OnInit {
   ngOnInit(): void {
     const timespan = this.timespan();
     const quantity = this.quantity();
+    // Unchecked event conditions still show numbers (greyed out), so checking
+    // the box starts from something sensible.
     this.projectAlertForm.setValue({
-      timespanMinutes: timespan ? timespan.toString() : null,
-      quantity: quantity ? quantity.toString() : null,
+      timespanMinutes: (timespan || 1).toString(),
+      quantity: (quantity || 1).toString(),
+      environments: [...(this.environments() ?? [])],
       optionsGroup: {
         uptime: this.uptime() as any,
         errorAlert: this.errorAlert() as any,
@@ -135,38 +163,46 @@ export class AlertFormComponent implements OnInit {
 
     if (this.errorAlert()) {
       this.initializeIntervalValidation();
+    } else {
+      this.projectFormQuantity.disable();
+      this.projectFormTimespan.disable();
     }
+
+    // Changes only: the parent seeds its copy from the same inputs, and emitting
+    // during init would update its template mid-check.
+    this.projectAlertForm.valueChanges
+      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .subscribe(() => this.emitConditions());
+  }
+
+  private emitConditions() {
+    const events = !!this.projectFormErrorAlert.value;
+    this.conditionsChange.emit({
+      quantity: events ? Number(this.projectFormQuantity.value) || null : null,
+      timespanMinutes: events
+        ? Number(this.projectFormTimespan.value) || null
+        : null,
+      uptime: !!this.projectFormUptime.value,
+      environments: this.projectFormEnvironments.value ?? [],
+    });
   }
 
   toggleErrorAlerts(): void {
     this.projectFormErrorAlert.setValue(!this.projectFormErrorAlert.value);
 
+    // Disabled fields keep their numbers but drop out of validation.
     if (!this.projectFormErrorAlert.value) {
-      this.projectFormQuantity.clearValidators();
-      this.projectFormQuantity.setValue("");
-      this.projectFormTimespan.clearValidators();
-      this.projectFormTimespan.setValue("");
+      this.projectFormQuantity.disable();
+      this.projectFormTimespan.disable();
     } else {
       this.initializeIntervalValidation();
-      this.projectFormQuantity.setValue(1);
-      this.projectFormTimespan.setValue(1);
+      this.projectFormQuantity.enable();
+      this.projectFormTimespan.enable();
+      if (!this.projectFormQuantity.value) this.projectFormQuantity.setValue(1);
+      if (!this.projectFormTimespan.value) this.projectFormTimespan.setValue(1);
     }
 
     this.projectAlertForm.updateValueAndValidity();
-  }
-
-  toggleFromInput(): void {
-    if (!this.projectFormErrorAlert.value) {
-      this.projectFormErrorAlert.setValue(true);
-      this.initializeIntervalValidation();
-      this.projectFormQuantity.setValue(1);
-      this.projectFormTimespan.setValue(1);
-      this.projectFormTimespan.updateValueAndValidity();
-    }
-  }
-
-  toggleUptime(): void {
-    this.projectFormUptime.setValue(!this.projectFormUptime.value);
   }
 
   initializeIntervalValidation(): void {
@@ -184,6 +220,7 @@ export class AlertFormComponent implements OnInit {
           ? this.projectFormQuantity.value
           : null,
         uptime: this.projectFormUptime.value,
+        environments: this.projectFormEnvironments.value ?? [],
       });
     }
   }

@@ -25,15 +25,14 @@ import {
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { SubscriptionService } from "src/app/api/subscriptions/subscription.service";
 
-// Cap bounds, hardcoded for now (ideally exposed by the API). Max mirrors the
-// backend max; min $1 is ours (the backend only requires > 0).
+// Min $1 is ours; the backend only requires > 0. The max comes from the server
+// (`maxCapCents`), which is env-configurable, so it is not duplicated here.
 const MIN_CAP_CENTS = 100;
-const MAX_CAP_CENTS = 100_000_000;
 const DEFAULT_CAP_DOLLARS = 50;
 
 /**
- * Overage billing card for the subscription page. Parent gates rendering on
- * eligible + configured.
+ * Overage billing card for the subscription page. Parent gates rendering on a
+ * billable org, or on overage being switched on for one that is not.
  */
 @Component({
   selector: "gt-overage-card",
@@ -68,15 +67,30 @@ export class OverageCardComponent {
   readonly capProgressPercent = this.service.capProgressPercent;
   readonly capReached = this.service.capReached;
   readonly willReachCap = this.service.willReachCap;
+  readonly throttleRate = this.service.throttleRate;
+  readonly throttleState = this.service.throttleState;
+  readonly overageInactive = this.service.overageInactive;
+  readonly inactiveCause = this.service.inactiveCause;
+  readonly capAdjustable = this.service.canConfigureOverage;
+  readonly capBelowBilled = this.service.capBelowBilled;
+  // The half of capAdjustable that is server-wide rather than this org's plan.
+  readonly overageConfigured = this.service.overageConfigured;
   readonly loading = this.service.overageConfigLoading;
   readonly error = this.service.overageConfigError;
   // org:admin is granted only to the Owner role, matching the backend's
   // owner-only POST. Non-owners get a read-only view.
-  readonly canManage = this.orgService.accessOrgAdmin;
+  readonly canManage = this.orgService.canAdminOrg;
 
   // Estimate from event counts, not the actual Stripe charge.
   readonly costDollars = computed(
     () => (this.status()?.overageCostCents ?? 0) / 100,
+  );
+  readonly reportedOwedDollars = computed(
+    () => this.service.reportedCostOwedCents() / 100,
+  );
+  // Compared in cents, the unit both figures are served in.
+  readonly owedAboveCap = computed(
+    () => this.service.reportedCostOwedCents() > this.capCents(),
   );
   readonly capDollarsCurrent = computed(
     () => (this.status()?.capCents ?? 0) / 100,
@@ -91,9 +105,13 @@ export class OverageCardComponent {
   readonly editingCap = signal(false);
 
   // Cap input. User edits override the default derived from the saved cap.
+  private readonly maxCapCents = this.service.maxCapCents;
+  // Clamped: an operator lowering the server ceiling would otherwise leave an
+  // org seeding the editor with its saved, now-invalid cap.
   private readonly defaultCapDollars = computed(() => {
     const cents = this.status()?.capCents ?? 0;
-    return cents > 0 ? cents / 100 : DEFAULT_CAP_DOLLARS;
+    const seeded = cents > 0 ? cents : DEFAULT_CAP_DOLLARS * 100;
+    return Math.min(seeded, this.maxCapCents()) / 100;
   });
   readonly capDollars = signal<number | null>(null);
   readonly capInputDollars = computed(
@@ -104,10 +122,10 @@ export class OverageCardComponent {
   );
   readonly capValid = computed(
     () =>
-      this.capCents() >= MIN_CAP_CENTS && this.capCents() <= MAX_CAP_CENTS,
+      this.capCents() >= MIN_CAP_CENTS && this.capCents() <= this.maxCapCents(),
   );
   readonly minCapDollars = MIN_CAP_CENTS / 100;
-  readonly maxCapDollars = MAX_CAP_CENTS / 100;
+  readonly maxCapDollars = computed(() => this.maxCapCents() / 100);
 
   onCapInput(value: string) {
     const parsed = Number.parseFloat(value);

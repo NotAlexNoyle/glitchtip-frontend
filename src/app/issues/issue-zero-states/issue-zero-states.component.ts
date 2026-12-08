@@ -5,10 +5,11 @@ import {
   computed,
   inject,
   input,
+  output,
   resource,
 } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
-import { ActivatedRoute, Router, RouterLink } from "@angular/router";
+import { RouterLink } from "@angular/router";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
 import { MarkdownComponent, provideMarkdown } from "ngx-markdown";
@@ -38,11 +39,14 @@ import { client } from "src/app/shared/api/api";
 })
 export class IssueZeroStatesComponent implements OnInit {
   projects = input<string[]>();
+  /** True when the search's clear button shows. */
+  readonly filtersActive = input(false);
+  /** True when the search or filters go beyond the default list. */
+  readonly narrowed = input(false);
+  readonly cleared = output();
   private issuesService = inject(IssuesService);
   private organizationsService = inject(OrganizationsService);
   private projectsService = inject(ProjectsService);
-  private router = inject(Router);
-  private route = inject(ActivatedRoute);
 
   projectKeyResource = resource({
     params: () => ({
@@ -54,11 +58,11 @@ export class IssueZeroStatesComponent implements OnInit {
         return undefined;
       }
       const { data } = await client.GET(
-        "/api/0/projects/{organization_slug}/{project_slug}/keys/",
+        "/api/0/projects/{organization_id_or_slug}/{project_slug}/keys/",
         {
           params: {
             path: {
-              organization_slug: params.organizationSlug,
+              ...this.organizationsService.orgPath(params.organizationSlug),
               project_slug: params.projectSlug,
             },
           },
@@ -196,14 +200,25 @@ export class IssueZeroStatesComponent implements OnInit {
    * states are mutually exclusive, so the page never stacks two of them.
    */
   zeroStateKind = computed<
-    "no-projects" | "no-access" | "onboarding" | "no-results" | null
+    | "no-projects"
+    | "no-access"
+    | "onboarding"
+    | "no-results"
+    | "no-issues"
+    | null
   >(() => {
     if (!this.displayZeroStates()) return null;
     if (!this.orgHasAProject()) return "no-projects";
     if (this.adminNotOnTeam()) return "no-access";
-    if (this.singleProjectApplied() && this.showOnboarding())
+    // A search with no matches says so, even before the project's first event.
+    if (
+      this.singleProjectApplied() &&
+      this.showOnboarding() &&
+      !this.narrowed()
+    )
       return "onboarding";
-    return "no-results";
+    // Nothing to clear means the project or time range is why it's empty.
+    return this.filtersActive() ? "no-results" : "no-issues";
   });
 
   noAccessMessage = computed(() =>
@@ -211,10 +226,6 @@ export class IssueZeroStatesComponent implements OnInit {
       ? $localize`You're not on this project's team. Ask an organization admin to add you.`
       : $localize`You're not on the team for at least one of the selected projects. Ask an organization admin to add you.`,
   );
-
-  clearFilters() {
-    this.router.navigate([], { relativeTo: this.route, queryParams: {} });
-  }
 
   ngOnInit() {
     this.projectsService.retrieveProjects();

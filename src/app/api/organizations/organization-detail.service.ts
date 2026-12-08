@@ -10,7 +10,7 @@ import { TeamsService } from "../teams/teams.service";
 import { Team } from "../teams/teams.interfaces";
 import { OrganizationsService } from "../organizations.service";
 import { ProjectsService } from "../../projects/projects.service";
-import { client, handleError } from "../../shared/api/api";
+import { apiErrorMessage, client, handleError } from "../../shared/api/api";
 import { apiResource } from "../../shared/api/api-resource-factory";
 import { components } from "../api-schema";
 import { StatefulService } from "src/app/shared/stateful-service/signal-state.service";
@@ -58,13 +58,14 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
   readonly initialLoad = computed(() => this.state().initialLoad);
 
   private membersOrgSlug = signal<string>("");
-  organizationMembersResource = apiResource(
-    this.membersOrgSlug,
-    (orgSlug) => ({
-      url: "/api/0/organizations/{organization_slug}/members/",
-      options: { params: { path: { organization_slug: orgSlug } } },
-    }),
-  );
+  organizationMembersResource = apiResource(this.membersOrgSlug, (orgSlug) => ({
+    url: "/api/0/organizations/{organization_id_or_slug}/members/",
+    options: {
+      params: {
+        path: this.organizationsService.orgPath(orgSlug),
+      },
+    },
+  }));
   readonly organizationMembers = computed(
     () => this.organizationMembersResource.value() ?? [],
   );
@@ -101,14 +102,6 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
 
   readonly organizationTeams = computed(() => this.state().organizationTeams);
 
-  readonly selectedOrganizationTeams = computed(() => this.organizationTeams());
-
-  readonly filteredOrganizationTeams = computed(() => {
-    const orgTeams = this.organizationTeams();
-    const selectedOrgTeams = this.selectedOrganizationTeams();
-    return orgTeams === selectedOrgTeams;
-  });
-
   readonly errors = computed(() => this.state().errors);
   readonly loading = computed(() => this.state().loading);
 
@@ -121,9 +114,11 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
     const body = { name: orgName };
     const orgSlug = this.organizationsService.activeOrganizationSlug();
     const { data, error, response } = await client.PUT(
-      "/api/0/organizations/{organization_slug}/",
+      "/api/0/organizations/{organization_id_or_slug}/",
       {
-        params: { path: { organization_slug: orgSlug } },
+        params: {
+          path: this.organizationsService.orgPath(orgSlug),
+        },
         body,
       },
     );
@@ -134,15 +129,9 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
       );
       return;
     }
-    if (response.status === 403) {
-      this.setUpdateOrganizationError(
-        $localize`Only users with a role of manager or above can update organizations.`,
-      );
-    } else {
-      const errors = handleError(error, response);
-      if (errors.detail.length) {
-        this.setUpdateOrganizationError(errors.detail[0].msg);
-      }
+    const errors = handleError(error, response);
+    if (errors.detail.length) {
+      this.setUpdateOrganizationError(errors.detail[0].msg);
     }
   }
 
@@ -150,9 +139,11 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
   async deleteOrganization(slug: string, name: string) {
     this.setDeleteOrganizationStart();
     const { error, response } = await client.DELETE(
-      "/api/0/organizations/{organization_slug}/",
+      "/api/0/organizations/{organization_id_or_slug}/",
       {
-        params: { path: { organization_slug: slug } },
+        params: {
+          path: this.organizationsService.orgPath(slug),
+        },
       },
     );
 
@@ -178,15 +169,9 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
       return;
     }
 
-    if (response.status === 403) {
-      this.setDeleteOrganizationError(
-        $localize`Only users with a role of manager or above can delete organizations.`,
-      );
-    } else {
-      const errors = handleError(error, response);
-      if (errors.detail.length) {
-        this.setDeleteOrganizationError(errors.detail[0].msg);
-      }
+    const errors = handleError(error, response);
+    if (errors.detail.length) {
+      this.setDeleteOrganizationError(errors.detail[0].msg);
     }
   }
 
@@ -203,6 +188,9 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
         return await this.inviteOrganizationMember(orgSlug, email, teams, role);
       }),
     );
+    if (results.some((result) => result.data)) {
+      this.organizationMembersResource.reload();
+    }
 
     if (results.every((result) => result.data)) {
       this.snackBar.open(
@@ -274,9 +262,11 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
       reinvite: true,
     };
     return await client.POST(
-      "/api/0/organizations/{organization_slug}/members/",
+      "/api/0/organizations/{organization_id_or_slug}/members/",
       {
-        params: { path: { organization_slug: orgSlug } },
+        params: {
+          path: this.organizationsService.orgPath(orgSlug),
+        },
         body: data,
       },
     );
@@ -284,12 +274,10 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
 
   async retrieveOrganizationTeams(orgSlug: string) {
     const { data } = await client.GET(
-      "/api/0/organizations/{organization_slug}/teams/",
+      "/api/0/organizations/{organization_id_or_slug}/teams/",
       {
         params: {
-          path: {
-            organization_slug: orgSlug,
-          },
+          path: this.organizationsService.orgPath(orgSlug),
         },
       },
     );
@@ -300,9 +288,11 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
 
   async createTeam(teamSlug: string, orgSlug: string) {
     const result = await client.POST(
-      "/api/0/organizations/{organization_slug}/teams/",
+      "/api/0/organizations/{organization_id_or_slug}/teams/",
       {
-        params: { path: { organization_slug: orgSlug } },
+        params: {
+          path: this.organizationsService.orgPath(orgSlug),
+        },
         body: { slug: teamSlug },
       },
     );
@@ -313,13 +303,14 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
     return result;
   }
 
+  /** Resolves to the team, or to a readable error when adding fails. */
   async addTeamMember(member: Member, orgSlug: string, teamSlug: string) {
-    const { data } = await client.POST(
-      "/api/0/organizations/{organization_slug}/members/{member_id}/teams/{team_slug}/",
+    const { data, error, response } = await client.POST(
+      "/api/0/organizations/{organization_id_or_slug}/members/{member_id}/teams/{team_slug}/",
       {
         params: {
           path: {
-            organization_slug: orgSlug,
+            ...this.organizationsService.orgPath(orgSlug),
             member_id: parseInt(member.id),
             team_slug: teamSlug,
           },
@@ -330,19 +321,26 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
     if (data) {
       this.teamsService.teamMembersResource.reload();
       this.organizationMembersResource.reload();
-      return data;
+      return { team: data };
     }
-    return;
+    return {
+      error: apiErrorMessage(
+        error,
+        response,
+        $localize`Could not add the member.`,
+      ),
+    };
   }
 
+  /** Resolves to the team, or to a readable error when removing fails. */
   async removeTeamMember(memberId: number, teamSlug: string) {
     const orgSlug = this.organizationsService.activeOrganizationSlug();
-    const { data } = await client.DELETE(
-      "/api/0/organizations/{organization_slug}/members/{member_id}/teams/{team_slug}/",
+    const { data, error, response } = await client.DELETE(
+      "/api/0/organizations/{organization_id_or_slug}/members/{member_id}/teams/{team_slug}/",
       {
         params: {
           path: {
-            organization_slug: orgSlug,
+            ...this.organizationsService.orgPath(orgSlug),
             member_id: memberId,
             team_slug: teamSlug,
           },
@@ -351,57 +349,74 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
     );
     if (data) {
       this.teamsService.removeMember(memberId);
+      return { team: data };
     }
-    return data;
+    return {
+      error: apiErrorMessage(
+        error,
+        response,
+        $localize`Could not remove the member.`,
+      ),
+    };
   }
 
   async leaveTeam(teamSlug: string) {
     const orgSlug = this.organizationsService.activeOrganizationSlug();
     this.setLeaveTeamLoading(teamSlug);
-    const { data, error, response } = await client.DELETE(
-      "/api/0/organizations/{organization_slug}/members/{member_id}/teams/{team_slug}/",
-      {
-        params: {
-          path: {
-            organization_slug: orgSlug,
-            member_id: "me",
-            team_slug: teamSlug,
+    try {
+      const { data, error, response } = await client.DELETE(
+        "/api/0/organizations/{organization_id_or_slug}/members/{member_id}/teams/{team_slug}/",
+        {
+          params: {
+            path: {
+              ...this.organizationsService.orgPath(orgSlug),
+              member_id: "me",
+              team_slug: teamSlug,
+            },
           },
         },
-      },
-    );
-    if (data) {
-      this.snackBar.open($localize`You have left ${data.slug}`);
-    } else {
-      const errors = handleError(error, response);
-      if (errors.detail.length) {
-        this.setLeaveTeamError(errors.detail[0].msg);
+      );
+      if (data) {
+        this.setTeamMembership(teamSlug, false);
+        this.snackBar.open($localize`You have left ${data.slug}`);
+      } else {
+        const errors = handleError(error, response);
+        if (errors.detail.length) {
+          this.setLeaveTeamError(errors.detail[0].msg);
+        }
       }
+    } finally {
+      this.setLeaveTeamLoading("");
     }
   }
 
   async joinTeam(teamSlug: string) {
     const orgSlug = this.organizationsService.activeOrganizationSlug();
     this.setJoinTeamLoading(teamSlug);
-    const { data, error, response } = await client.POST(
-      "/api/0/organizations/{organization_slug}/members/{member_id}/teams/{team_slug}/",
-      {
-        params: {
-          path: {
-            organization_slug: orgSlug,
-            member_id: "me",
-            team_slug: teamSlug,
+    try {
+      const { data, error, response } = await client.POST(
+        "/api/0/organizations/{organization_id_or_slug}/members/{member_id}/teams/{team_slug}/",
+        {
+          params: {
+            path: {
+              ...this.organizationsService.orgPath(orgSlug),
+              member_id: "me",
+              team_slug: teamSlug,
+            },
           },
         },
-      },
-    );
-    if (data) {
-      this.snackBar.open($localize`You joined ${data.slug}`);
-    } else {
-      const errors = handleError(error, response);
-      if (errors.detail.length) {
-        this.setJoinTeamError(errors.detail[0].msg);
+      );
+      if (data) {
+        this.setTeamMembership(teamSlug, true);
+        this.snackBar.open($localize`You joined ${data.slug}`);
+      } else {
+        const errors = handleError(error, response);
+        if (errors.detail.length) {
+          this.setJoinTeamError(errors.detail[0].msg);
+        }
       }
+    } finally {
+      this.setJoinTeamLoading("");
     }
   }
 
@@ -410,6 +425,29 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
       loading: initialState.loading,
       errors: initialState.errors,
     });
+  }
+
+  /**
+   * Update the team locally before refetching: reload() keeps serving the old
+   * org until it finishes, so the button would briefly flip back.
+   */
+  private setTeamMembership(teamSlug: string, isMember: boolean) {
+    this.organizationsService.activeOrganizationResource.update(
+      (org) =>
+        org && {
+          ...org,
+          teams: org.teams.map((team) =>
+            team.slug === teamSlug
+              ? {
+                  ...team,
+                  isMember,
+                  memberCount: team.memberCount + (isMember ? 1 : -1),
+                }
+              : team,
+          ),
+        },
+    );
+    this.organizationsService.refreshActiveOrganization();
   }
 
   private setLeaveTeamLoading(team: string) {

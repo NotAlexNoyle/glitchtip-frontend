@@ -1,9 +1,7 @@
-import { computed, effect, inject, Injectable } from "@angular/core";
+import { computed, inject, Injectable } from "@angular/core";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { client, handleError } from "../../shared/api/api";
 import { components } from "../api-schema";
-import { OrganizationsService } from "../organizations.service";
-import { SubscriptionService } from "../subscriptions/subscription.service";
 import { AuthService } from "src/app/auth.service";
 import { StatefulService } from "src/app/shared/stateful-service/signal-state.service";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
@@ -31,8 +29,6 @@ const mePath = { user_id: "me" } as const;
 })
 export class UserService extends StatefulService<UserState> {
   private snackBar = inject(MatSnackBar);
-  private organizationsService = inject(OrganizationsService);
-  private subscriptionService = inject(SubscriptionService);
 
   authService = inject(AuthService);
 
@@ -42,7 +38,10 @@ export class UserService extends StatefulService<UserState> {
       params: { path: mePath },
     },
   }));
-  user = computed(() => this.userResource.value());
+  user = computed(() => {
+    if (this.userResource.error()) return undefined;
+    return this.userResource.value();
+  });
   // Tracks throttle warnings dismissed by user in current session
   throttleWarningDismissedOrgs = computed(
     () => this.state().throttleWarningDismissedOrgs,
@@ -55,39 +54,6 @@ export class UserService extends StatefulService<UserState> {
   constructor() {
     super(initialState);
     setTimeout(() => this.refresh(), 10000);
-    effect(() => {
-      const user = this.user();
-      const orgSlug = this.organizationsService.activeOrganizationSlug();
-      const subscription = this.subscriptionService.subscription();
-      if (!user?.chatwootIdentifierHash) return;
-
-      const chatwootUser = {
-        email: user.email,
-        identifier_hash: user.chatwootIdentifierHash,
-      };
-      const customAttrs = orgSlug
-        ? {
-            organizationSlug: orgSlug,
-            plan: subscription ? subscription.product.name : "free",
-            planStatus: subscription?.status ?? "free",
-          }
-        : null;
-
-      const applyChatwoot = () => {
-        (window as any).$chatwoot.setUser(user.id, chatwootUser);
-        if (customAttrs) {
-          (window as any).$chatwoot.setCustomAttributes(customAttrs);
-        }
-      };
-
-      if ((window as any).$chatwoot) {
-        applyChatwoot();
-      } else {
-        window.addEventListener("chatwoot:ready", applyChatwoot, {
-          once: true,
-        });
-      }
-    });
   }
 
   /** Get and set current logged in user details from backend */
@@ -120,22 +86,29 @@ export class UserService extends StatefulService<UserState> {
     return false;
   }
 
-  updateUser(name: string, options: UserOptions) {
-    client
-      .PUT("/api/0/users/{user_id}/", {
-        params: {
-          path: mePath,
-        },
-        body: { name, options },
-      })
-      .then((result) => {
-        if (result.data) {
-          this.userResource.set(result.data);
-          this.snackBar.open("Preferences have been updated");
-        } else {
-          this.snackBar.open("Error attempting to update preferences");
-        }
-      });
+  /** `silent` skips the toasts, for callers that show the result inline. */
+  async updateUser(
+    name: string,
+    options: UserOptions,
+    { silent = false } = {},
+  ): Promise<boolean> {
+    const result = await client.PUT("/api/0/users/{user_id}/", {
+      params: {
+        path: mePath,
+      },
+      body: { name, options },
+    });
+    if (result.data) {
+      this.userResource.set(result.data);
+      if (!silent) {
+        this.snackBar.open($localize`Preferences have been updated`);
+      }
+      return true;
+    }
+    if (!silent) {
+      this.snackBar.open($localize`Error attempting to update preferences`);
+    }
+    return false;
   }
 
   clearUserUIState() {

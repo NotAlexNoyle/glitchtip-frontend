@@ -1,5 +1,9 @@
 import { seedBackend, requestLogin } from "./utils.cy";
-import { seededOrg, seededProject1, seededMonitorName } from "../fixtures/variables";
+import {
+  seededOrg,
+  seededProject1,
+  seededMonitorName,
+} from "../fixtures/variables";
 
 describe("List, add, update and delete uptime Monitors", () => {
   beforeEach(() => {
@@ -11,14 +15,15 @@ describe("List, add, update and delete uptime Monitors", () => {
     cy.visit(`/${seededOrg.slug}/uptime-monitors/`);
     cy.contains("seeded-monitor").click();
     cy.wait(1000);
-    cy.contains(`Uptime details for ${seededMonitorName}`);
-    cy.contains("This project has no uptime alerts configured");
+    cy.get("h1").should("contain", seededMonitorName);
+    cy.contains("[mat-tab-link]", "Alerts").click();
+    cy.contains("No uptime alerts");
     cy.get("#monitor-settings").click();
     cy.get("#monitor-name")
       .should("have.value", seededMonitorName)
       .clear()
       .type("new name");
-    cy.get("button").contains("Update Monitor").click();
+    cy.get("button").contains("Save monitor").click();
     cy.visit(`/${seededOrg.slug}/uptime-monitors/`);
     cy.contains("new name");
   });
@@ -27,12 +32,13 @@ describe("List, add, update and delete uptime Monitors", () => {
     cy.visit(`/${seededOrg.slug}/uptime-monitors/`);
     cy.contains(seededMonitorName).click();
     cy.get("#monitor-settings").click();
-    cy.on("window:confirm", (text) => {
-      expect(text).to.contains("Are you sure you want delete this monitor?");
-    });
     cy.get("#delete-monitor").click();
+    cy.contains(`Delete ${seededMonitorName}?`);
+    cy.contains("Its check history is deleted too.");
+    cy.get("[data-cy='dialog-confirm']").click();
+    cy.contains("Monitor has been deleted.");
     cy.visit(`/${seededOrg.slug}/uptime-monitors`);
-    cy.contains("cytestmonitor").should("not.exist");
+    cy.contains(seededMonitorName).should("not.exist");
   });
 
   it("Should not be able to add monitor with invalid values", () => {
@@ -43,7 +49,7 @@ describe("List, add, update and delete uptime Monitors", () => {
       .contains("GET")
       .click();
     cy.get("[data-cy=site-url]").type("invalid url");
-    cy.get("[data-cy=interval]").clear().type("86400");
+    cy.get("[data-cy=interval] input").clear().type("86400");
     cy.get("[data-cy=monitor-submit]").click();
     cy.get("[data-cy=expected-status]").clear();
     cy.contains("Enter a monitor name");
@@ -68,9 +74,9 @@ describe("List, add, update and delete uptime Monitors", () => {
       .get("mat-option")
       .contains("Heartbeat")
       .click();
-    cy.get("[data-cy=interval]").clear().type("605");
+    cy.get("[data-cy=interval] input").clear().type("605");
     cy.get("[data-cy=monitor-submit]").click();
-    cy.contains("Uptime details for second-monitor");
+    cy.get("h1").should("contain", "second-monitor");
     cy.visit(`/${seededOrg.slug}/uptime-monitors/`);
     cy.contains("second-monitor");
   });

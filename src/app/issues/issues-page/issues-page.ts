@@ -11,7 +11,7 @@ import {
   signal,
   ViewChild,
 } from "@angular/core";
-import { DatePipe, I18nPluralPipe } from "@angular/common";
+import { DatePipe, DecimalPipe } from "@angular/common";
 import { FormControl, FormGroup } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatCheckboxModule } from "@angular/material/checkbox";
@@ -41,13 +41,35 @@ import { IssueChart } from "./charts/issue-chart";
 import { PaginationButtons } from "src/app/list-elements/pagination-buttons/pagination-buttons";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { MatMenuModule } from "@angular/material/menu";
-import { SearchHelpConfig } from "../../list-elements/data-filter-bar/data-filter-bar.component";
+import {
+  SearchHelpConfig,
+  TREND_MEDIA_QUERY,
+} from "../../list-elements/data-filter-bar/data-filter-bar.component";
+import { StatusPillComponent } from "src/app/shared/status-pill/status-pill.component";
+import { ISSUE_STATUS } from "../issue-status";
+import { termValues } from "../search-terms";
+import { AssigneePickerComponent } from "src/app/shared/assignee-picker/assignee-picker";
+import {
+  AssigneeChoice,
+  assigneeLabel,
+} from "src/app/shared/assignee-picker/assignee-options.service";
+import { AssigneeFilterComponent } from "./assignee-filter/assignee-filter";
+import {
+  assignedFilter,
+  assignedValueFor,
+  withAssignedFilter,
+} from "../assignee-query";
+import { IssueActor } from "../interfaces";
+
+/** What the list searches when the URL has no query. */
+const DEFAULT_QUERY = "is:unresolved";
 
 @Component({
   templateUrl: "./issues-page.html",
   styleUrls: ["./issues-page.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    StatusPillComponent,
     MatTableModule,
     DataFilterBarComponent,
     MatCheckboxModule,
@@ -59,13 +81,15 @@ import { SearchHelpConfig } from "../../list-elements/data-filter-bar/data-filte
     RouterLink,
     IssueZeroStatesComponent,
     DatePipe,
+    DecimalPipe,
     DaysAgoPipe,
     DaysOldPipe,
-    I18nPluralPipe,
     ListAppBar,
     IssueChart,
     MatButtonToggleModule,
     PaginationButtons,
+    AssigneePickerComponent,
+    AssigneeFilterComponent,
   ],
   providers: [IssuesService],
 })
@@ -88,10 +112,24 @@ export class IssuesPage implements OnInit, OnDestroy {
   sort = input(undefined, { transform: stringAttribute });
   projects = input([], { alias: "project", transform: stringArrAttribute });
   environment = input(undefined, { transform: stringAttribute });
+  // Bulk actions send the same query the list shows, or they hit every status
+  listQuery = computed(() => this.query() ?? DEFAULT_QUERY);
+  readonly filtersActive = computed(() => !!this.environment());
+  // When the search's ✕ shows, so the empty state offers the same clear.
+  readonly searchClearable = computed(
+    () => this.listQuery().trim() !== "" || this.filtersActive(),
+  );
+  /** Someone searched or filtered, beyond the default list. */
+  readonly narrowed = computed(
+    () =>
+      !["", DEFAULT_QUERY].includes(this.listQuery().trim()) ||
+      this.filtersActive(),
+  );
 
   paginator = this.service.paginator;
   loading = this.service.loading;
   initialLoad = this.service.initialLoad;
+  initialLoadComplete = this.service.initialLoadComplete;
   form = new FormGroup({
     query: new FormControl(""),
   });
@@ -125,7 +163,21 @@ export class IssuesPage implements OnInit, OnDestroy {
   mediumScreenColumns = ["select", "title", "events"];
   isLargeScreen = signal(true);
   displayedColumns = signal(this.allColumns);
+  readonly assigneeLabel = assigneeLabel;
+  readonly assigneeFilter = computed(() => assignedFilter(this.listQuery()));
+  readonly statusOf = (status: IssueStatus) => ISSUE_STATUS[status];
+  // Statuses the search already names (is:resolved), so rows don't repeat them
+  private readonly queriedStatuses = computed(
+    () => new Set(termValues(this.listQuery(), "is")),
+  );
+  /** A row says its status only when it isn't unresolved and the search doesn't already. */
+  readonly showStatus = (status: IssueStatus) =>
+    status !== "unresolved" && !this.queriedStatuses().has(status);
   private lastClickedIssueId = signal<string | null>(null);
+  // The trend chart has a fixed width, so it needs room beyond the sidebar.
+  private readonly roomForTrend = toSignal(
+    this.breakPointObserver.observe(TREND_MEDIA_QUERY),
+  );
   breakPointSignal = toSignal(
     this.breakPointObserver.observe([
       Breakpoints.Medium,
@@ -144,17 +196,13 @@ export class IssuesPage implements OnInit, OnDestroy {
     this.organizationsService.activeOrganizationProjects;
   activeOrganization = this.organizationsService.activeOrganization;
   // errors = this.service.errors;
-  eventCountPluralMapping: { [k: string]: string } = {
-    "=1": "1 event",
-    other: "# events",
-  };
   sorts = [
-    { param: "-last_seen", display: "Last Seen" },
-    { param: "first_seen", display: "First Seen" },
-    { param: "-count", display: "Most Frequent" },
-    { param: "count", display: "Least Frequent" },
-    { param: "-priority", display: "Highest Priority" },
-    { param: "priority", display: "Lowest Priority" },
+    { param: "-last_seen", display: $localize`Last Seen` },
+    { param: "first_seen", display: $localize`First Seen` },
+    { param: "-count", display: $localize`Most Frequent` },
+    { param: "count", display: $localize`Least Frequent` },
+    { param: "-priority", display: $localize`Highest Priority` },
+    { param: "priority", display: $localize`Lowest Priority` },
   ];
 
   readonly searchHelp: SearchHelpConfig = {
@@ -175,6 +223,12 @@ export class IssuesPage implements OnInit, OnDestroy {
           "level:debug",
           "level:sample",
         ],
+        mutuallyExclusive: true,
+      },
+      {
+        title: $localize`Assignee`,
+        examples: ["assigned:me", "assigned:my_teams", "assigned:none"],
+        samples: ["assigned:#team", "assigned:email"],
         mutuallyExclusive: true,
       },
       {
@@ -216,7 +270,7 @@ export class IssuesPage implements OnInit, OnDestroy {
       this.service.updateParams({
         orgSlug: this.orgSlug(),
         cursor: this.cursor(),
-        query: this.query() ?? "is:unresolved",
+        query: this.listQuery(),
         start: this.start(),
         end: this.end(),
         sort: this.sort(),
@@ -271,10 +325,7 @@ export class IssuesPage implements OnInit, OnDestroy {
       }
     });
     effect(() => {
-      const query = this.query();
-      this.form.setValue({
-        query: query ?? "is:unresolved",
-      });
+      this.form.setValue({ query: this.listQuery() });
     });
     effect(() => {
       const sort = this.sort();
@@ -300,7 +351,11 @@ export class IssuesPage implements OnInit, OnDestroy {
     effect(() => {
       const breakPointResult = this.breakPointSignal();
       if (breakPointResult?.matches) {
-        this.displayedColumns.set(this.mediumScreenColumns);
+        this.displayedColumns.set(
+          this.roomForTrend()?.matches
+            ? this.allColumns
+            : this.mediumScreenColumns,
+        );
         if (breakPointResult.breakpoints[Breakpoints.XSmall]) {
           this.displayedColumns.set(this.xSmallScreenColumns);
         }
@@ -343,7 +398,7 @@ export class IssuesPage implements OnInit, OnDestroy {
           status,
           orgSlug,
           this.projects(),
-          this.query(),
+          this.listQuery(),
           this.start(),
           this.end(),
           this.environment(),
@@ -354,15 +409,31 @@ export class IssuesPage implements OnInit, OnDestroy {
     }
   }
 
+  assignSelected(choice: AssigneeChoice) {
+    const orgSlug = this.orgSlug();
+    if (!orgSlug) return;
+    this.service.assign(
+      orgSlug,
+      choice,
+      this.allResultsSelected()
+        ? {
+            projectIds: this.projects(),
+            query: this.listQuery(),
+            start: this.start(),
+            end: this.end(),
+            environment: this.environment(),
+          }
+        : undefined,
+    );
+  }
+
   mergeSelectedIssues() {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
-      restoreFocus: false,
-      height: "200px",
-      width: "350px",
       data: {
-        title: $localize`Merge issues`,
+        title: $localize`Merge issues?`,
         message: $localize`This action will merge your selected issues into a single issue.`,
         confirmText: $localize`Merge`,
+        destructive: false,
       },
     });
 
@@ -381,11 +452,8 @@ export class IssuesPage implements OnInit, OnDestroy {
       : this.numberOfSelectedIssues();
 
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
-      restoreFocus: false,
-      height: "200px",
-      width: "350px",
       data: {
-        title: $localize`Delete issues`,
+        title: $localize`Delete issues?`,
         message: $localize`Are you sure you want to delete ${count} issue(s)? You will permanently lose these issues and all associated events.`,
         confirmText: $localize`Delete`,
       },
@@ -398,7 +466,7 @@ export class IssuesPage implements OnInit, OnDestroy {
           this.service.bulkDeleteIssues(
             orgSlug,
             this.projects(),
-            this.query(),
+            this.listQuery(),
             this.start(),
             this.end(),
             this.environment(),
@@ -459,6 +527,38 @@ export class IssuesPage implements OnInit, OnDestroy {
   sortByChanged(event: MatSelectChange) {
     this.router.navigate([], {
       queryParams: { cursor: null, sort: event.value },
+      queryParamsHandling: "merge",
+    });
+  }
+
+  linkLabel(actor: IssueActor) {
+    return $localize`Show issues assigned to ${assigneeLabel(actor)}`;
+  }
+
+  /** The current query narrowed to one assignee, for the caption links. */
+  assigneeQuery(actor: IssueActor) {
+    return withAssignedFilter(this.listQuery(), assignedValueFor(actor));
+  }
+
+  filterByAssignee(value: string | null) {
+    // From the search box, so text typed there but not yet submitted is kept.
+    const query = withAssignedFilter(
+      this.form.value.query ?? this.listQuery(),
+      value,
+    );
+    this.form.patchValue({ query });
+    this.router.navigate([], {
+      queryParams: { query, cursor: null },
+      queryParamsHandling: "merge",
+    });
+  }
+
+  // The band's own filters; project and time range belong to the top app bar.
+  clearFilters() {
+    this.form.setValue({ query: "" });
+    // An empty query, not none: none means the is:unresolved default.
+    this.router.navigate([], {
+      queryParams: { query: "", environment: null, cursor: null },
       queryParamsHandling: "merge",
     });
   }

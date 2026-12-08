@@ -5,57 +5,15 @@ import createClient, {
 import type { paths } from "../../api/api-schema";
 import type { paths as allauthPaths } from "../../api/allauth-schema";
 import { getCSRFToken } from "../shared.utils";
-import { SERVER_ERROR, UNHANDLED_ERROR } from "../../constants";
 
-/** Represents structured django-ninja error raised from Pydantic validation */
-interface UnprocessableEntityDetail {
-  type: string;
-  loc: (string | number)[];
-  msg: string;
-  ctx?: { [key: string]: any };
-}
-
-/** Represents more generic error raised from django-ninja ValidationError List[DictStrAny] */
-type GenericErrorDetailItem = Record<string, any>;
-
-export interface NinjaErrorResponse {
-  detail: UnprocessableEntityDetail[] | GenericErrorDetailItem[];
-}
-
-export function isNinjaErrorResponse(
-  payload: any,
-): payload is NinjaErrorResponse {
-  if (typeof payload !== "object" || payload === null || !payload.detail) {
-    return false;
-  }
-  if (!Array.isArray(payload.detail)) {
-    return false;
-  }
-  return true;
-}
-
-export function handleError(
-  error: any,
-  response: Response,
-): NinjaErrorResponse {
-  switch (response.status) {
-    case 400:
-      if (error && typeof error === "object" && "detail" in error) {
-        return { detail: [{ msg: error.detail }] };
-      }
-      break;
-    case 404:
-      return { detail: [{ msg: response.statusText }] };
-    case 422:
-      if (isNinjaErrorResponse(error)) {
-        return error;
-      }
-      break;
-    case 500:
-      return { detail: [{ msg: SERVER_ERROR }] };
-  }
-  return { detail: [{ msg: UNHANDLED_ERROR }] };
-}
+export {
+  isNinjaErrorResponse,
+  apiErrorMessage,
+  getNinjaErrorResponse,
+  handleError,
+  ApiError,
+  type NinjaErrorResponse,
+} from "./api-errors";
 
 const csrfMiddleware: Middleware = {
   async onRequest({ request }) {
@@ -65,6 +23,31 @@ const csrfMiddleware: Middleware = {
     return request;
   },
 };
+
+/**
+ * Where to send a user whose session ended while the app was open: the login
+ * page, with the current page as `next` so logging in returns them to it, the
+ * same as `loggedInGuard` does for a visitor who was never logged in.
+ *
+ * Already on a login page, the URL is kept as it is: wrapping it would make
+ * the login page its own `next`, and logging in would leave the user on the
+ * login form.
+ */
+export function expiredSessionLoginUrl(
+  location: Pick<Location, "pathname" | "search" | "hash">,
+): string {
+  if (
+    location.pathname === "/login" ||
+    location.pathname.startsWith("/login/")
+  ) {
+    return location.pathname + location.search + location.hash;
+  }
+  const next = location.pathname + location.search + location.hash;
+  if (next === "/") {
+    return "/login";
+  }
+  return `/login?${new URLSearchParams({ next })}`;
+}
 
 const authErrorResponseMiddleware: Middleware = {
   async onResponse({ response, schemaPath }) {
@@ -81,7 +64,7 @@ const authErrorResponseMiddleware: Middleware = {
         body?.detail === "Authentication credentials were not provided."
       ) {
         localStorage.setItem("isAuthenticated", "false");
-        window.location.href = "/";
+        window.location.href = expiredSessionLoginUrl(window.location);
         return new Promise(() => {});
       }
     }

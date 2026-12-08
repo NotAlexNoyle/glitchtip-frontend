@@ -2,11 +2,37 @@ $font-path: "../fonts";
 $font-sans-serif: "Plex Sans";
 $font-mono: "Plex Mono";
 
-$shape-radius: 4px;
+// Size tokens as custom properties, so runtime code and the preview read them.
+@mixin root-tokens {
+  // Buttons, ghost selects and split buttons in bars and panel headers.
+  --gt-control-height: 32px;
+  // Controls, and what pops out of them (menus, dropdowns, tooltips).
+  --gt-radius-control: 4px;
+  // Surfaces on the page (cards, panels, tables, code blocks) and dialogs. A
+  // control inside a surface stays at 4px, close to concentric with 8px.
+  --gt-radius-surface: 8px;
+}
+
+$control-height: var(--gt-control-height);
+$shape-radius: var(--gt-radius-control);
+$surface-radius: var(--gt-radius-surface);
+// The layout corner where the top app bar turns down into the side nav's edge.
+$shell-radius: $surface-radius;
+
+// Light-mode brand red shared by the app and marketing; white text on it is 5:1.
+$brand-red: #cb3753;
+
+// A tag chip's key stays whole up to this width, so it can name its value.
+$tag-key-max: 20ch;
+// The cap where chips are tight: a phone-width panel, a crowded Tags line.
+$tag-key-max-tight: 16ch;
 
 $side-nav-width: 240px;
-$top-app-bar-height: 65px;
+$side-nav-collapsed-width: 72px;
+$top-app-bar-height: 52px;
 $mobile-nav-height: 44px;
+// Column header row of every table.
+$table-header-height: 32px;
 
 // These are the min width breakpoints used in the Angular CDK
 $Xsmall: 0px;

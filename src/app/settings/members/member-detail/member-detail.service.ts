@@ -1,10 +1,8 @@
 import { Injectable, computed, inject } from "@angular/core";
 import { MatSnackBar } from "@angular/material/snack-bar";
-import {
-  MemberRole,
-  MemberRoleDetail,
-} from "../../../api/organizations/organizations.interface";
+import { MemberRole } from "../../../api/organizations/organizations.interface";
 import { OrganizationsService } from "../../../api/organizations.service";
+import { OrganizationDetailService } from "../../../api/organizations/organization-detail.service";
 import { StatefulService } from "src/app/shared/stateful-service/signal-state.service";
 import { client, handleError } from "src/app/shared/api/api";
 import { components } from "src/app/api/api-schema";
@@ -15,7 +13,6 @@ type MemberDetail = components["schemas"]["OrganizationUserDetailSchema"];
 interface MemberDetailState {
   member: Member | null;
   memberTeams: string[] | null;
-  availableRoles: MemberRoleDetail[] | null;
   updateMemberRoleError: string;
   updateMemberRoleLoading: boolean;
   transferOrgOwnershipError: string;
@@ -25,7 +22,6 @@ interface MemberDetailState {
 const initialState: MemberDetailState = {
   member: null,
   memberTeams: null,
-  availableRoles: null,
   updateMemberRoleError: "",
   updateMemberRoleLoading: false,
   transferOrgOwnershipError: "",
@@ -35,11 +31,11 @@ const initialState: MemberDetailState = {
 @Injectable({ providedIn: "root" })
 export class MemberDetailService extends StatefulService<MemberDetailState> {
   private organizationsService = inject(OrganizationsService);
+  private organizationDetailService = inject(OrganizationDetailService);
   private snackBar = inject(MatSnackBar);
 
   readonly member = computed(() => this.state().member);
   readonly memberTeams = computed(() => this.state().memberTeams);
-  readonly availableRoles = computed(() => this.state().availableRoles);
   readonly updateMemberRoleError = computed(
     () => this.state().updateMemberRoleError,
   );
@@ -70,11 +66,11 @@ export class MemberDetailService extends StatefulService<MemberDetailState> {
       };
 
       const { data, error, response } = await client.PUT(
-        "/api/0/organizations/{organization_slug}/members/{member_id}/",
+        "/api/0/organizations/{organization_id_or_slug}/members/{member_id}/",
         {
           params: {
             path: {
-              organization_slug: orgSlug,
+              ...this.organizationsService.orgPath(orgSlug),
               member_id: parseInt(memberDetail.id),
             },
           },
@@ -83,6 +79,7 @@ export class MemberDetailService extends StatefulService<MemberDetailState> {
       );
       if (data) {
         this.setUpdateMemberRole(data);
+        this.organizationDetailService.organizationMembersResource.reload();
         this.snackBar.open(
           $localize`Successfully updated ${data.email}'s role to ${data.roleName}`,
         );
@@ -103,17 +100,19 @@ export class MemberDetailService extends StatefulService<MemberDetailState> {
 
     if (orgSlug && member) {
       const { data, error, response } = await client.POST(
-        "/api/0/organizations/{organization_slug}/members/{member_id}/set_owner/",
+        "/api/0/organizations/{organization_id_or_slug}/members/{member_id}/set_owner/",
         {
           params: {
             path: {
-              organization_slug: orgSlug,
+              ...this.organizationsService.orgPath(orgSlug),
               member_id: parseInt(member.id),
             },
           },
         },
       );
       if (data) {
+        // Both the new and the old owner's rows change.
+        this.organizationDetailService.organizationMembersResource.reload();
         this.snackBar.open(
           $localize`Successfully transferred organization account ownership to ${data.email}.`,
         );
@@ -129,10 +128,13 @@ export class MemberDetailService extends StatefulService<MemberDetailState> {
 
   async retrieveMemberDetail(orgSlug: string, memberId: number) {
     const { data } = await client.GET(
-      "/api/0/organizations/{organization_slug}/members/{member_id}/",
+      "/api/0/organizations/{organization_id_or_slug}/members/{member_id}/",
       {
         params: {
-          path: { organization_slug: orgSlug, member_id: memberId },
+          path: {
+            ...this.organizationsService.orgPath(orgSlug),
+            member_id: memberId,
+          },
         },
       },
     );
@@ -175,7 +177,6 @@ export class MemberDetailService extends StatefulService<MemberDetailState> {
     this.setState({
       member,
       memberTeams: member.teams,
-      availableRoles: (member as any).roles,
     });
   }
 }

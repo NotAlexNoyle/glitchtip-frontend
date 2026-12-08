@@ -1,8 +1,10 @@
+@use "controls";
 @use "variables" as vars;
+@use "issue-level";
 @use "@angular/material" as mat;
 
 $iconWidth: 56px;
-$selectColumnWidth: 60px;
+$selectColumnWidth: 44px;
 
 .wrapper {
   width: 100%;
@@ -62,17 +64,15 @@ table {
   }
 }
 
-.mat-column-selectAll {
-  width: $selectColumnWidth;
-}
-
+.mat-column-selectAll,
 .mat-column-select {
   width: $selectColumnWidth;
-  padding-left: 14px;
+  padding-left: var(--gt-space-2, 8px);
   padding-right: 0;
 }
 
 .mat-column-title {
+  padding-left: var(--gt-space-2, 8px);
   overflow-wrap: anywhere;
   hyphens: auto;
   padding-top: 5px;
@@ -91,19 +91,9 @@ table {
   padding: 0 24px;
 }
 
-.resolved {
-  > a {
-    text-decoration: line-through;
-  }
-}
-
-.resolved-icon,
-.unresolved-icon,
-.mute-icon {
-  margin-right: 5px;
-  padding-right: 4px;
-  color: var(--mat-sys-outline);
-  border-right: 1px solid var(--mat-sys-outline);
+// Only rows that are not unresolved say their state, with the issue page's pill.
+.row-status {
+  margin-inline-end: var(--gt-space-2, 8px);
   vertical-align: middle;
 }
 
@@ -127,30 +117,7 @@ table {
     width: 3px;
   }
 
-  &--sample:after {
-    background-color: var(--mat-sys-outline);
-  }
-  &--debug:after {
-    background-color: var(--mat-sys-outline-variant);
-  }
-  &--info:after {
-    background-color: var(--info-color);
-  }
-  &--warning:after {
-    background-color: var(--warning-color);
-  }
-  &--error:after {
-    background-color: var(--mat-sys-error);
-  }
-  &--fatal:after {
-    background-image: repeating-linear-gradient(
-      -60deg,
-      var(--mat-sys-error),
-      var(--mat-sys-error) 5px,
-      var(--mat-sys-surface) 5px,
-      var(--mat-sys-surface) 10px
-    );
-  }
+  @include issue-level.accent;
 }
 
 .stats-cell-content {
@@ -162,4 +129,27 @@ table {
   display: flex;
   justify-content: flex-start;
   width: 270px;
+}
+
+// The assignee fact; a filter link, so it underlines on hover.
+.row-assignee {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include controls.focus-ring;
+  }
+
+  // The template's whitespace already gives the dot some room on the left.
+  // Inline-block, so the hover underline stays under the name, not the dot.
+  &::before {
+    @include controls.middot(var(--gt-space-2, 8px), var(--gt-space-1, 4px));
+    display: inline-block;
+  }
 }

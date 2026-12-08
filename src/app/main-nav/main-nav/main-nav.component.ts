@@ -1,9 +1,13 @@
 import {
   Component,
   ChangeDetectionStrategy,
+  ElementRef,
+  Injector,
+  afterNextRender,
   inject,
   computed,
   signal,
+  viewChild,
 } from "@angular/core";
 import { Router } from "@angular/router";
 import { MainNavService } from "../main-nav.service";
@@ -18,11 +22,13 @@ import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
 import { RouterLink, RouterLinkActive } from "@angular/router";
 import { MatToolbarModule } from "@angular/material/toolbar";
-import { MatSidenavModule } from "@angular/material/sidenav";
+import { MatSidenavContent, MatSidenavModule } from "@angular/material/sidenav";
 import { MatMenuModule } from "@angular/material/menu";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { AuthService } from "src/app/auth.service";
 import { OrganizationsService } from "src/app/api/organizations.service";
+import { SelectGhostDirective } from "src/app/shared/select-ghost.directive";
+import { SSO_ICON } from "src/app/settings/sso/sso-icon";
 import {
   MatSelect,
   MatSelectChange,
@@ -36,6 +42,8 @@ interface NavItem {
   requiresFeature?: string;
   exactRoute?: boolean;
 }
+
+const COLLAPSED_KEY = "glitchtip-sidenav-collapsed";
 
 @Component({
   selector: "gt-main-nav",
@@ -57,6 +65,7 @@ interface NavItem {
     MatCardModule,
     MobileNavToolbarComponent,
     SupportMenuComponent,
+    SelectGhostDirective,
   ],
 })
 export class MainNavComponent {
@@ -66,6 +75,8 @@ export class MainNavComponent {
   private auth = inject(AuthService);
   private settingsService = inject(SettingsService);
   private userService = inject(UserService);
+  private injector = inject(Injector);
+  private content = viewChild(MatSidenavContent, { read: ElementRef });
 
   navItems: NavItem[] = [
     {
@@ -92,7 +103,7 @@ export class MainNavComponent {
     },
     {
       name: $localize`Projects`,
-      icon: "team_dashboard",
+      icon: "folder",
       route: ["org_slug", "projects"],
     },
     {
@@ -129,6 +140,11 @@ export class MainNavComponent {
       icon: "people",
       route: ["org_slug", "settings", "members"],
     },
+    {
+      name: $localize`Single sign-on`,
+      icon: SSO_ICON,
+      route: ["org_slug", "settings", "sso"],
+    },
   ];
 
   profileMenuItems: NavItem[] = [
@@ -149,7 +165,7 @@ export class MainNavComponent {
       route: ["/profile", "notifications"],
     },
     {
-      name: $localize`Auth Tokens`,
+      name: $localize`Auth tokens`,
       icon: "vpn_key",
       route: ["/profile", "auth-tokens"],
     },
@@ -165,7 +181,10 @@ export class MainNavComponent {
 
   visibleOrgMenuItems = this.orgMenuItems;
 
-  isCollapsed = signal(false);
+  // Remembered per browser; the mobile drawer always opens full width.
+  isCollapsed = signal(
+    !this.mainNav.mobileNav() && localStorage.getItem(COLLAPSED_KEY) === "true",
+  );
 
   getRouteWithOrgSlug(route: string[]) {
     return route.map((item) =>
@@ -212,7 +231,18 @@ export class MainNavComponent {
 
   toggleCollapse() {
     this.isCollapsed.update((val) => !val);
-    this.dispatchResizeEvent();
+    localStorage.setItem(COLLAPSED_KEY, this.isCollapsed().toString());
+    // Charts redraw on resize, so tell them once the page edge has settled.
+    afterNextRender(
+      () => {
+        const moves = this.content()?.nativeElement.getAnimations() ?? [];
+        Promise.all(moves.map((move: Animation) => move.finished)).then(
+          () => this.dispatchResizeEvent(),
+          () => undefined, // Toggled again mid-way; that toggle reports.
+        );
+      },
+      { injector: this.injector },
+    );
   }
 
   closeSideNav() {

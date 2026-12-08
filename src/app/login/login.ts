@@ -1,6 +1,7 @@
 import {
   Component,
   OnInit,
+  computed,
   inject,
   effect,
   ChangeDetectionStrategy,
@@ -12,10 +13,13 @@ import {
   FormControl,
 } from "@angular/forms";
 import { ActivatedRoute, RouterLink } from "@angular/router";
+import { toSignal } from "@angular/core/rxjs-interop";
+import { map } from "rxjs/operators";
 import { MatButtonModule } from "@angular/material/button";
 import { MatInputModule } from "@angular/material/input";
 import { MatFormFieldModule } from "@angular/material/form-field";
-import { MatCardModule } from "@angular/material/card";
+import { PanelComponent } from "../shared/panel/panel.component";
+import { AuthBrandComponent } from "../shared/auth-brand/auth-brand.component";
 import { MarkdownComponent, provideMarkdown } from "ngx-markdown";
 import { FormErrorComponent } from "../shared/forms/form-error/form-error.component";
 import { LoginWebAuthnComponent } from "./login-webauthn/login-webauthn.component";
@@ -28,15 +32,16 @@ import { SettingsService } from "../api/settings.service";
 import { AuthSvgComponent } from "../shared/auth-svg/auth-svg.component";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { components } from "../api/api-schema";
+import { apiResource } from "../shared/api/api-resource-factory";
 
 type SocialApp = components["schemas"]["SocialAppSchema"];
 
 @Component({
   selector: "gt-login",
   templateUrl: "./login.html",
-  styleUrls: ["./login.scss"],
   imports: [
-    MatCardModule,
+    PanelComponent,
+    AuthBrandComponent,
     MarkdownComponent,
     LoginTotpComponent,
     LoginWebAuthnComponent,
@@ -75,7 +80,20 @@ export class LoginComponent
   });
   instanceName = this.settings.instanceName;
 
-  socialApps = this.settings.socialApps;
+  /** Set on an organization's own login page, /login/<org slug>. */
+  orgSlug = toSignal(
+    this.activatedRoute.paramMap.pipe(map((params) => params.get("org-slug"))),
+  );
+  #orgLoginSettings = apiResource(this.orgSlug, (slug) => ({
+    url: "/api/settings/{organization_slug}/",
+    options: { params: { path: { organization_slug: slug } } },
+  }));
+  orgLoginSettingsLoaded = computed(() => this.#orgLoginSettings.hasValue());
+  socialApps = computed(() =>
+    this.orgSlug()
+      ? (this.#orgLoginSettings.value()?.socialApps ?? [])
+      : this.settings.socialApps(),
+  );
   enableUserRegistration = this.settings.enableUserRegistration;
   enableSocialAppsUserRegistration =
     this.settings.enableSocialAppsUserRegistration;

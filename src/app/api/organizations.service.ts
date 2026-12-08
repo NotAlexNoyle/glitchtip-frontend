@@ -1,7 +1,8 @@
-import { computed, inject, Injectable, signal } from "@angular/core";
+import { computed, inject, Injectable, signal, untracked } from "@angular/core";
 import { client } from "../shared/api/api";
 import { AuthService } from "../auth.service";
 import { apiResource } from "../shared/api/api-resource-factory";
+import { scopesFor, type Scope } from "./organizations/org-access";
 
 @Injectable({
   providedIn: "root",
@@ -32,17 +33,26 @@ export class OrganizationsService {
   activeOrganizationResource = apiResource(
     this.activeOrganizationSlug,
     (slug) => ({
-      url: "/api/0/organizations/{organization_slug}/",
+      url: "/api/0/organizations/{organization_id_or_slug}/",
       options: {
         params: {
-          path: { organization_slug: slug },
+          path: this.orgPath(slug),
         },
       },
     }),
   );
-  organizations = computed(() => this.organizationsResource.value() || []);
-  organizationsCount = computed(() => this.organizations.length);
-  activeOrganization = computed(() => this.activeOrganizationResource.value());
+  organizations = computed(() => {
+    if (this.organizationsResource.error()) return [];
+    return this.organizationsResource.value() || [];
+  });
+  #orgIdsBySlug = computed(
+    () => new Map(this.organizations().map((org) => [org.slug, org.id])),
+  );
+  organizationsCount = computed(() => this.organizations().length);
+  activeOrganization = computed(() => {
+    if (this.activeOrganizationResource.error()) return undefined;
+    return this.activeOrganizationResource.value();
+  });
   organizationsLoaded = computed(
     () =>
       this.organizationsResource.hasValue() ||
@@ -60,22 +70,51 @@ export class OrganizationsService {
   initialLoad = computed(
     () => this.organizationsLoaded() && this.activeOrganizationLoaded(),
   );
-  access = computed(() => this.activeOrganization()?.access || []);
-  accessProjectWrite = computed(() => this.access().includes("project:write"));
-  accessTeamWrite = computed(
-    () =>
-      this.access().includes("project:write") ||
-      this.access().includes("org:write"),
+  /**
+   * Scopes for the org being viewed, or none while activeOrganization still
+   * holds the first-org fallback, so every gate fails closed.
+   */
+  access = computed(() =>
+    scopesFor(this.activeOrganization(), this.selectedOrganizationSlug()),
   );
-  accessMemberWrite = computed(
-    () =>
-      this.access().includes("member:admin") ||
-      this.access().includes("member:write"),
-  );
-  accessOrgAdmin = computed(() => this.access().includes("org:admin"));
+  #hasScope = (...required: Scope[]) =>
+    computed(() => required.some((scope) => this.access().has(scope)));
+  canWriteProject = this.#hasScope("project:write", "project:admin");
+  canAdminProject = this.#hasScope("project:admin");
+  canWriteTeam = this.#hasScope("team:write", "team:admin");
+  canAdminTeam = this.#hasScope("team:admin");
+  canWriteOrg = this.#hasScope("org:write", "org:admin");
+  /** org:admin is granted only to the Owner role. */
+  canAdminOrg = this.#hasScope("org:admin");
+  canWriteMember = this.#hasScope("member:write", "member:admin");
+  canAdminMember = this.#hasScope("member:admin");
 
   constructor() {
     setTimeout(() => this.refresh(), 30000);
+  }
+
+  /**
+   * The value for an API path's {organization_id_or_slug}: the org's id, which
+   * saves the backend a slug lookup. Falls back to the slug, which the backend
+   * also accepts, for an org the org list doesn't have (yet). Reads the list
+   * untracked, so a call from a resource's params or a computed doesn't refetch
+   * once the list loads. Loaders and plain methods don't track signals anyway.
+   */
+  orgIdOrSlug(slug: string): string {
+    return untracked(this.#orgIdsBySlug).get(slug) ?? slug;
+  }
+
+  /**
+   * Path params for an org-scoped endpoint. Spread it when the path has more
+   * params: `path: { ...orgPath(slug), project_slug }`.
+   *
+   * Specs that stub this service with `useValue` must include `orgPath` once
+   * the code under test makes an org-scoped request; without it the request
+   * throws a TypeError from inside the resource.
+   * `(slug) => ({ organization_id_or_slug: slug })` is enough.
+   */
+  orgPath(slug: string): { organization_id_or_slug: string } {
+    return { organization_id_or_slug: this.orgIdOrSlug(slug) };
   }
 
   setActiveOrganizationSlug(slug: string | null) {

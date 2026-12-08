@@ -1,8 +1,10 @@
-<mat-sidenav-container>
+<mat-sidenav-container
+  [class.nav-docked]="isLoggedIn() && !mobileNav()"
+  [class.nav-collapsed]="isCollapsed()"
+>
   @if (isLoggedIn()) {
     <mat-sidenav
       #sidenav
-      class="mat-elevation-z4"
       [disableClose]="!mobileNav()"
       [opened]="navOpen()"
       (closed)="closeSideNav()"
@@ -51,47 +53,49 @@
           >
         </div>
       } @else {
-        <mat-form-field
-          appearance="outline"
-          subscriptSizing="dynamic"
-          class="org-dropdown-container"
-        >
-          <mat-select
-            #orgSelect
-            data-cy="orgSelect"
-            [value]="activeOrganizationSlug()"
-            formControlName="orgSelectControl"
-            (selectionChange)="onOrgSelectChange($event, orgSelect)"
-            hideSingleSelectionIndicator
-            canSelectNullableOptions
-          >
-            @for (
-              organization of organizations();
-              track organization.id;
-              let last = $last
-            ) {
-              <mat-option [value]="organization.slug">
-                {{ organization.name }}
-              </mat-option>
-              @if (last) {
-                <mat-divider class="dropdown-divider"></mat-divider>
+        <div class="org-dropdown-container">
+          <span gtSelectGhost class="org-select">
+            <mat-select
+              #orgSelect
+              data-cy="orgSelect"
+              i18n-aria-label
+              aria-label="Organization"
+              [value]="activeOrganizationSlug()"
+              formControlName="orgSelectControl"
+              (selectionChange)="onOrgSelectChange($event, orgSelect)"
+              hideSingleSelectionIndicator
+              canSelectNullableOptions
+            >
+              @for (
+                organization of organizations();
+                track organization.id;
+                let last = $last
+              ) {
+                <mat-option [value]="organization.slug">
+                  {{ organization.name }}
+                </mat-option>
+                @if (last) {
+                  <mat-divider class="dropdown-divider"></mat-divider>
+                }
               }
-            }
-            @if (canCreateOrg()) {
-              <mat-option data-cy="createNewLink" i18n
-                >Create organization</mat-option
-              >
-            } @else {
-              <mat-option
-                disabled
-                matTooltip="Organization creation is currently disabled"
-                matTooltipPosition="below"
-              >
-                Create organization
-              </mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
+              @if (canCreateOrg()) {
+                <mat-option data-cy="createNewLink" i18n
+                  >Create organization</mat-option
+                >
+              } @else {
+                <mat-option
+                  i18n
+                  i18n-matTooltip
+                  disabled
+                  matTooltip="Organization creation is currently disabled"
+                  matTooltipPosition="below"
+                >
+                  Create organization
+                </mat-option>
+              }
+            </mat-select>
+          </span>
+        </div>
       }
       <mat-nav-list>
         <mat-divider class="nav-section-divider"></mat-divider>
@@ -107,7 +111,7 @@
               matTooltipPosition="right"
             >
               <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
-              <span class="nav-text">{{ item.name }}</span>
+              <span matListItemTitle class="nav-text">{{ item.name }}</span>
             </a>
           } @else {
             <mat-list-item
@@ -117,7 +121,7 @@
               matTooltipPosition="right"
             >
               <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
-              <span class="nav-text">{{ item.name }}</span>
+              <span matListItemTitle class="nav-text">{{ item.name }}</span>
             </mat-list-item>
           }
         }
@@ -139,7 +143,7 @@
             mat-list-item
             [matMenuTriggerFor]="orgMenu"
             [disabled]="!activeOrganization()"
-            [class.active-section]="orgWrapper.isActive"
+            [class.mdc-list-item--activated]="orgWrapper.isActive"
             matTooltip="Organization"
             [matTooltipDisabled]="!isCollapsed()"
             matTooltipPosition="right"
@@ -154,7 +158,7 @@
           @for (item of visibleOrgMenuItems; track item.route) {
             <a
               [routerLink]="getRouteWithOrgSlug(item.route)"
-              style="display: none"
+              hidden
             ></a>
           }
         </div>
@@ -173,7 +177,7 @@
           <button
             mat-list-item
             [matMenuTriggerFor]="profileMenu"
-            [class.active-section]="profileWrapper.isActive"
+            [class.mdc-list-item--activated]="profileWrapper.isActive"
             matTooltip="Profile"
             [matTooltipDisabled]="!isCollapsed()"
             matTooltipPosition="right"
@@ -186,7 +190,7 @@
             </div>
           </button>
           @for (item of profileMenuItems; track item.route) {
-            <a [routerLink]="item.route" style="display: none"></a>
+            <a [routerLink]="item.route" hidden></a>
           }
         </div>
 

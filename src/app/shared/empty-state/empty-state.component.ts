@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+} from "@angular/core";
 import { MatIconModule } from "@angular/material/icon";
 
 /**
@@ -6,11 +12,13 @@ import { MatIconModule } from "@angular/material/icon";
  * action. Use it wherever a list, table or panel has no data so every empty
  * state reads the same. Project a single button for the action. Set headingLevel
  * to match the surrounding page so the title lands in the right place in the
- * heading outline.
+ * heading outline. Set tall on page-level list boxes so the content sits lower
+ * instead of hugging the top of the box.
  */
 @Component({
   selector: "gt-empty-state",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { "[attr.title]": "null", "[class.tall]": "tall()" },
   imports: [MatIconModule],
   template: `
     <div class="empty-state">
@@ -26,8 +34,8 @@ import { MatIconModule } from "@angular/material/icon";
       >
         {{ title() }}
       </p>
-      @if (message()) {
-        <p class="empty-state__message">{{ message() }}</p>
+      @for (line of paragraphs(); track $index) {
+        <p class="empty-state__message">{{ line }}</p>
       }
       <span class="empty-state__action"><ng-content></ng-content></span>
     </div>
@@ -38,8 +46,8 @@ import { MatIconModule } from "@angular/material/icon";
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: var(--gt-space-2, 8px);
-      padding: var(--gt-space-7, 48px) var(--gt-space-4, 16px);
+      gap: var(--gt-space-2);
+      padding: var(--gt-space-7) var(--gt-space-4);
       color: var(--mat-sys-on-surface-variant);
     }
     .empty-state__icon {
@@ -55,20 +63,29 @@ import { MatIconModule } from "@angular/material/icon";
     }
     .empty-state__message {
       margin: 0;
-      max-width: 44ch;
+      max-width: var(--gt-measure-narrow);
       font: var(--mat-sys-body-medium);
     }
     .empty-state__action {
-      margin-top: var(--gt-space-2, 8px);
+      margin-top: var(--gt-space-2);
     }
     .empty-state__action:empty {
       display: none;
+    }
+    /* Page-level list boxes are tall, so they get a roomier fixed top gap. */
+    :host(.tall) .empty-state {
+      padding-block-start: calc(var(--gt-space-7) * 2);
     }
   `,
 })
 export class EmptyStateComponent {
   readonly icon = input<string>("");
   readonly title = input.required<string>();
-  readonly message = input<string>("");
+  /** One sentence; a list renders one paragraph per message. */
+  readonly message = input<string | readonly string[]>("");
   readonly headingLevel = input<number>(3);
+  readonly tall = input(false, { transform: booleanAttribute });
+  protected readonly paragraphs = computed(() =>
+    ([] as string[]).concat(this.message()).filter(Boolean),
+  );
 }

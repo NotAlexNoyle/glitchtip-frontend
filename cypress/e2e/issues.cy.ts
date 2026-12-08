@@ -26,6 +26,7 @@ describe("Issues Page", () => {
         "GET",
         "/api/0/organizations/*/issues/?query=is%3Aunresolved",
       ).as("initialIssuesRequest");
+      cy.intercept("GET", /\/api\/0\/organizations\/(\?|$)/).as("orgList");
       cy.visit(`/${seededOrg.slug}/issues`);
       cy.wait("@initialIssuesRequest");
 
@@ -34,11 +35,22 @@ describe("Issues Page", () => {
       cy.get("[data-cy=bulkUpdateProject]").click();
       cy.contains("All 55 issues are currently selected");
 
-      cy.intercept("PUT", "/api/0/organizations/*/issues/").as(
+      cy.intercept("PUT", "/api/0/organizations/*/issues/?*").as(
         "issuesUpdateRequest",
       );
-      cy.get("[data-cy='bulkMarkResolved']").click();
-      cy.wait("@issuesUpdateRequest");
+      // A request made before the org list loads falls back to the slug, so
+      // only one made after it is sure to carry the id.
+      cy.wait("@orgList").then(({ response }) => {
+        const org = response!.body.find(
+          (o: { slug: string }) => o.slug === seededOrg.slug,
+        );
+        cy.get("[data-cy='bulkMarkResolved']").click();
+        cy.wait("@issuesUpdateRequest")
+          .its("request.url")
+          .should("contain", `/api/0/organizations/${org.id}/issues/`)
+          // Select all must keep the list's query, or it resolves every status
+          .and("contain", "query=is%3Aunresolved");
+      });
       cy.log(
         "To ensure this made a successful network call, we search for resolved events.",
       );
@@ -50,7 +62,7 @@ describe("Issues Page", () => {
       cy.get('[data-cy="list-search-form"]').submit();
       cy.wait("@resolvedIssuesRequest");
 
-      cy.get('[data-cy="list-title"]').contains("Issues (55)");
+      cy.get('[data-cy="list-title"] .tab-count').should("have.text", "55");
     },
   );
 });

@@ -22,8 +22,11 @@
   }
 
   @media (min-width: vars.$large) {
-    display: flex;
-    border-radius: vars.$shape-radius;
+    // Equal columns; auto-flow keeps it count-agnostic (don't hard-code a count).
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    border-radius: vars.$surface-radius;
 
     mat-card + mat-card {
       border-left: none;
@@ -34,16 +37,15 @@
     text-align: left;
 
     @media (min-width: vars.$large) {
-      flex: 1;
       border-radius: 0;
       --mat-card-container-elevation-shadow: none;
 
       &:first-child {
-        border-radius: vars.$shape-radius 0 0 vars.$shape-radius;
+        border-radius: vars.$surface-radius 0 0 vars.$surface-radius;
       }
 
       &:last-child {
-        border-radius: 0 vars.$shape-radius vars.$shape-radius 0;
+        border-radius: 0 vars.$surface-radius vars.$surface-radius 0;
       }
     }
 

@@ -1,12 +1,21 @@
-@use "sass:meta";
 @use "sass:map";
 @use "@angular/material" as mat;
 @use "./assets/styles/theme-colors" as custom-theme;
 @use "./assets/styles/material-overrides";
 @use "./assets/styles/variables" as vars;
+@use "./assets/styles/controls";
 @use "./assets/styles/font-files";
+@use "./assets/styles/page-header";
 @use "./assets/styles/resets";
+@use "./assets/styles/record-band";
+@use "./assets/styles/filter-bar";
+@use "./assets/styles/list-row";
+@use "./assets/styles/panel-rows";
+@use "./assets/styles/tag-chip";
+@use "./assets/styles/code";
 @use "./scss/auth-forms";
+@use "./assets/styles/auth-page";
+@use "./assets/styles/settings-section";
 
 html {
   color-scheme: light dark;
@@ -19,13 +28,20 @@ html {
   );
 }
 
-// Brand color override
-@media (prefers-color-scheme: dark) {
-  :root {
-    --mat-sys-primary: #d94a5f;
-    --mat-sys-on-primary: #ffffff;
-    --mat-sys-error: #f54e6f;
-  }
+// Brand colors as light/dark pairs, so they follow color-scheme like the rest
+// of the theme.
+html {
+  @include mat.theme-overrides(
+    (
+      primary: light-dark(vars.$brand-red, #d94a5f),
+      on-primary: light-dark(#ffffff, #ffffff),
+      error: light-dark(#ba1434, #f54e6f),
+    )
+  );
+  // Hover and press on red fills: the same red a step darker, since a grey
+  // state layer muddies it.
+  --gt-primary-hover: oklch(from var(--mat-sys-primary) calc(l - 0.05) c h);
+  --gt-primary-pressed: oklch(from var(--mat-sys-primary) calc(l - 0.1) c h);
 }
 
 // Extended color
@@ -46,6 +62,11 @@ html {
   --uptime-color: #8a2387;
   --logs-color: #2196f3;
 
+  // Monitor status roles
+  --gt-monitor-up: var(--success-color);
+  --gt-monitor-down: var(--mat-sys-error);
+  --gt-monitor-none: var(--mat-sys-outline);
+
   // Log severity palette: AA-compliant per mode (darker on light, bright on dark)
   --log-error-color: light-dark(#c62828, #ef4444);
   --log-warn-color: light-dark(#a16207, #f59e0b);
@@ -53,48 +74,86 @@ html {
   --log-debug-color: light-dark(#6d28d9, #a78bfa);
   --log-trace-color: light-dark(#4b5563, #9ca3af);
   --log-service-color: light-dark(#047857, #10b981);
+
+  // Issue level roles
+  --gt-level-sample: var(--mat-sys-outline);
+  --gt-level-debug: var(--mat-sys-outline-variant);
+  --gt-level-info: var(--info-color);
+  --gt-level-warning: var(--warning-color);
+  --gt-level-error: var(--mat-sys-error);
+  --gt-level-fatal: var(--mat-sys-error);
 }
 
-.light {
-  @include meta.load-css("prismjs/themes/prism.css");
-}
+// Spacing scale
+:root {
+  --gt-space-unit: 4px;
+  --gt-space-0: 0;
+  --gt-space-1: var(--gt-space-unit);
+  --gt-space-2: calc(var(--gt-space-unit) * 2);
+  --gt-space-3: calc(var(--gt-space-unit) * 3);
+  --gt-space-4: calc(var(--gt-space-unit) * 4);
+  --gt-space-5: calc(var(--gt-space-unit) * 6);
+  --gt-space-6: calc(var(--gt-space-unit) * 8);
+  --gt-space-7: calc(var(--gt-space-unit) * 12);
+  // The page body's side padding; the app bars and full-bleed bands read it too.
+  --gt-page-inset: var(--gt-space-4);
 
-.dark {
-  @include meta.load-css("prismjs/themes/prism-tomorrow.css");
-}
+  @media screen and (max-width: vars.$small - 1) {
+    --gt-page-inset: 15px;
+  }
 
-.light,
-.dark {
-  @include meta.load-css("prismjs/plugins/line-numbers/prism-line-numbers.css");
-  @include meta.load-css(
-    "prismjs/plugins/line-highlight/prism-line-highlight.css"
-  );
-
-  pre[class*="language-"] {
-    border-radius: vars.$shape-radius;
-    border: none;
-    box-shadow: none;
+  // A second sticky bar (the event bar) sticks under the top app bar, which sticks from tablet.
+  @media screen and (min-width: vars.$tablet) {
+    --gt-sticky-top: #{vars.$top-app-bar-height};
   }
 }
 
-mat-card-content {
-  font-family: vars.$font-sans-serif;
+// Control height and radii, defined in _variables.scss.
+:root {
+  @include vars.root-tokens;
+}
+
+// Reading widths for running text, in characters so they follow font size.
+:root {
+  --gt-measure: 70ch;
+  --gt-measure-narrow: 44ch;
 }
 
 a {
   color: var(--mat-sys-on-background);
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 a:hover {
   text-decoration: underline;
 }
 
+// A link inside a sentence: underlined, in the text color, normal weight.
+// Standalone links (row names, nav) keep the bold global style above.
+%inline-link {
+  color: var(--mat-sys-on-surface);
+  font-weight: inherit;
+  text-decoration: underline;
+}
+
+.gt-prose a,
+.page-intro a {
+  @extend %inline-link;
+}
+
+// One or two sentences of orientation between a page's title and its content.
+.page-intro {
+  max-width: var(--gt-measure);
+  margin: 0 0 var(--gt-space-5, 24px);
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+}
+
 // Used across auth components
 .auth-link {
-  color: var(--mat-sys-primary);
-  text-decoration: underline;
+  @extend %inline-link;
+  font-weight: bold;
 }
 
 // Global rule because link is rendered in markdown
@@ -104,8 +163,7 @@ a:hover {
     margin-bottom: 0;
   }
   a {
-    color: var(--mat-sys-primary);
-    text-decoration: underline;
+    @extend %inline-link;
   }
 }
 
@@ -131,6 +189,14 @@ markdown ol {
 body {
   background-color: var(--mat-sys-background);
   color: var(--mat-sys-on-background);
+  font-family: vars.$font-sans-serif;
+}
+
+// The chart library draws axis and legend labels as bare SVG text, which
+// defaults to serif and black. Put them on the app font and a muted role.
+.ng-charts text {
+  font-family: vars.$font-sans-serif;
+  fill: var(--mat-sys-on-surface-variant);
 }
 
 .flex-common {
@@ -140,14 +206,7 @@ body {
   flex-wrap: wrap;
 }
 
-.project-card-wrapper {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax((290px), 1fr));
-  grid-gap: 24px;
-}
-
-header.page-header,
-header.projects-section-header {
+header.page-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -185,10 +244,10 @@ mat-sidenav-container {
 
 .l-body {
   max-width: 1100px;
-  padding-left: 24px;
-  padding-right: 24px;
-  margin-top: 15px;
-  margin-bottom: 16px;
+  padding-left: var(--gt-page-inset);
+  padding-right: var(--gt-page-inset);
+  margin-top: var(--gt-page-inset);
+  margin-bottom: var(--gt-page-inset);
   margin-left: auto;
   margin-right: auto;
 
@@ -201,7 +260,7 @@ mat-sidenav-container {
     flex-direction: column;
     box-sizing: border-box;
     height: calc(100vh - vars.$top-app-bar-height);
-    padding-top: 15px;
+    padding-top: var(--gt-page-inset);
     margin-top: 0;
     margin-bottom: 0;
 
@@ -209,15 +268,29 @@ mat-sidenav-container {
       height: calc(100vh - vars.$top-app-bar-height - vars.$mobile-nav-height);
     }
   }
-
-  @media screen and (max-width: vars.$small - 1) {
-    padding-left: 15px;
-    padding-right: 15px;
-  }
 }
 
 .u-hidden {
   display: none;
+}
+
+// In-page subheading, such as a gt-list label.
+.gt-subheading {
+  margin: 0 0 var(--gt-space-2, 8px);
+  font: var(--mat-sys-title-small);
+  font-weight: 600;
+  color: var(--mat-sys-on-surface);
+}
+
+.gt-subheading:has(+ .gt-subheading__description) {
+  margin-bottom: var(--gt-space-1, 4px);
+}
+
+.gt-subheading__description {
+  max-width: var(--gt-measure, 70ch);
+  margin: 0 0 var(--gt-space-3, 12px);
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
 }
 
 .full-width {
@@ -255,6 +328,38 @@ mat-sidenav-container {
 .input-icon-button {
   @extend .small-icon-button;
   margin-right: 8px;
+}
+
+// Content starts 16px under a tab bar; a tab panel inside a card has its padding.
+mat-tab-nav-panel:not(mat-card-content > *) {
+  display: block;
+  padding-top: var(--gt-space-4, 16px);
+}
+
+// Material pads the 20px radio icon out to its state layer; pull that back
+// so the circles line up with the section text at any density.
+.gt-radio-column,
+.gt-radio-row {
+  display: flex;
+  margin-inline-start: calc((20px - var(--mat-radio-state-layer-size)) / 2);
+}
+
+.gt-radio-column {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.gt-radio-row {
+  flex-wrap: wrap;
+  column-gap: var(--gt-space-4, 16px);
+}
+
+// What the current value means, under its control.
+.gt-field-hint {
+  max-width: var(--gt-measure);
+  margin: var(--gt-space-2, 8px) 0 0;
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
 }
 
 // Search-syntax help popover (rendered in the CDK overlay; styles must be global).
@@ -336,6 +441,40 @@ mat-sidenav-container {
   color: var(--mat-sys-outline);
 }
 
+// Separates groups of different kinds of bar controls, see DESIGN.md
+.gt-bar-divider {
+  flex: none;
+  align-self: center;
+  width: 1px;
+  height: 20px;
+  margin-inline: var(--gt-space-2, 8px);
+  background-color: var(--mat-sys-outline-variant);
+}
+
+// Material's label wrapper must shrink too, so the back link text can ellipsize.
+gt-back-link .mdc-button__label {
+  min-width: 0;
+}
+
+// A labelled top bar button that keeps only its icon when the bar is narrow.
+.gt-bar-button.mat-mdc-outlined-button {
+  @include controls.narrow-bar {
+    min-width: vars.$control-height;
+
+    @include mat.button-overrides(
+      (
+        outlined-horizontal-padding: controls.$icon-only-padding,
+        outlined-icon-spacing: 0,
+        outlined-icon-offset: 0,
+      )
+    );
+
+    .gt-bar-button__label {
+      display: none;
+    }
+  }
+}
+
 .medium-icon-button {
   width: 36px !important;
   height: 36px !important;
@@ -367,6 +506,15 @@ gt-issue-chart {
 }
 
 .comment-markdown {
+  // Sits under the comment's header row: trim the outer paragraph margins.
+  > :first-child {
+    margin-top: var(--gt-space-1, 4px);
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
   ul {
     list-style: disc outside;
     padding-left: 20px;
@@ -402,11 +550,10 @@ gt-issue-chart {
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .ng-charts {
-    text {
-      fill: var(--mat-sys-on-background) !important;
-    }
+.ng-charts {
+  line.gridline-path,
+  line.gridline-path-dotted {
+    stroke: var(--mat-sys-outline-variant);
   }
 }
 // Overrides for ngx-mat-select-search
@@ -428,19 +575,6 @@ gt-issue-chart {
   }
 }
 
-//Override for routerLinkActiveOptions in the side-nav
-.mat-mdc-list-item.mdc-list-item--activated {
-  background-color: var(--mat-sys-primary) !important;
-
-  .mdc-list-item__primary-text {
-    color: var(--mat-sys-on-primary) !important;
-  }
-
-  mat-icon {
-    color: var(--mat-sys-on-primary) !important;
-  }
-}
-
 gt-pagination-buttons {
   @include mat.icon-button-density(-5);
   @include mat.icon-button-overrides(
@@ -455,9 +589,9 @@ gt-pagination-buttons {
   @include mat.table-density(-3);
   flex: 1;
   overflow-y: auto;
-  margin-bottom: 24px;
+  margin-bottom: var(--gt-page-inset);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: 4px;
+  border-radius: vars.$surface-radius;
 }
 
 .table-header {
@@ -478,12 +612,33 @@ gt-pagination-buttons {
   padding: 1.5em 24px 0.5em;
 }
 
-// TODO: Find a better way to match this height with the height of mat formfield items
-.mat-button-toggle-group {
-  height: 40px;
-  align-items: center;
+.mat-mdc-table .table-numeric,
+.mat-mdc-table .table-end {
+  text-align: end;
+  white-space: nowrap;
 
-  .mat-button-toggle-label-content {
-    line-height: 38px !important;
+  .mat-sort-header-container {
+    justify-content: flex-end;
+
+    // The arrow-before layout is row-reverse, so flex-start is the right edge.
+    &.mat-sort-header-position-before {
+      justify-content: flex-start;
+    }
   }
+}
+
+.mat-mdc-table .table-numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  margin-left: var(--gt-space-2, 8px);
+  padding: 0 var(--gt-space-2, 8px);
+  border-radius: var(--mat-sys-corner-full);
+  font: var(--mat-sys-label-medium);
+  background-color: var(--mat-sys-surface-container-highest);
+  color: var(--mat-sys-on-surface-variant);
 }

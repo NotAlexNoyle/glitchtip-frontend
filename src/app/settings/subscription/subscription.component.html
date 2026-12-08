@@ -1,13 +1,12 @@
 @if (isHosted() === true) {
   <gt-top-app-bar>
     <ng-container slot="left">
-      <h1 class="section-header-text" i18n>Subscription</h1>
+      <h1 class="gt-bar-title" i18n>Subscription</h1>
     </ng-container>
     <ng-container slot="right">
       @if (subscription() && subscription()!.status !== "canceled") {
         <button
-          mat-flat-button
-          color="primary"
+          mat-stroked-button
           class="manage-subscription-button"
           (click)="manageSubscription()"
           [disabled]="billingPortalLoading()"
@@ -37,19 +36,19 @@
   </gt-top-app-bar>
   <section class="l-body">
     @if (fromStripe()) {
-      <span class="body-text-strong">Redirected from Stripe</span>
+      <span i18n class="body-text-strong">Redirected from Stripe</span>
     }
-    @if (subscriptionLoading() || subscriptionRefreshTimeout()) {
+    @if (pageLoading() || subscriptionRefreshTimeout()) {
       <mat-card>
         <mat-card-header></mat-card-header>
         <mat-card-content>
-          @if (subscriptionLoading()) {
+          @if (pageLoading()) {
             <div class="spinner-container">
               <mat-spinner diameter="36"></mat-spinner>
             </div>
           }
           @if (subscriptionRefreshTimeout()) {
-            <div>
+            <div i18n>
               GlitchTip was unable to find a subscription for your account. If
               you just signed up for a subscription on our payment platform,
               please contact us at
@@ -61,12 +60,27 @@
       </mat-card>
     } @else {
       @if (subscription(); as subscription) {
-        @if (subscription.effectivePrice === 0) {
+        @if (
+          subscription.effectivePrice === 0 ||
+          (subscription.status !== "canceled" &&
+            (eventThrottleRate() ||
+              activeOrganization()?.isAcceptingEvents === false))
+        ) {
           <gt-upgrade-banner
             [usagePercent]="
               thisMonthPercent() >= 80 ? thisMonthPercent() : null
             "
+            [eventThrottleRate]="eventThrottleRate()"
+            [isAcceptingEvents]="
+              activeOrganization()?.isAcceptingEvents ?? null
+            "
             [nextPlanEvents]="nextProduct()?.events ?? null"
+            [plansLoaded]="plansLoaded()"
+            [throttleState]="throttleState()"
+            [throttleStateUnavailable]="throttleStateUnavailable()"
+            [contactEmail]="billingEmail"
+            [paid]="subscription.effectivePrice > 0"
+            [canManage]="canManageOverage()"
             [upgradeLoading]="upgradeLoading()"
             (upgradeClick)="upgradeToNextPlan()"
             (comparePlansClick)="openBuiltInPricing()"
@@ -149,7 +163,7 @@
                   [routerLink]="['/', slug, 'settings', 'projects', 'new']"
                   color="primary"
                   i18n
-                  >Create New Project</a
+                  >New project</a
                 >
               }
             </mat-card-content>

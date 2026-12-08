@@ -34,7 +34,7 @@
             <ul class="value-props">
               @for (feature of product.features; track feature.text) {
                 <li>
-                  <mat-icon color="primary">check_circle</mat-icon>
+                  <mat-icon class="check-icon">check_circle</mat-icon>
                   {{ feature.text }}
                   @if (feature.tooltip) {
                     <mat-icon
@@ -135,7 +135,7 @@
             <ul class="value-props">
               @for (feature of product.features; track feature.text) {
                 <li>
-                  <mat-icon color="primary">check_circle</mat-icon>
+                  <mat-icon class="check-icon">check_circle</mat-icon>
                   {{ feature.text }}
                   @if (feature.tooltip) {
                     <mat-icon
