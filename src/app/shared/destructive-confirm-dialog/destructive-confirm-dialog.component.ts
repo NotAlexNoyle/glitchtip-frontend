@@ -21,8 +21,6 @@ export interface ConfirmDialogData {
   confirmText: string;
   matchTarget: string; // either a project or organization slug.
   cancelText?: string;
-  /** Styles the confirm button as outlined warn. Defaults to true. */
-  destructive?: boolean;
 }
 
 function matchValidator(target: string): ValidatorFn {
@@ -41,8 +39,6 @@ export class DestructiveConfirmDialogComponent {
   readonly dialogRef = inject(MatDialogRef<DestructiveConfirmDialogComponent>);
   readonly data = inject<ConfirmDialogData>(MAT_DIALOG_DATA);
   defaultCancelText = $localize`Cancel`;
-
-  readonly destructive = this.data.destructive ?? true;
 
   typedConfirmation = new FormControl("", {
     nonNullable: true,
