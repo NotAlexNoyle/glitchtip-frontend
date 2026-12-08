@@ -10,6 +10,7 @@ import { MatInputModule } from "@angular/material/input";
 import {
   AbstractControl,
   FormControl,
+  FormGroup,
   ReactiveFormsModule,
   ValidationErrors,
   ValidatorFn,
@@ -40,14 +41,16 @@ export class DestructiveConfirmDialogComponent {
   readonly data = inject<ConfirmDialogData>(MAT_DIALOG_DATA);
   defaultCancelText = $localize`Cancel`;
 
-  typedConfirmation = new FormControl("", {
-    nonNullable: true,
-    validators: [matchValidator(this.data.matchTarget)],
+  // A form, because the app-wide ErrorStateMatcher only shows errors once a form is submitted.
+  form = new FormGroup({
+    typedConfirmation: new FormControl("", {
+      nonNullable: true,
+      validators: [matchValidator(this.data.matchTarget)],
+    }),
   });
 
   respond(response: boolean): void {
-    if (response && this.typedConfirmation.invalid) {
-      this.typedConfirmation.markAsTouched();
+    if (response && this.form.invalid) {
       return;
     }
     this.dialogRef.close(response);
