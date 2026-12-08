@@ -37,4 +37,16 @@ describe("expiredSessionLoginUrl", () => {
       expiredSessionLoginUrl({ pathname: "/", search: "", hash: "" }),
     ).toBe("/login");
   });
+
+  it("never makes a login page its own next", () => {
+    for (const [pathname, search] of [
+      ["/login", ""],
+      ["/login", "?next=%2Fmy-org%2Fissues%2F123"],
+      ["/login/my-org", ""],
+    ]) {
+      expect(expiredSessionLoginUrl({ pathname, search, hash: "" })).toBe(
+        pathname + search,
+      );
+    }
+  });
 });
