@@ -70,6 +70,11 @@ describe("handleError", () => {
     ).toBe("Could not enable overage billing.");
   });
 
+  it("passes through a 409 conflict", () => {
+    const detail = "You are already a member of this organization";
+    expect(handleError({ detail }, res(409)).detail[0].msg).toBe(detail);
+  });
+
   it("uses the status text for a 404", () => {
     expect(handleError(null, res(404, "Not Found")).detail[0].msg).toBe(
       "Not Found",
@@ -148,6 +153,12 @@ describe("apiErrorMessage", () => {
   it("falls back when the body has no detail", () => {
     expect(apiErrorMessage({}, res(400), fallback)).toBe(fallback);
     expect(apiErrorMessage(undefined, res(400), fallback)).toBe(fallback);
+  });
+
+  it("falls back instead of a 404's status text", () => {
+    expect(
+      apiErrorMessage({ detail: "Not Found" }, res(404, "Not Found"), fallback),
+    ).toBe(fallback);
   });
 
   it("falls back instead of a generic message", () => {

@@ -14,11 +14,11 @@ describe("AcceptInviteService.acceptInvite", () => {
   const snackBar = { open: vi.fn() };
   const router = { navigate: vi.fn() };
 
-  function stubPost(status: number, error: unknown) {
+  function stubPost(status: number, error: unknown, statusText = "") {
     vi.spyOn(client, "POST").mockResolvedValue({
       data: undefined,
       error,
-      response: new Response(null, { status }),
+      response: new Response(null, { status, statusText }),
     } as unknown as Awaited<ReturnType<typeof client.POST>>);
   }
 
@@ -48,19 +48,27 @@ describe("AcceptInviteService.acceptInvite", () => {
     );
   });
 
-  it("falls back to the invalid-link message without a usable detail", async () => {
-    stubPost(404, { detail: "Not Found" });
+  it("shows the server's 409 detail", async () => {
+    stubPost(409, { detail: "You are already a member of this organization" });
+    await service.acceptInvite(1, "token");
+    expect(snackBar.open).toHaveBeenCalledWith(
+      "You are already a member of this organization",
+    );
+  });
+
+  it("falls back to the invalid-link message on a 404", async () => {
+    stubPost(404, { detail: "Not Found" }, "Not Found");
     await service.acceptInvite(1, "token");
     expect(snackBar.open).toHaveBeenCalledWith(
       expect.stringContaining("expired or is invalid"),
     );
   });
 
-  it("blames an existing membership on a 500", async () => {
+  it("shows a generic message on a 500", async () => {
     stubPost(500, "<html>Server Error</html>");
     await service.acceptInvite(1, "token");
     expect(snackBar.open).toHaveBeenCalledWith(
-      expect.stringContaining("already a part of"),
+      "There was an error. Try again later.",
     );
   });
 });

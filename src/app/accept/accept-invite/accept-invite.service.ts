@@ -79,10 +79,9 @@ export class AcceptInviteService {
     // Read before narrowing: the schema declares no error responses
     const status = response.status;
     if (error) {
-      // A 500 here is almost always the member unique constraint: already joined
       const fallback =
         status >= 500
-          ? $localize`There was an error, probably because you tried to join an organization that you're already a part of.`
+          ? $localize`There was an error. Try again later.`
           : $localize`This invitation link expired or is invalid. Please issue a new invitation request.`;
       this.#snackBar.open(apiErrorMessage(error, response, fallback));
     }
