@@ -1,3 +1,14 @@
+@use "@angular/material" as mat;
+@use "variables" as vars;
+
+:host {
+  @include mat.form-field-overrides(
+    (
+      container-text-font: vars.$font-mono,
+    )
+  );
+}
+
 mat-dialog-actions {
   padding: 0 24px 24px 24px;
   display: flex;

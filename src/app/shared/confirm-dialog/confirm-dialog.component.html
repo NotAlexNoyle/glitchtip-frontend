@@ -5,7 +5,7 @@
 
     @if (matchTarget) {
       <p i18n>
-        Type <strong class="match-target">{{ data.matchTarget // i18n(ph="target") }}</strong> to confirm.
+        Type <strong class="match-target gt-mono">{{ data.matchTarget // i18n(ph="target") }}</strong> to confirm.
       </p>
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <input
@@ -17,6 +17,8 @@
           i18n-aria-label
           formControlName="typedConfirmation"
           data-cy="dialog-match-input"
+          autocorrect="off" 
+          autocapitalize="off"
         />
       </mat-form-field>
     }
