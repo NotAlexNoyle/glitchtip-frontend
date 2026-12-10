@@ -23,6 +23,11 @@ mat-form-field {
 
 .match-target {
   word-break: break-all;
+  user-select: all;
+}
+
+.details {
+  color: var(--mat-sys-on-surface-variant);
 }
 
 // Keeps mat-dialog-content and mat-dialog-actions in the dialog's flex column.

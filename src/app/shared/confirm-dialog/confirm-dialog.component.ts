@@ -23,12 +23,15 @@ export interface ConfirmDialogData {
   cancelText?: string;
   /** Styles the confirm button as outlined warn. Defaults to true. */
   destructive?: boolean;
+  /** Confirm stays disabled until the user types this exactly. */
   matchTarget?: string;
+  /** Short summary shown under the message, e.g. "Projects 6 · Teams 2". */
+  details?: string;
 }
 
 function matchValidator(target: string): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null =>
-    control.value === target ? null : { mismatch: true };
+    control.value.trim() === target ? null : { mismatch: true };
 }
 
 @Component({
@@ -49,12 +52,12 @@ export class ConfirmDialogComponent {
   form = new FormGroup({
     typedConfirmation: new FormControl("", {
       nonNullable: true,
-      validators: [matchValidator(this.data.matchTarget!)],
+      validators: this.matchTarget ? [matchValidator(this.matchTarget)] : [],
     }),
   });
 
   respond(response: boolean): void {
-    if (response && this.form.invalid && this.data.matchTarget) {
+    if (response && this.form.invalid) {
       return;
     }
     this.dialogRef.close(response);

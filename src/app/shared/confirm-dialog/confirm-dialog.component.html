@@ -2,6 +2,9 @@
   <h2 mat-dialog-title>{{ data.title }}</h2>
   <mat-dialog-content>
     <p>{{ data.message }}</p>
+    @if (data.details) {
+      <p class="details" data-cy="dialog-details">{{ data.details }}</p>
+    }
 
     @if (matchTarget) {
       <p i18n>
@@ -17,17 +20,18 @@
           i18n-aria-label
           formControlName="typedConfirmation"
           data-cy="dialog-match-input"
-          autocorrect="off" 
+          autocorrect="off"
           autocapitalize="off"
         />
       </mat-form-field>
     }
-    </mat-dialog-content>
+  </mat-dialog-content>
   <mat-dialog-actions align="end">
     <button
       type="button"
       data-cy="dialog-cancel"
       mat-button
+      [attr.cdkFocusInitial]="matchTarget ? null : ''"
       (click)="respond(false)"
     >
       {{ data.cancelText || defaultCancelText }}
@@ -35,9 +39,9 @@
     <button
       type="submit"
       mat-stroked-button
-      color="warn"
+      [color]="destructive ? 'warn' : 'primary'"
       data-cy="dialog-confirm"
-      [disabled]="form.controls.typedConfirmation.hasError('mismatch')"
+      [disabled]="form.invalid"
     >
       {{ data.confirmText }}
     </button>
