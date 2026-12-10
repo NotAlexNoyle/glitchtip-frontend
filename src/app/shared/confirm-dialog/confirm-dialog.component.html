@@ -18,9 +18,6 @@
           formControlName="typedConfirmation"
           data-cy="dialog-match-input"
         />
-        @if (form.controls.typedConfirmation.hasError("mismatch")) {
-          <mat-error i18n>Doesn't match {{ data.matchTarget // i18n(ph="target") }}</mat-error>
-        }
       </mat-form-field>
     }
     </mat-dialog-content>
@@ -38,6 +35,7 @@
       mat-stroked-button
       color="warn"
       data-cy="dialog-confirm"
+      [disabled]="form.controls.typedConfirmation.hasError('mismatch')"
     >
       {{ data.confirmText }}
     </button>

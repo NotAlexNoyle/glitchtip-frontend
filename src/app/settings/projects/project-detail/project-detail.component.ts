@@ -252,6 +252,7 @@ export class ProjectDetailComponent implements OnInit {
         title: $localize`Delete ${name}:name:?`,
         message: $localize`All of its issues, events and settings will be deleted. This cannot be undone.`,
         confirmText: $localize`Delete`,
+        matchTarget: this.projectSlug(),
       },
     });
 
