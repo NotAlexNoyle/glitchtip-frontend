@@ -19,7 +19,7 @@ import { MatInputModule } from "@angular/material/input";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { toObservable } from "@angular/core/rxjs-interop";
-import { DestructiveConfirmDialogComponent } from "src/app/shared/destructive-confirm-dialog/destructive-confirm-dialog.component";
+import { ConfirmDialogComponent } from "src/app/shared/confirm-dialog/confirm-dialog.component";
 import { TopAppBar } from "src/app/shared/top-app-bar/top-app-bar";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
@@ -119,7 +119,7 @@ export class OrganizationComponent implements OnDestroy, OnInit {
   }
 
   removeOrganization(slug: string, name: string) {
-    const dialogRef = this.dialog.open(DestructiveConfirmDialogComponent, {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       data: {
         title: $localize`Delete ${name}:name:?`,
         message: $localize`Its projects, teams and events are deleted too. This cannot be undone.`,

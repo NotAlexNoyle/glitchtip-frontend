@@ -5,6 +5,16 @@ import {
   MatDialogRef,
 } from "@angular/material/dialog";
 import { MatButtonModule } from "@angular/material/button";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import {
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  ValidatorFn,
+} from "@angular/forms";
 
 export interface ConfirmDialogData {
   title: string;
@@ -13,6 +23,12 @@ export interface ConfirmDialogData {
   cancelText?: string;
   /** Styles the confirm button as outlined warn. Defaults to true. */
   destructive?: boolean;
+  matchTarget?: string;
+}
+
+function matchValidator(target: string): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null =>
+    control.value === target ? null : { mismatch: true };
 }
 
 @Component({
@@ -20,7 +36,7 @@ export interface ConfirmDialogData {
   templateUrl: "./confirm-dialog.component.html",
   styleUrls: ["./confirm-dialog.component.scss"],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [MatButtonModule, MatDialogModule],
+  imports: [MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule, ReactiveFormsModule],
 })
 export class ConfirmDialogComponent {
   readonly dialogRef = inject(MatDialogRef<ConfirmDialogComponent>);
@@ -28,8 +44,19 @@ export class ConfirmDialogComponent {
   defaultCancelText = $localize`Cancel`;
 
   readonly destructive = this.data.destructive ?? true;
+  readonly matchTarget = this.data.matchTarget;
+
+  form = new FormGroup({
+    typedConfirmation: new FormControl("", {
+      nonNullable: true,
+      validators: [matchValidator(this.data.matchTarget!)],
+    }),
+  });
 
   respond(response: boolean): void {
+    if (response && this.form.invalid && this.data.matchTarget) {
+      return;
+    }
     this.dialogRef.close(response);
   }
 }
