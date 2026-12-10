@@ -2,9 +2,9 @@ import { Component, ChangeDetectionStrategy, inject, signal } from "@angular/cor
 import { MatDialog, MatDialogModule } from "@angular/material/dialog";
 import { MatButtonModule } from "@angular/material/button";
 import {
-  DemoConfirmDialog,
-  DemoConfirmData,
-} from "../docs/demo-confirm-dialog.component";
+  ConfirmDialogComponent,
+  ConfirmDialogData,
+} from "src/app/shared/confirm-dialog/confirm-dialog.component";
 import { ApiRow, KeyRow, PreviewDocComponent } from "../docs/preview-doc.component";
 
 @Component({
@@ -44,7 +44,14 @@ import { ApiRow, KeyRow, PreviewDocComponent } from "../docs/preview-doc.compone
         <div class="preview-section__title">Live example</div>
         <div class="demo-row">
           <button mat-stroked-button color="warn" (click)="openDialog()">
-            Delete project
+            Revoke token
+          </button>
+          <button
+            mat-stroked-button
+            color="warn"
+            (click)="openDialog(true)"
+          >
+            Delete organization
           </button>
           @if (lastResponse() !== null) {
             <span class="demo-result">
@@ -63,18 +70,22 @@ export class ConfirmDialogPreview {
   readonly whenToUse = [
     "Before any destructive or irreversible action",
     "Before bulk operations that affect many records at once",
+    "Add matchTarget (type-to-confirm) when the action deletes a container of other data, like an organization or project",
   ];
   readonly dos = [
     "Name the consequence in the message (what exactly gets deleted)",
     "Use a verb for confirmText (Delete, Revoke), not Yes/OK",
     "Make the two actions read differently: the confirm is an outlined warn button, cancel is plain text (see Buttons & actions)",
     "Put cancel first (left) and the destructive action second (right)",
-    "Give cancel cdkFocusInitial, so an accidental Enter cancels instead of deleting",
+    "Keep initial focus on cancel, so an accidental Enter cancels instead of deleting (with matchTarget, the input takes focus and Confirm stays disabled until it matches)",
+    "Use the slug as matchTarget: it is unique and the user can click it once to select and copy it",
+    "Pass details with counts of what goes with it (Projects 6 · Teams 2)",
     "Act only when the dialog resolves true",
   ];
   readonly donts = [
     "Use it to confirm low-risk actions people take often",
     "Stack a second dialog on top of it",
+    "Add matchTarget to routine deletes like a single token or alert; the friction stops meaning anything",
   ];
   readonly content = [
     "Title asks the question and names the object: Delete frontend?",
@@ -85,7 +96,7 @@ export class ConfirmDialogPreview {
   readonly keyboard: KeyRow[] = [
     { keys: "Escape", description: "Cancel and close (the safe default)" },
     { keys: "Tab / Shift+Tab", description: "Move between Cancel and Confirm" },
-    { keys: "Enter", description: "Activate the focused button" },
+    { keys: "Enter", description: "Activate the focused button; in the match input, confirm once the text matches" },
   ];
   readonly composition = {
     within: ["Dialogs"],
@@ -96,29 +107,42 @@ export class ConfirmDialogPreview {
     { name: "data.message", type: "string", default: "", description: "Body text naming the consequence" },
     { name: "data.confirmText", type: "string", default: "", description: "Primary button label (a verb)" },
     { name: "data.cancelText", type: "string", default: `"Cancel"`, description: "Cancel button label" },
+    { name: "data.destructive", type: "boolean", default: "true", description: "Warn-colored confirm; false for primary" },
+    { name: "data.matchTarget", type: "string", default: "", description: "Confirm stays disabled until the user types this (whitespace trimmed)" },
+    { name: "data.details", type: "string", default: "", description: "Muted summary line under the message, e.g. counts" },
     { name: "afterClosed()", type: "Observable<boolean>", default: "", description: "true when confirmed; falsy on cancel/Escape" },
   ];
   readonly importCode = `import { ConfirmDialogComponent, ConfirmDialogData } from "src/app/shared/confirm-dialog/confirm-dialog.component";`;
   readonly code = `const ref = this.dialog.open(ConfirmDialogComponent, {
   data: {
-    title: "Delete frontend?",
-    message: "All of its issues, events and settings will be deleted. This cannot be undone.",
+    title: "Delete Acme?",
+    message: "Its projects, teams and events are deleted too. This cannot be undone.",
+    details: "Projects 6 · Teams 2",
     confirmText: "Delete",
+    matchTarget: "acme",
   },
 });
 ref.afterClosed().subscribe((confirmed) => {
-  if (confirmed) this.deleteProject();
+  if (confirmed) this.deleteOrganization();
 });`;
 
-  openDialog(): void {
-    const data: DemoConfirmData = {
-      title: "Delete frontend?",
-      message:
-        "All of its issues, events and settings will be deleted. This cannot be undone.",
-      confirmText: "Delete",
-    };
+  openDialog(typeToConfirm = false): void {
+    const data: ConfirmDialogData = typeToConfirm
+      ? {
+          title: "Delete Acme?",
+          message:
+            "Its projects, teams and events are deleted too. This cannot be undone.",
+          details: "Projects 6 · Teams 2",
+          confirmText: "Delete",
+          matchTarget: "acme",
+        }
+      : {
+          title: "Revoke CI token?",
+          message: "Anything using it stops working. This cannot be undone.",
+          confirmText: "Revoke",
+        };
     this.dialog
-      .open(DemoConfirmDialog, { data })
+      .open(ConfirmDialogComponent, { data })
       .afterClosed()
       .subscribe((confirmed: boolean | undefined) =>
         this.lastResponse.set(!!confirmed),
