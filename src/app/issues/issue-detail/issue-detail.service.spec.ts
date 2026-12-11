@@ -97,6 +97,52 @@ describe("IssueDetailService open", () => {
   });
 });
 
+describe("IssueDetailService prev/next event links", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    TestBed.resetTestingModule();
+  });
+
+  it("builds links on the issue's org, not the active org", async () => {
+    vi.spyOn(client, "GET").mockImplementation((async (url: string) => ({
+      data: url.endsWith("/events/latest/")
+        ? {
+            eventID: "cur",
+            nextEventID: "next1",
+            previousEventID: "prev1",
+            entries: [],
+            contexts: {},
+            tags: [],
+          }
+        : url.endsWith("/tags/")
+          ? []
+          : { id: "7", title: "boom", project: { slug: "p" } },
+      error: undefined,
+      response: new Response(null),
+    })) as never);
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: MatSnackBar, useValue: { open: vi.fn() } },
+        {
+          provide: OrganizationsService,
+          useValue: {
+            // The org switcher has already moved on; the route has not.
+            activeOrganizationSlug: signal("org-b"),
+            orgPath: (slug: string) => ({ organization_id_or_slug: slug }),
+          },
+        },
+      ],
+    });
+    const service = TestBed.inject(IssueDetailService);
+    service.open("org-a", "7");
+    await TestBed.inject(ApplicationRef).whenStable();
+
+    expect(service.nextEventUrl()).toBe("/org-a/issues/7/events/next1");
+    expect(service.previousEventUrl()).toBe("/org-a/issues/7/events/prev1");
+  });
+});
+
 // Assignment (from !876).
 const ana = { type: "user" as const, id: "2", name: "Ana" };
 const platform = {
