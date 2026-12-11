@@ -1,49 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="en-US">
   <file id="ngi18n" original="ng.template">
-    <unit id="827275858583778252">
-      <segment>
-        <source>Organization Invite</source>
-      </segment>
-    </unit>
     <unit id="8464263618615235731">
       <segment>
         <source>Create New Organization</source>
       </segment>
     </unit>
-    <unit id="2804049603671779506">
+    <unit id="1635166394021927849">
       <segment>
-        <source>Delete User Account</source>
-      </segment>
-    </unit>
-    <unit id="1203636405699791528">
-      <segment>
-        <source>By deleting your user account, you will permanently lose all data, including access to organization projects and their associated events.</source>
-      </segment>
-    </unit>
-    <unit id="8069478311783909563">
-      <segment>
-        <source>Make sure to delete or transfer ownership of any organizations before deleting your account. Owners of paid organization subscriptions are not able to delete their account.</source>
-      </segment>
-    </unit>
-    <unit id="3078760420237279624">
-      <segment>
-        <source>Auth Tokens</source>
-      </segment>
-    </unit>
-    <unit id="7345261406944700511">
-      <segment>
-        <source>Create New Token</source>
-      </segment>
-    </unit>
-    <unit id="7890916963184797167">
-      <segment>
-        <source>Authentication tokens give you access to the GlitchTip API. You can create these tokens as authentication to gain specific access around the app.</source>
-      </segment>
-    </unit>
-    <unit id="7538977961049758582">
-      <segment>
-        <source>Your Tokens</source>
+        <source>Auth tokens</source>
       </segment>
     </unit>
     <unit id="4587452935087847438">
@@ -56,19 +21,9 @@
         <source>Accept invitation</source>
       </segment>
     </unit>
-    <unit id="7055509398589474309">
+    <unit id="5619249023113110960">
       <segment>
-        <source>Log in with existing account</source>
-      </segment>
-    </unit>
-    <unit id="4648253303476880511">
-      <segment>
-        <source>Create new account</source>
-      </segment>
-    </unit>
-    <unit id="4406952910598958793">
-      <segment>
-        <source>To continue, you must either log in to your existing account, or create a new one.</source>
+        <source>Log in with an existing account</source>
       </segment>
     </unit>
     <unit id="1095247315180807956">
@@ -96,14 +51,9 @@
         <source>Enter the code from the authenticator app on your mobile device. If you’ve lost your device, you may enter one of your recovery codes.</source>
       </segment>
     </unit>
-    <unit id="1466012768716286509">
+    <unit id="7028204981963450021">
       <segment>
-        <source>Sign Up</source>
-      </segment>
-    </unit>
-    <unit id="6509290351210910224">
-      <segment>
-        <source>To enable user reports, take a look at `showReportDialog` in the JS SDK.</source>
+        <source>Sign up</source>
       </segment>
     </unit>
     <unit id="2454050363478003966">
@@ -124,11 +74,6 @@
     <unit id="4915431133669985304">
       <segment>
         <source>Profile</source>
-      </segment>
-    </unit>
-    <unit id="3056614778231322145">
-      <segment>
-        <source>No user reports have been submitted.</source>
       </segment>
     </unit>
     <unit id="3328654199895417292">
@@ -271,12 +216,10 @@
         <source>Log In</source>
       </segment>
     </unit>
-    <unit id="4426319772533875265">
-      <segment>
-        <source> Settings </source>
-      </segment>
-    </unit>
     <unit id="375247309021166846">
+      <notes>
+        <note category="description">Uptime check reports down</note>
+      </notes>
       <segment>
         <source>Down</source>
       </segment>
@@ -309,11 +252,6 @@
         <source>Response time</source>
       </segment>
     </unit>
-    <unit id="6998318993417414160">
-      <segment>
-        <source>Response Time</source>
-      </segment>
-    </unit>
     <unit id="8154453727027523235">
       <segment>
         <source>Alerts</source>
@@ -334,49 +272,19 @@
         <source>Cancel</source>
       </segment>
     </unit>
-    <unit id="4267924302851864012">
-      <segment>
-        <source>Add An Alert Recipient</source>
-      </segment>
-    </unit>
-    <unit id="4292593925952604077">
-      <segment>
-        <source>Send an email to team members on this project.</source>
-      </segment>
-    </unit>
-    <unit id="5534317372657539313">
-      <segment>
-        <source>Create New Alert</source>
-      </segment>
-    </unit>
-    <unit id="5841403146698469514">
-      <segment>
-        <source>Create New Project</source>
-      </segment>
-    </unit>
     <unit id="7091571651222742304">
       <segment>
         <source>Projects</source>
       </segment>
     </unit>
-    <unit id="7903124738511795245">
+    <unit id="110120110137304636">
       <segment>
-        <source>This alert isn&apos;t being sent anywhere. Select &quot;Add An Alert Recipient&quot; below to get started.</source>
-      </segment>
-    </unit>
-    <unit id="8597728355047941352">
-      <segment>
-        <source>New Alert</source>
+        <source>New alert</source>
       </segment>
     </unit>
     <unit id="8953033926734869941">
       <segment>
         <source>Name</source>
-      </segment>
-    </unit>
-    <unit id="935187492052582731">
-      <segment>
-        <source>Submit</source>
       </segment>
     </unit>
     <unit id="1322586333669103999">
@@ -409,11 +317,6 @@
         <source>Code must be 6 digits</source>
       </segment>
     </unit>
-    <unit id="7156742322731584028">
-      <segment>
-        <source>Disable TOTP</source>
-      </segment>
-    </unit>
     <unit id="520980174761118864">
       <segment>
         <source>Log in with <ph id="0" equiv="INTERPOLATION" disp="{{ socialApp.name }}"/></source>
@@ -429,54 +332,9 @@
         <source>If you go to this project&apos;s <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a data-cy=&quot;platform-settings-link&quot; [routerLink]=&quot;[ &apos;/&apos;, activeOrganizationSlug(), &apos;settings&apos;, &apos;projects&apos;, projectSlug, ]&quot; &gt;" dispEnd="&lt;/a &gt;"> settings page</pc>, you can pick a platform. If you do, you&apos;ll get more specific instructions about how to get started. </source>
       </segment>
     </unit>
-    <unit id="1308044504532512434">
-      <segment>
-        <source>Personal Project Notifications</source>
-      </segment>
-    </unit>
-    <unit id="1744184913467319832">
-      <segment>
-        <source> Data Source Name: The code that connects your project to GlitchTip. Install a library into your project, then configure it with the DSN so that it knows how to send errors to your GlitchTip account. </source>
-      </segment>
-    </unit>
-    <unit id="1830742686550996935">
-      <segment>
-        <source>This organization has no projects.</source>
-      </segment>
-    </unit>
-    <unit id="2431017377186650072">
-      <segment>
-        <source>Edit Preferences</source>
-      </segment>
-    </unit>
-    <unit id="2959157372543624146">
-      <segment>
-        <source>Create new project in <ph id="0" equiv="INTERPOLATION" disp="{{ organization.name }}"/> </source>
-      </segment>
-    </unit>
     <unit id="3647474424920112919">
       <segment>
         <source>Connect your project to GlitchTip</source>
-      </segment>
-    </unit>
-    <unit id="3821671973040323145">
-      <segment>
-        <source> Because you are an admin for <ph id="0" equiv="INTERPOLATION" disp="{{ project.organization.name }}"/>, you have access to all of its projects. However, if you want to view issues for <ph id="1" equiv="INTERPOLATION_1" disp="{{ project.name }}"/>, you must be a member of one of its teams. </source>
-      </segment>
-    </unit>
-    <unit id="3834295552674710150">
-      <segment>
-        <source>In order to use GlitchTip, you&apos;ll need to create an organization.</source>
-      </segment>
-    </unit>
-    <unit id="4388879716045736175">
-      <segment>
-        <source>Note</source>
-      </segment>
-    </unit>
-    <unit id="5621052107213107389">
-      <segment>
-        <source>Update Project</source>
       </segment>
     </unit>
     <unit id="5729418620241283277">
@@ -484,34 +342,9 @@
         <source>Events</source>
       </segment>
     </unit>
-    <unit id="5923980840626905087">
+    <unit id="8753161405363995526">
       <segment>
-        <source> Platform Documentation </source>
-      </segment>
-    </unit>
-    <unit id="6302903762785466130">
-      <segment>
-        <source>Delete Project</source>
-      </segment>
-    </unit>
-    <unit id="6699311255070036397">
-      <segment>
-        <source>Edit whether or not you want to receive notifications for this project</source>
-      </segment>
-    </unit>
-    <unit id="6940348790913679018">
-      <segment>
-        <source>To add a project to this organization, press the &quot;Create New Project&quot; button.</source>
-      </segment>
-    </unit>
-    <unit id="7033296732013526864">
-      <segment>
-        <source>Client Keys (DSN)</source>
-      </segment>
-    </unit>
-    <unit id="7226346166840376717">
-      <segment>
-        <source>By deleting your project, you will lose all associated data. This cannot be undone.</source>
+        <source>Delete project</source>
       </segment>
     </unit>
     <unit id="7819314041543176992">
@@ -524,9 +357,9 @@
         <source>Create Team</source>
       </segment>
     </unit>
-    <unit id="1743088859194300989">
+    <unit id="2113713635992632">
       <segment>
-        <source>Your Teams</source>
+        <source>Your teams</source>
       </segment>
     </unit>
     <unit id="182653714972067036">
@@ -549,19 +382,9 @@
         <source>Enter a team name</source>
       </segment>
     </unit>
-    <unit id="2501480779300161804">
+    <unit id="5739247641350798317">
       <segment>
-        <source>By deleting your team, you will lose all associated data. This cannot be undone.</source>
-      </segment>
-    </unit>
-    <unit id="2832668001279440249">
-      <segment>
-        <source>Delete Team</source>
-      </segment>
-    </unit>
-    <unit id="332657983215308739">
-      <segment>
-        <source>This team doesn&apos;t have any projects</source>
+        <source>Delete team</source>
       </segment>
     </unit>
     <unit id="3348547714642337740">
@@ -574,19 +397,9 @@
         <source>No projects</source>
       </segment>
     </unit>
-    <unit id="4358157694468493157">
+    <unit id="8684060684734945897">
       <segment>
-        <source>Other Teams</source>
-      </segment>
-    </unit>
-    <unit id="4479333657075318113">
-      <segment>
-        <source>You aren&apos;t part of any teams. Join a team below or press the &quot;Create Team&quot; button in the upper right.</source>
-      </segment>
-    </unit>
-    <unit id="4687980611669913181">
-      <segment>
-        <source>You don&apos;t have any teams set up. Teams determine which users have access to projects in your organization.</source>
+        <source>Other teams</source>
       </segment>
     </unit>
     <unit id="4894116049835995028">
@@ -594,19 +407,14 @@
         <source>Questions about subscriptions? Need assistance, or a bigger plan? Contact us at <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;mailto:{{ billingEmail }}&quot;&gt;" dispEnd="&lt;/a &gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ billingEmail }}"/></pc>.</source>
       </segment>
     </unit>
-    <unit id="5105557512709552795">
+    <unit id="718742434092230008">
       <segment>
-        <source>Add Member</source>
+        <source>Add member</source>
       </segment>
     </unit>
     <unit id="5363625141068095814">
       <segment>
         <source>This organization has a trial subscription to GlitchTip.</source>
-      </segment>
-    </unit>
-    <unit id="5432975988429346472">
-      <segment>
-        <source>This team doesn&apos;t have any members</source>
       </segment>
     </unit>
     <unit id="5799782740550832490">
@@ -624,16 +432,6 @@
         <source>Your team slug can only consist of letters, numbers, underscores and/or hyphens.</source>
       </segment>
     </unit>
-    <unit id="6560990714812373531">
-      <segment>
-        <source>To create a new team, press the &quot;Create Team&quot; button in the upper right.</source>
-      </segment>
-    </unit>
-    <unit id="7478140689790892603">
-      <segment>
-        <source>Teams are for managing issue notifications and workflow. View permissions are handled through <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;../members&quot;&gt;" dispEnd="&lt;/a&gt;"> organization membership.</pc></source>
-      </segment>
-    </unit>
     <unit id="8120474743695089696">
       <segment>
         <source>This organization has a subscription to GlitchTip, but the payment is past due.</source>
@@ -644,54 +442,14 @@
         <source>Select a valid time zone</source>
       </segment>
     </unit>
-    <unit id="8951128623878467862">
+    <unit id="4371208644085720089">
       <segment>
-        <source>Preferences</source>
+        <source>You have been invited to join <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ acceptInfo.orgUser.organization.name }}"/></pc> on GlitchTip.</source>
       </segment>
     </unit>
-    <unit id="4185629687342786413">
+    <unit id="3908083542172712051">
       <segment>
-        <source>The account you&apos;re logged into is already a part of this organization. You might want to <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a (click)=&quot;logout()&quot; href=&quot;javascript:void(0)&quot;&gt;" dispEnd="&lt;/a&gt;">log out</pc>, then create an account for or log into the account that this invite link was intended for.</source>
-      </segment>
-    </unit>
-    <unit id="8433883189750412090">
-      <segment>
-        <source>You have been invited to join<pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"> <ph id="1" equiv="INTERPOLATION" disp="{{ acceptInfo.orgUser.organization.name }}"/> </pc> so you can keep track of errors.</source>
-      </segment>
-    </unit>
-    <unit id="1581886603273423006">
-      <segment>
-        <source>Account Owner</source>
-      </segment>
-    </unit>
-    <unit id="1740276691614535252">
-      <segment>
-        <source>Gains admin access on all teams as well as the ability to add and remove members.</source>
-      </segment>
-    </unit>
-    <unit id="1922838090212936091">
-      <segment>
-        <source>Admin privileges on any teams of which user is a member. They can create new teams and projects, as well as delete teams and projects they are already members of. Additionally, they can manage memberships of teams that they are members of.</source>
-      </segment>
-    </unit>
-    <unit id="2267387778265004491">
-      <segment>
-        <source>Organization Account Ownership</source>
-      </segment>
-    </unit>
-    <unit id="231679111972850796">
-      <segment>
-        <source>Added</source>
-      </segment>
-    </unit>
-    <unit id="3444805486131364421">
-      <segment>
-        <source>Scopes:</source>
-      </segment>
-    </unit>
-    <unit id="3916787140877704867">
-      <segment>
-        <source>Team(s)</source>
+        <source>Account owner</source>
       </segment>
     </unit>
     <unit id="4145496584631696119">
@@ -699,29 +457,9 @@
         <source>Role</source>
       </segment>
     </unit>
-    <unit id="4729000058409517470">
-      <segment>
-        <source>Unrestricted access to the organization, its data, and its settings. Can add, modify, and delete projects and members.</source>
-      </segment>
-    </unit>
     <unit id="4768749765465246664">
       <segment>
         <source>Email</source>
-      </segment>
-    </unit>
-    <unit id="5909691734964157223">
-      <segment>
-        <source> This member is the organization account owner and has access to the organization&apos;s GlitchTip subscription settings. </source>
-      </segment>
-    </unit>
-    <unit id="6146979090477797496">
-      <segment>
-        <source> The account owner has access to the organization&apos;s GlitchTip subscription settings. If you are the current account owner or have an owner role, you may transfer ownership to this member. </source>
-      </segment>
-    </unit>
-    <unit id="6895800612787584413">
-      <segment>
-        <source>Members can view and act on events, as well as view most other data within the organization.</source>
       </segment>
     </unit>
     <unit id="6921336596257236722">
@@ -739,11 +477,6 @@
         <source>Site URL</source>
       </segment>
     </unit>
-    <unit id="1398754421418372278">
-      <segment>
-        <source>Monitor Name</source>
-      </segment>
-    </unit>
     <unit id="1418979860895365047">
       <segment>
         <source> GlitchTip will &quot;ping&quot; the specified URL using an HTTP HEAD request with no payload. </source>
@@ -759,9 +492,9 @@
         <source>Enter a status code number </source>
       </segment>
     </unit>
-    <unit id="3335933778689867657">
+    <unit id="5870191730167267292">
       <segment>
-        <source>Expected Status</source>
+        <source>Expected status</source>
       </segment>
     </unit>
     <unit id="3724940541438351467">
@@ -779,9 +512,9 @@
         <source>Enter an integer.</source>
       </segment>
     </unit>
-    <unit id="8658719885168030493">
+    <unit id="2795597647712653396">
       <segment>
-        <source>Must be 60 or higher.</source>
+        <source>Must be 1 or higher.</source>
       </segment>
     </unit>
     <unit id="4970236371480835408">
@@ -814,9 +547,9 @@
         <source> The quantity needs to be greater than or equal to 100. </source>
       </segment>
     </unit>
-    <unit id="8190727095346221313">
+    <unit id="2802063127100126921">
       <segment>
-        <source>Associated Project</source>
+        <source>Associated project</source>
       </segment>
     </unit>
     <unit id="2118666744161927873">
@@ -839,9 +572,9 @@
         <source>Current Password</source>
       </segment>
     </unit>
-    <unit id="2118438278570914652">
+    <unit id="5772250443789647666">
       <segment>
-        <source>Expected Response Body</source>
+        <source>Expected response body</source>
       </segment>
     </unit>
     <unit id="2172491100431008170">
@@ -894,9 +627,9 @@
         <source>It&apos;s also possible that this issue was reported to a project that you are not able to access.</source>
       </segment>
     </unit>
-    <unit id="6582573664846559511">
+    <unit id="6309828574111583895">
       <segment>
-        <source>Change Password</source>
+        <source>Change password</source>
       </segment>
     </unit>
     <unit id="6796247291544680076">
@@ -924,16 +657,6 @@
         <source>If string isn&apos;t found in response body, the monitor will report as down</source>
       </segment>
     </unit>
-    <unit id="8316175416734096923">
-      <segment>
-        <source> Uptime check interval: <ph id="0" equiv="INTERPOLATION" disp="{{ monitor.interval | number }}"/> seconds </source>
-      </segment>
-    </unit>
-    <unit id="8483269670688589838">
-      <segment>
-        <source>Your current is required to change your password</source>
-      </segment>
-    </unit>
     <unit id="8797007391593964199">
       <segment>
         <source>Enter a host name and port (ex. example.com:80)</source>
@@ -952,11 +675,6 @@
     <unit id="960665565485640516">
       <segment>
         <source>Something went wrong</source>
-      </segment>
-    </unit>
-    <unit id="1017066204420437090">
-      <segment>
-        <source>Set New Password</source>
       </segment>
     </unit>
     <unit id="1431416938026210429">
@@ -1001,19 +719,14 @@
         <source>Copy</source>
       </segment>
     </unit>
-    <unit id="6359908116364527838">
+    <unit id="1145954726038707116">
       <segment>
-        <source>Project Alerts</source>
+        <source>Project alerts</source>
       </segment>
     </unit>
     <unit id="6373761293150491680">
       <segment>
         <source>Return to initial login page</source>
-      </segment>
-    </unit>
-    <unit id="6430072333383968514">
-      <segment>
-        <source>Regenerate codes</source>
       </segment>
     </unit>
     <unit id="7308123627289097296">
@@ -1026,29 +739,9 @@
         <source>Your current password is incorrect.</source>
       </segment>
     </unit>
-    <unit id="8434191191397593923">
-      <segment>
-        <source>Your account has no password set up.</source>
-      </segment>
-    </unit>
     <unit id="8489391551429309663">
       <segment>
         <source>Your security key has been registered.</source>
-      </segment>
-    </unit>
-    <unit id="9053544882734151327">
-      <segment>
-        <source>Provide a name for your device to complete registration.</source>
-      </segment>
-    </unit>
-    <unit id="2045774391739296209">
-      <segment>
-        <source>Timespan</source>
-      </segment>
-    </unit>
-    <unit id="2582356557395842562">
-      <segment>
-        <source>Enter an integer greater than 0.</source>
       </segment>
     </unit>
     <unit id="3084686770297988088">
@@ -1056,9 +749,9 @@
         <source>Return to login</source>
       </segment>
     </unit>
-    <unit id="5966633327405012171">
+    <unit id="4942094544189990854">
       <segment>
-        <source> If an <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span i18n-matTooltip class=&quot;tooltip&quot; matTooltip=&quot;An event is every occurrence of the same error (aka: issue) in your application.&quot; &gt;" dispEnd="&lt;/span &gt;">event</pc> happens</source>
+        <source>An <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span i18n-matTooltip class=&quot;tooltip&quot; matTooltip=&quot;An issue groups every occurrence of the same error. Each occurrence is an event.&quot; &gt;" dispEnd="&lt;/span &gt;">issue</pc> gets</source>
       </segment>
     </unit>
     <unit id="8222747160094057941">
@@ -1086,9 +779,9 @@
         <source>Merged</source>
       </segment>
     </unit>
-    <unit id="1655069838040430737">
+    <unit id="2706142123061420693">
       <segment>
-        <source>Event Details</source>
+        <source>Event details</source>
       </segment>
     </unit>
     <unit id="168526128992551302">
@@ -1096,19 +789,14 @@
         <source>You have been added to <ph id="0" equiv="PH" disp="data.orgUser.organization.name"/>.</source>
       </segment>
     </unit>
-    <unit id="1874370182429640371">
+    <unit id="6245816537890914735">
       <segment>
-        <source> There was an error. Try again later. </source>
+        <source>There was an error. Try again later.</source>
       </segment>
     </unit>
     <unit id="2047102130540283011">
       <segment>
         <source> This e-mail confirmation link expired or is invalid. Please issue a new e-mail confirmation request. </source>
-      </segment>
-    </unit>
-    <unit id="2110065830957672842">
-      <segment>
-        <source>Are you sure you want to remove <ph id="0" equiv="PH" disp="name"/>? You will permanently lose all projects and teams associated with it.</source>
       </segment>
     </unit>
     <unit id="21729799810425671">
@@ -1151,11 +839,6 @@
         <source>Merge</source>
       </segment>
     </unit>
-    <unit id="3333500469510040036">
-      <segment>
-        <source>Are you sure you want to delete this authentication token?</source>
-      </segment>
-    </unit>
     <unit id="339150322539484059">
       <segment>
         <source>Finalizing your login</source>
@@ -1196,11 +879,6 @@
         <source>You joined <ph id="0" equiv="PH" disp="data.slug"/></source>
       </segment>
     </unit>
-    <unit id="3719900259406896451">
-      <segment>
-        <source>Delete auth token?</source>
-      </segment>
-    </unit>
     <unit id="45527735672619032">
       <segment>
         <source>Successfully transferred organization account ownership to <ph id="0" equiv="PH" disp="data.email"/>.</source>
@@ -1236,11 +914,6 @@
         <source>Email invites have been sent to the addresses you provided.</source>
       </segment>
     </unit>
-    <unit id="6193408969997737484">
-      <segment>
-        <source>There was an error loading your alerts. Try refreshing the page.</source>
-      </segment>
-    </unit>
     <unit id="6270991639782521904">
       <segment>
         <source>There was an error deleting this comment. Please try again.</source>
@@ -1256,19 +929,14 @@
         <source>Merge issues?</source>
       </segment>
     </unit>
-    <unit id="6566431624195050143">
-      <segment>
-        <source>Only users with a role of manager or above can update organizations.</source>
-      </segment>
-    </unit>
     <unit id="6776045478354313726">
       <segment>
         <source>Successfully updated <ph id="0" equiv="PH" disp="data.email"/>&apos;s role to <ph id="1" equiv="PH_1" disp="data.roleName"/></source>
       </segment>
     </unit>
-    <unit id="689538422335046890">
+    <unit id="5637090784076972464">
       <segment>
-        <source>User Reports</source>
+        <source>User reports</source>
       </segment>
     </unit>
     <unit id="7022070615528435141">
@@ -1279,11 +947,6 @@
     <unit id="712588482447231923">
       <segment>
         <source>Your team slug has been changed to #<ph id="0" equiv="PH" disp="data.slug"/></source>
-      </segment>
-    </unit>
-    <unit id="7131676118619088880">
-      <segment>
-        <source>Only users with a role of manager or above can delete organizations.</source>
       </segment>
     </unit>
     <unit id="7167798427319552621">
@@ -1331,24 +994,14 @@
         <source>Too many invitations attempted. Please try again later.</source>
       </segment>
     </unit>
-    <unit id="806152040251876311">
+    <unit id="6797156279873284815">
       <segment>
-        <source>Success: Your recipient has been deleted</source>
-      </segment>
-    </unit>
-    <unit id="8396934914861741559">
-      <segment>
-        <source> This invitation link expired or is invalid. Please issue a new invitation request. </source>
+        <source>This invitation link expired or is invalid. Please issue a new invitation request.</source>
       </segment>
     </unit>
     <unit id="8455768552389044425">
       <segment>
         <source>You do not have permission to create a team</source>
-      </segment>
-    </unit>
-    <unit id="855933412451231239">
-      <segment>
-        <source>Comments </source>
       </segment>
     </unit>
     <unit id="5791228471722946494">
@@ -1359,16 +1012,6 @@
     <unit id="8781927759674212057">
       <segment>
         <source><ph id="0" equiv="PH" disp="memberEmail"/> has been removed from #<ph id="1" equiv="PH_1" disp="team.slug"/></source>
-      </segment>
-    </unit>
-    <unit id="8848756484835270621">
-      <segment>
-        <source> There was an error, probably because you tried to join an organization that you&apos;re already a part of. </source>
-      </segment>
-    </unit>
-    <unit id="762381061558270136">
-      <segment>
-        <source>Remove organization?</source>
       </segment>
     </unit>
     <unit id="8983558994144621668">
@@ -1406,11 +1049,6 @@
         <source>Your email is required to sign up</source>
       </segment>
     </unit>
-    <unit id="1014900852249024343">
-      <segment>
-        <source> Get started </source>
-      </segment>
-    </unit>
     <unit id="1034283477665811570">
       <segment>
         <source> About <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ eventThrottleRate() }}"/>%</pc> of your incoming events are being dropped. Get in touch and we&apos;ll help you find a fit. </source>
@@ -1419,11 +1057,6 @@
     <unit id="1035785958839441268">
       <segment>
         <source> Raw </source>
-      </segment>
-    </unit>
-    <unit id="1037046564399991133">
-      <segment>
-        <source>Device name</source>
       </segment>
     </unit>
     <unit id="1037498870363328063">
@@ -1439,11 +1072,6 @@
     <unit id="105096633192249909">
       <segment>
         <source>Test failed: <ph id="0" equiv="message" disp="result.message"/></source>
-      </segment>
-    </unit>
-    <unit id="1054182833797503465">
-      <segment>
-        <source>Back to auth tokens</source>
       </segment>
     </unit>
     <unit id="106540908567590802">
@@ -1463,7 +1091,7 @@
     </unit>
     <unit id="1118130066931623006">
       <segment>
-        <source> By creating an account, you agree to our <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a class=&quot;auth-link&quot; href=&quot;https://glitchtip.com/legal/tos&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; &gt;" dispEnd="&lt;/a &gt;">Terms of Service</pc> and <pc id="1" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a class=&quot;auth-link&quot; href=&quot;https://glitchtip.com/legal/privacy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; &gt;" dispEnd="&lt;/a &gt;">Privacy Policy</pc>. </source>
+        <source> By creating an account, you agree to our <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://glitchtip.com/legal/tos&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; &gt;" dispEnd="&lt;/a &gt;">Terms of Service</pc> and <pc id="1" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://glitchtip.com/legal/privacy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; &gt;" dispEnd="&lt;/a &gt;">Privacy Policy</pc>. </source>
       </segment>
     </unit>
     <unit id="115447290058892677">
@@ -1479,11 +1107,6 @@
     <unit id="1167917882186432421">
       <segment>
         <source>Label must be 255 characters or less</source>
-      </segment>
-    </unit>
-    <unit id="1173743626401426314">
-      <segment>
-        <source>Delete team?</source>
       </segment>
     </unit>
     <unit id="1174497041946926926">
@@ -1529,21 +1152,6 @@
     <unit id="1256743391468083911">
       <segment>
         <source> About <ph id="0" equiv="INTERPOLATION" disp="{{ throttleRate() }}"/>% of new events are being dropped. Turn on on-demand billing to keep collecting events. </source>
-      </segment>
-    </unit>
-    <unit id="1259270873004577425">
-      <segment>
-        <source>Multiple emails delimited by commas.</source>
-      </segment>
-    </unit>
-    <unit id="1259421956660976189">
-      <segment>
-        <source>Add Account</source>
-      </segment>
-    </unit>
-    <unit id="1260372745423228473">
-      <segment>
-        <source>Set the kind of access you want this token to have to your app.</source>
       </segment>
     </unit>
     <unit id="1263977447326017976">
@@ -1601,29 +1209,9 @@
         <source>No event data available for this period.</source>
       </segment>
     </unit>
-    <unit id="1466910410488617155">
-      <segment>
-        <source>Default Notifications</source>
-      </segment>
-    </unit>
-    <unit id="14674649579778080">
-      <segment>
-        <source>Heartbeat URL endpoint</source>
-      </segment>
-    </unit>
     <unit id="1480856902951863661">
       <segment>
         <source>Projected</source>
-      </segment>
-    </unit>
-    <unit id="1481645236299803925">
-      <segment>
-        <source> Change Password </source>
-      </segment>
-    </unit>
-    <unit id="148576619605838509">
-      <segment>
-        <source> Not all browsers support security keys. Therefore, we require that you set up a TOTP authenticator app first. That way you&apos;ll always be able to sign in - even when you&apos;re using an unsupported browser. </source>
       </segment>
     </unit>
     <unit id="1500099262662584579">
@@ -1671,29 +1259,9 @@
         <source>Last 30 Days</source>
       </segment>
     </unit>
-    <unit id="1665408336289253972">
-      <segment>
-        <source>date created</source>
-      </segment>
-    </unit>
     <unit id="1675381835782655174">
       <segment>
         <source>Get priority support for your GlitchTip deployment</source>
-      </segment>
-    </unit>
-    <unit id="1682865728929986233">
-      <segment>
-        <source>Leave organization</source>
-      </segment>
-    </unit>
-    <unit id="1686212905795661329">
-      <segment>
-        <source> Please enter a valid email address. </source>
-      </segment>
-    </unit>
-    <unit id="1711594638667505824">
-      <segment>
-        <source>No span data available yet</source>
       </segment>
     </unit>
     <unit id="1721731140760414858">
@@ -1736,16 +1304,6 @@
         <source> On-demand billing is off and is not available right now. </source>
       </segment>
     </unit>
-    <unit id="1842816697294215403">
-      <segment>
-        <source>Delete Alert For <ph id="0" equiv="url" disp="url ?? &quot;&quot;"/></source>
-      </segment>
-    </unit>
-    <unit id="1852327910193425166">
-      <segment>
-        <source>Create a New Uptime Monitor</source>
-      </segment>
-    </unit>
     <unit id="1866402162869099992">
       <segment>
         <source> On track to reach your cap before the cycle ends. </source>
@@ -1754,11 +1312,6 @@
     <unit id="1868960829276031899">
       <segment>
         <source>Microsoft Teams Workflows webhook URL</source>
-      </segment>
-    </unit>
-    <unit id="1871336547835393592">
-      <segment>
-        <source>There are no files associated with this release.</source>
       </segment>
     </unit>
     <unit id="1926241086002311543">
@@ -1776,11 +1329,6 @@
         <source><ph id="0" equiv="seconds" disp="seconds"/> seconds</source>
       </segment>
     </unit>
-    <unit id="1987589372843569754">
-      <segment>
-        <source> Lost your codes? Generate a new set. This invalidates the old one, so save the new codes somewhere safe. </source>
-      </segment>
-    </unit>
     <unit id="2009211661624553956">
       <segment>
         <source> to change your plan. Your current plan cannot be billed for on-demand usage, so raising your spend cap will not change this. </source>
@@ -1796,24 +1344,9 @@
         <source>What counts as an event?</source>
       </segment>
     </unit>
-    <unit id="2044535834632996695">
-      <segment>
-        <source>Add monitor</source>
-      </segment>
-    </unit>
-    <unit id="2065682730934100869">
-      <segment>
-        <source> This may be because the URL is pointing to a transaction group that doesn&apos;t exist or was deleted. </source>
-      </segment>
-    </unit>
     <unit id="2091295268977103253">
       <segment>
         <source>Raw</source>
-      </segment>
-    </unit>
-    <unit id="2091819265387325352">
-      <segment>
-        <source>Response Time (ms)</source>
       </segment>
     </unit>
     <unit id="209311197037296058">
@@ -1846,19 +1379,14 @@
         <source> Everything from <ph id="0" equiv="INTERPOLATION" disp="{{ products[i - 1].name }}"/> + </source>
       </segment>
     </unit>
-    <unit id="2148628696773013650">
+    <unit id="5353436355841629632">
       <segment>
-        <source> This may be because the URL is pointing to an event that doesn&apos;t exist or was deleted. </source>
+        <source>This may be because the URL is pointing to an event that doesn&apos;t exist or was deleted.</source>
       </segment>
     </unit>
-    <unit id="2157305803066930300">
+    <unit id="4753460456259012193">
       <segment>
-        <source> Select at least one condition: event frequency or uptime. </source>
-      </segment>
-    </unit>
-    <unit id="216948825199814808">
-      <segment>
-        <source>Success: Your alert has been deleted</source>
+        <source>Select at least one condition: event frequency or uptime.</source>
       </segment>
     </unit>
     <unit id="21722028680342187">
@@ -1876,11 +1404,6 @@
         <source>Enable</source>
       </segment>
     </unit>
-    <unit id="2185826118019934285">
-      <segment>
-        <source>Add Member(s)</source>
-      </segment>
-    </unit>
     <unit id="2187242386126902388">
       <segment>
         <source>Bot API key</source>
@@ -1893,7 +1416,7 @@
     </unit>
     <unit id="2199435626024839696">
       <segment>
-        <source><ph id="0" equiv="INTERPOLATION" disp="{{ datapoint.reason ? convertReasonText(datapoint.reason) : downText }}"/> at <ph id="1" equiv="INTERPOLATION_1" disp="{{ datapoint.startCheck | date: &apos;short&apos; }}"/></source>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ downReasonText(datapoint) }}"/> at <ph id="1" equiv="INTERPOLATION_1" disp="{{ datapoint.startCheck | date: &apos;short&apos; }}"/></source>
       </segment>
     </unit>
     <unit id="2201619545923413533">
@@ -1904,16 +1427,6 @@
     <unit id="2213303907290585549">
       <segment>
         <source>Copied. You can also connect your agent directly via MCP to pull this event, its related logs, and traces live instead of pasting.</source>
-      </segment>
-    </unit>
-    <unit id="2214043942921449831">
-      <segment>
-        <source>Email(s)</source>
-      </segment>
-    </unit>
-    <unit id="2215374638124405279">
-      <segment>
-        <source>Send Reset Password Email</source>
       </segment>
     </unit>
     <unit id="2218082343053095278">
@@ -1931,11 +1444,6 @@
         <source>Loading logs</source>
       </segment>
     </unit>
-    <unit id="2245547895687248049">
-      <segment>
-        <source>Send test notification</source>
-      </segment>
-    </unit>
     <unit id="2262136709365886805">
       <segment>
         <source>Name (A-Z)</source>
@@ -1944,16 +1452,6 @@
     <unit id="2273088133016853024">
       <segment>
         <source>Leave</source>
-      </segment>
-    </unit>
-    <unit id="2281481329213880659">
-      <segment>
-        <source>Update Monitor</source>
-      </segment>
-    </unit>
-    <unit id="2288101943814243419">
-      <segment>
-        <source>Basics</source>
       </segment>
     </unit>
     <unit id="2288513108450439427">
@@ -1986,14 +1484,14 @@
         <source> Create a <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">Generic bot</pc> in your Zulip organization settings under &quot;Bots&quot;. Copy the bot&apos;s email and API key below. </source>
       </segment>
     </unit>
-    <unit id="2424384363013905805">
+    <unit id="2250562556087514404">
       <segment>
-        <source>CSP Report</source>
+        <source>CSP report</source>
       </segment>
     </unit>
-    <unit id="2489114267038713519">
+    <unit id="4301597531652727075">
       <segment>
-        <source>Create Project</source>
+        <source>Create project</source>
       </segment>
     </unit>
     <unit id="2529401809177776105">
@@ -2001,29 +1499,14 @@
         <source> Choose a monitor type </source>
       </segment>
     </unit>
-    <unit id="2536395904704647193">
-      <segment>
-        <source>Only events and uptime monitors in these environments trigger this alert.</source>
-      </segment>
-    </unit>
     <unit id="2559496713819894682">
       <segment>
         <source>Try adjusting your search, or clear your filters to see everything.</source>
       </segment>
     </unit>
-    <unit id="2559630426089556979">
-      <segment>
-        <source>Invite a member to join this organization via their email address.</source>
-      </segment>
-    </unit>
     <unit id="2577580671804304014">
       <segment>
         <source>Exception</source>
-      </segment>
-    </unit>
-    <unit id="2580324909354352143">
-      <segment>
-        <source>Are you sure you&apos;d like to leave this organization?</source>
       </segment>
     </unit>
     <unit id="2585562101345211903">
@@ -2041,19 +1524,9 @@
         <source> <ph id="0" equiv="INTERPOLATION" disp="{{ model.name | date: &quot;short&quot; }}"/><ph id="1" equiv="LINE_BREAK" type="fmt" disp="&lt;br /&gt;"/> <ph id="2" equiv="INTERPOLATION_1" disp="{{ model.value }}"/>ms </source>
       </segment>
     </unit>
-    <unit id="2635686913986558539">
-      <segment>
-        <source>Limit to environments (optional)</source>
-      </segment>
-    </unit>
     <unit id="264516374370637359">
       <segment>
         <source>Delete monitor?</source>
-      </segment>
-    </unit>
-    <unit id="264966490651557909">
-      <segment>
-        <source>Are you sure you want to delete this team?</source>
       </segment>
     </unit>
     <unit id="2662644497259948010">
@@ -2066,19 +1539,9 @@
         <source>Incidents</source>
       </segment>
     </unit>
-    <unit id="2669293632677878810">
-      <segment>
-        <source>Resolved in</source>
-      </segment>
-    </unit>
     <unit id="2681991107727126286">
       <segment>
         <source>AI-Assisted Debugging</source>
-      </segment>
-    </unit>
-    <unit id="2692367557802670495">
-      <segment>
-        <source> It&apos;s also possible that this transaction group was reported to a project that you are not able to access. </source>
       </segment>
     </unit>
     <unit id="2724055831234181057">
@@ -2096,14 +1559,9 @@
         <source>Loading issues</source>
       </segment>
     </unit>
-    <unit id="2750181135987640730">
+    <unit id="6798662151758949681">
       <segment>
-        <source>Invite Resent</source>
-      </segment>
-    </unit>
-    <unit id="2802205481805661386">
-      <segment>
-        <source> There is no project associated with this monitor, so no notifications will be sent for monitor events. Visit the <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [routerLink]=&quot;[&apos;./update&apos;]&quot;&gt;" dispEnd="&lt;/a&gt;">monitor settings</pc> page to associate this monitor with a project. </source>
+        <source>Invite resent</source>
       </segment>
     </unit>
     <unit id="282624574787482024">
@@ -2124,16 +1582,6 @@
     <unit id="2900853374514555156">
       <segment>
         <source> You&apos;ve reached your spend cap, and about <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ eventThrottleRate() }}"/>%</pc> of your incoming events are being dropped. Raise your cap below to keep collecting events, or get in touch and we&apos;ll help you find a fit. </source>
-      </segment>
-    </unit>
-    <unit id="2907733796351584017">
-      <segment>
-        <source> Register </source>
-      </segment>
-    </unit>
-    <unit id="2930207646035431824">
-      <segment>
-        <source>Filter by category</source>
       </segment>
     </unit>
     <unit id="2936485393439559280">
@@ -2176,11 +1624,6 @@
         <source> Spend cap reached, so about <ph id="0" equiv="INTERPOLATION" disp="{{ throttleRate() }}"/>% of new events are being dropped. Ask an organization owner to raise the cap to keep collecting events. </source>
       </segment>
     </unit>
-    <unit id="3008762316154356763">
-      <segment>
-        <source> Account Owner </source>
-      </segment>
-    </unit>
     <unit id="3029887440722063094">
       <segment>
         <source>End time</source>
@@ -2191,24 +1634,14 @@
         <source>API key is required</source>
       </segment>
     </unit>
-    <unit id="3039940756451018621">
+    <unit id="4548722462586549001">
       <segment>
-        <source>Token</source>
-      </segment>
-    </unit>
-    <unit id="3060645524033772534">
-      <segment>
-        <source>Edit recipient</source>
+        <source>Tokens</source>
       </segment>
     </unit>
     <unit id="3066529007110893482">
       <segment>
         <source>Server timezone</source>
-      </segment>
-    </unit>
-    <unit id="3070615158467898055">
-      <segment>
-        <source> View all transaction groups in <ph id="0" equiv="INTERPOLATION" disp="{{ organization.name }}"/> </source>
       </segment>
     </unit>
     <unit id="3076687427621376223">
@@ -2231,11 +1664,6 @@
         <source> for details, or ask an organization owner to raise the spend cap or change your plan and keep collecting events.</source>
       </segment>
     </unit>
-    <unit id="3097284290343622068">
-      <segment>
-        <source>Span data will appear here once child spans are recorded for this transaction group.</source>
-      </segment>
-    </unit>
     <unit id="3097725565524951500">
       <segment>
         <source>Contribute Code</source>
@@ -2256,19 +1684,9 @@
         <source>Releases appear here once you send release data with your events.</source>
       </segment>
     </unit>
-    <unit id="3204725360923694745">
+    <unit id="4872987153696118205">
       <segment>
-        <source>Time Zone</source>
-      </segment>
-    </unit>
-    <unit id="3207604937156175649">
-      <segment>
-        <source>Add Team</source>
-      </segment>
-    </unit>
-    <unit id="3208062810604819243">
-      <segment>
-        <source>Try adjusting or clearing your filters.</source>
+        <source>Time zone</source>
       </segment>
     </unit>
     <unit id="3219768698802611146">
@@ -2279,16 +1697,6 @@
     <unit id="3232264192332205443">
       <segment>
         <source>Slowest</source>
-      </segment>
-    </unit>
-    <unit id="3241357959735682038">
-      <segment>
-        <source>Confirm Password</source>
-      </segment>
-    </unit>
-    <unit id="3249513483374643425">
-      <segment>
-        <source>Add</source>
       </segment>
     </unit>
     <unit id="326607852595106445">
@@ -2331,11 +1739,6 @@
         <source>Enter a valid Zulip server URL</source>
       </segment>
     </unit>
-    <unit id="3314565567094789342">
-      <segment>
-        <source>Alert <ph id="0" equiv="INTERPOLATION" disp="{{ i + 1 }}"/></source>
-      </segment>
-    </unit>
     <unit id="33149636091572968">
       <segment>
         <source>Load more</source>
@@ -2346,19 +1749,14 @@
         <source>Most SDKs support these options:</source>
       </segment>
     </unit>
-    <unit id="3321701098745254954">
+    <unit id="8154785744825574443">
       <segment>
-        <source> This email address is already on the list. </source>
+        <source>This email address is already on the list.</source>
       </segment>
     </unit>
-    <unit id="3335368438049125287">
+    <unit id="2918022374617289491">
       <segment>
-        <source> Invite Pending </source>
-      </segment>
-    </unit>
-    <unit id="3339635399692804137">
-      <segment>
-        <source>To view issues for this project, add yourself to the corresponding team.</source>
+        <source>Invite pending</source>
       </segment>
     </unit>
     <unit id="3354075169197003187">
@@ -2368,7 +1766,7 @@
     </unit>
     <unit id="335503691377648256">
       <segment>
-        <source><ph id="0" equiv="ICU" disp="{projectFormQuantity.value, plural, =1 {time} other {times}}" subFlows="5008579417033317628"/> in</source>
+        <source><ph id="0" equiv="ICU" disp="{projectFormQuantity.value, plural, =1 {event} other {events}}" subFlows="7695373486187407775"/> in</source>
       </segment>
     </unit>
     <unit id="3365827921329858639">
@@ -2391,14 +1789,9 @@
         <source>To start using GlitchTip, you need to:</source>
       </segment>
     </unit>
-    <unit id="3402118464419877935">
+    <unit id="202775185546680776">
       <segment>
-        <source>Additional Data</source>
-      </segment>
-    </unit>
-    <unit id="3414723056792696723">
-      <segment>
-        <source> Other - <ph id="0" equiv="INTERPOLATION" disp="{{ tag.other }}"/>% </source>
+        <source>Additional data</source>
       </segment>
     </unit>
     <unit id="3420959458547734912">
@@ -2446,11 +1839,6 @@
         <source>Authenticator app</source>
       </segment>
     </unit>
-    <unit id="3541923058828207879">
-      <segment>
-        <source>Back to members</source>
-      </segment>
-    </unit>
     <unit id="3578239557119794125">
       <segment>
         <source>See <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://glitchtip.com/documentation/install&quot; target=&quot;_blank&quot; &gt;" dispEnd="&lt;/a &gt;">GlitchTip installation and configuration docs</pc>. </source>
@@ -2466,39 +1854,9 @@
         <source> Save </source>
       </segment>
     </unit>
-    <unit id="363444543494399295">
-      <segment>
-        <source>Recipients:</source>
-      </segment>
-    </unit>
-    <unit id="36348256224695936">
-      <segment>
-        <source>(most recent call</source>
-      </segment>
-    </unit>
-    <unit id="3650236615036812295">
-      <segment>
-        <source>An authenticator app is protecting your account.</source>
-      </segment>
-    </unit>
     <unit id="365917971431677426">
       <segment>
         <source>Enter a project name</source>
-      </segment>
-    </unit>
-    <unit id="3665489443596053824">
-      <segment>
-        <source>Delete project?</source>
-      </segment>
-    </unit>
-    <unit id="3701263529457744501">
-      <segment>
-        <source>Update Platform</source>
-      </segment>
-    </unit>
-    <unit id="3706806273134795070">
-      <segment>
-        <source>Show All <ph id="0" equiv="INTERPOLATION" disp="{{ breadcrumbs?.values?.length }}"/> Breadcrumbs</source>
       </segment>
     </unit>
     <unit id="3712758505200425308">
@@ -2511,14 +1869,9 @@
         <source>Owner</source>
       </segment>
     </unit>
-    <unit id="3722122307545866745">
+    <unit id="6918311117212856831">
       <segment>
-        <source>within <ph id="0" equiv="INTERPOLATION" disp="{{ cleanPackagePath(frame.package, frame.platform) }}"/></source>
-      </segment>
-    </unit>
-    <unit id="372253476753871793">
-      <segment>
-        <source> Verify your email address before setting up two-factor authentication. </source>
+        <source>Verify your email address before setting up two-factor authentication.</source>
       </segment>
     </unit>
     <unit id="3724068243287682962">
@@ -2571,13 +1924,6 @@
         <source>Start time</source>
       </segment>
     </unit>
-    <unit id="3786809661134536914">
-      <segment>
-        <source>
-          <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;body-text-strong&quot;&gt;" dispEnd="&lt;/span&gt;">or</pc>
-        </source>
-      </segment>
-    </unit>
     <unit id="3797570084942068182">
       <segment>
         <source>Select</source>
@@ -2608,9 +1954,9 @@
         <source>Each megabyte of file storage is counted as an event</source>
       </segment>
     </unit>
-    <unit id="388172323153025983">
+    <unit id="508057353462157470">
       <segment>
-        <source> Enter a valid email</source>
+        <source>Enter a valid email</source>
       </segment>
     </unit>
     <unit id="3892161059518616136">
@@ -2638,11 +1984,6 @@
         <source> On-demand billing is off. Your current plan does not support it. </source>
       </segment>
     </unit>
-    <unit id="3935445601531613483">
-      <segment>
-        <source>organization</source>
-      </segment>
-    </unit>
     <unit id="3971100408152984961">
       <segment>
         <source> Next </source>
@@ -2653,39 +1994,14 @@
         <source>Monthly spend cap (not in effect)</source>
       </segment>
     </unit>
-    <unit id="400576290335781665">
-      <segment>
-        <source>View all transaction groups</source>
-      </segment>
-    </unit>
-    <unit id="4021752662928002901">
-      <segment>
-        <source>Update</source>
-      </segment>
-    </unit>
     <unit id="4029649057038200865">
       <segment>
         <source>Search syntax</source>
       </segment>
     </unit>
-    <unit id="4032763770452115138">
-      <segment>
-        <source>Set trend charts period</source>
-      </segment>
-    </unit>
     <unit id="4052546330076196016">
       <segment>
         <source> You&apos;re at <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ usagePercent() }}"/>%</pc> of your event limit. Upgrade before throttling kicks in and support open source error tracking. </source>
-      </segment>
-    </unit>
-    <unit id="4061011900657241463">
-      <segment>
-        <source>Are you sure you want to remove this notification?</source>
-      </segment>
-    </unit>
-    <unit id="4069266448571743025">
-      <segment>
-        <source>raw csp report data</source>
       </segment>
     </unit>
     <unit id="407181208257535080">
@@ -2698,24 +2014,9 @@
         <source>Label</source>
       </segment>
     </unit>
-    <unit id="4090842231818610126">
-      <segment>
-        <source> Teams are for managing issue notifications and workflow. </source>
-      </segment>
-    </unit>
     <unit id="4097479593197024186">
       <segment>
         <source>Resets <ph id="0" equiv="INTERPOLATION" disp="{{ reset | date }}"/></source>
-      </segment>
-    </unit>
-    <unit id="4106331621788126718">
-      <segment>
-        <source>last</source>
-      </segment>
-    </unit>
-    <unit id="413061101210031501">
-      <segment>
-        <source>Are you sure you want to delete this project?</source>
       </segment>
     </unit>
     <unit id="413116577994876478">
@@ -2731,16 +2032,6 @@
     <unit id="4143980839813043576">
       <segment>
         <source>GlitchTip instance name</source>
-      </segment>
-    </unit>
-    <unit id="4157071276755070841">
-      <segment>
-        <source>
-          <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;caption-text&quot;&gt;" dispEnd="&lt;/span&gt;">Avg Duration</pc>
-          <pc id="1" equivStart="START_TAG_SPAN_1" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;body-text-strong&quot;&gt;" dispEnd="&lt;/span&gt;">
-            <ph id="2" equiv="INTERPOLATION" disp="{{ group.avgDuration! | humanizeDuration }}"/>
-          </pc>
-        </source>
       </segment>
     </unit>
     <unit id="4158049716505128655">
@@ -2783,11 +2074,6 @@
         <source>Total time</source>
       </segment>
     </unit>
-    <unit id="4244938793593193832">
-      <segment>
-        <source> Configure your project to send a POST request with no content to the following URL at your specified interval. If GlitchTip does not receive this request within the interval, your site status will be marked as down. </source>
-      </segment>
-    </unit>
     <unit id="4252211469562145168">
       <segment>
         <source> About <ph id="0" equiv="INTERPOLATION" disp="{{ throttleRate() }}"/>% of new events are being dropped while a recent change takes effect. </source>
@@ -2808,24 +2094,14 @@
         <source> You&apos;re at your event limit on our largest plan, and about <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ eventThrottleRate() }}"/>%</pc> of your incoming events are being dropped. Turn on on-demand billing below to keep collecting events, or get in touch and we&apos;ll help you find a fit. </source>
       </segment>
     </unit>
-    <unit id="4286313840809916278">
+    <unit id="6989665303222727238">
       <segment>
-        <source>Join Team</source>
-      </segment>
-    </unit>
-    <unit id="4295547764764047619">
-      <segment>
-        <source>No monitor checks were found.</source>
+        <source>Join team</source>
       </segment>
     </unit>
     <unit id="4319441956121197474">
       <segment>
         <source>Save Changes</source>
-      </segment>
-    </unit>
-    <unit id="432834967329800065">
-      <segment>
-        <source>General Settings</source>
       </segment>
     </unit>
     <unit id="4365749064038199351">
@@ -2843,11 +2119,6 @@
         <source>Apply</source>
       </segment>
     </unit>
-    <unit id="4393746074650749799">
-      <segment>
-        <source>full data</source>
-      </segment>
-    </unit>
     <unit id="4417619564210882782">
       <segment>
         <source>Connect a social login to sign in with it.</source>
@@ -2858,14 +2129,9 @@
         <source>File storage: <ph id="0" equiv="INTERPOLATION" disp="{{ breakdown.fileSizeMb }}"/> MB</source>
       </segment>
     </unit>
-    <unit id="4426024771404048707">
+    <unit id="1117670417459973962">
       <segment>
-        <source>Delete <ph id="0" equiv="name" disp="name"/></source>
-      </segment>
-    </unit>
-    <unit id="4435324863259316135">
-      <segment>
-        <source>Back to Projects</source>
+        <source>Delete <ph id="0" equiv="name" disp="name"/>?</source>
       </segment>
     </unit>
     <unit id="4487118624061086799">
@@ -2908,24 +2174,14 @@
         <source>Search</source>
       </segment>
     </unit>
-    <unit id="4588245440707810961">
+    <unit id="8466023480621717992">
       <segment>
-        <source>Settings for <ph id="0" equiv="project" disp="project"/></source>
+        <source>Alerts for <ph id="0" equiv="project" disp="project"/></source>
       </segment>
     </unit>
     <unit id="4589895308492128274">
       <segment>
         <source> for details. A recent plan or cap change is taking effect. </source>
-      </segment>
-    </unit>
-    <unit id="4603043302897985198">
-      <segment>
-        <source> This monitor is associated with the <pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b&gt;" dispEnd="&lt;/b&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ monitor.projectName }}"/></pc> project. There <ph id="2" equiv="ICU" disp="{uptimeAlertCount(), plural, =1 {is 1 uptime alert} other {are {{ uptimeAlertCount() }} uptime alerts}}" subFlows="1561221854942158918"/> set up for this project. Visit the <pc id="3" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [routerLink]=&quot;[ &apos;../../settings/projects/&apos;, associatedProjectSlug, ]&quot; &gt;" dispEnd="&lt;/a &gt;">project settings</pc> page to change your alerts. </source>
-      </segment>
-    </unit>
-    <unit id="4605882393434832327">
-      <segment>
-        <source> By deleting this organization, you will lose all data including projects and their associated events. </source>
       </segment>
     </unit>
     <unit id="4609559423253296542">
@@ -2936,11 +2192,6 @@
     <unit id="4616844989366628">
       <segment>
         <source> An email will be sent to the members of this project.<ph id="0" equiv="LINE_BREAK" type="fmt" disp="&lt;br /&gt;"/> Select &quot;Add Recipient&quot; to continue. </source>
-      </segment>
-    </unit>
-    <unit id="4626870041082080988">
-      <segment>
-        <source> This alert isn&apos;t being sent anywhere. Select &quot;Add An Alert Recipient&quot; below to get started. </source>
       </segment>
     </unit>
     <unit id="4627127395476649714">
@@ -2961,31 +2212,14 @@
         </source>
       </segment>
     </unit>
-    <unit id="4659537058158752460">
-      <segment>
-        <source>Add a second step at login with an authenticator app.</source>
-      </segment>
-    </unit>
     <unit id="4664874365831932842">
       <segment>
         <source>Enable <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a target=&quot;_blank&quot; href=&quot;https://glitchtip.com/documentation/performance&quot; &gt;" dispEnd="&lt;/a &gt;">performance monitoring</pc> by setting <pc id="1" equivStart="START_TAG_CODE" equivEnd="CLOSE_TAG_CODE" type="other" dispStart="&lt;code&gt;" dispEnd="&lt;/code&gt;">traces_sample_rate</pc>. Sample your transactions to keep data volume manageable — most teams find 1–10% sufficient.</source>
       </segment>
     </unit>
-    <unit id="4665276546078291236">
-      <segment>
-        <source>Structured</source>
-      </segment>
-    </unit>
     <unit id="4674318460512567698">
       <segment>
         <source>This Month</source>
-      </segment>
-    </unit>
-    <unit id="4679538206503704419">
-      <segment>
-        <source>
-          <pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b&gt;" dispEnd="&lt;/b&gt;">Full Access</pc>
-        </source>
       </segment>
     </unit>
     <unit id="4714004045286975302">
@@ -2998,9 +2232,9 @@
         <source>Resolve in next release</source>
       </segment>
     </unit>
-    <unit id="4761957245336071240">
+    <unit id="8877195635897543239">
       <segment>
-        <source>Create Monitor</source>
+        <source>Create monitor</source>
       </segment>
     </unit>
     <unit id="4762525426208239051">
@@ -3053,24 +2287,9 @@
         <source>Security Endpoint</source>
       </segment>
     </unit>
-    <unit id="4865153778652456586">
-      <segment>
-        <source>
-          <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;caption-text&quot;&gt;" dispEnd="&lt;/span&gt;">Method</pc>
-          <pc id="1" equivStart="START_TAG_SPAN_1" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;body-text-strong&quot;&gt;" dispEnd="&lt;/span&gt;">
-            <ph id="2" equiv="INTERPOLATION" disp="{{ group.method }}"/>
-          </pc>
-        </source>
-      </segment>
-    </unit>
     <unit id="4873149362496451858">
       <segment>
         <source>Last 7 days</source>
-      </segment>
-    </unit>
-    <unit id="4879517228803151475">
-      <segment>
-        <source>Email Address</source>
       </segment>
     </unit>
     <unit id="4901518005136131548">
@@ -3103,32 +2322,9 @@
         <source>Authenticator setup QR code</source>
       </segment>
     </unit>
-    <unit id="4948744459319367893">
-      <segment>
-        <source>Register Security Key</source>
-      </segment>
-    </unit>
-    <unit id="4997826423619542924">
-      <segment>
-        <source> The primary platform for this project. Used for documentation. </source>
-      </segment>
-    </unit>
     <unit id="5002739040932856262">
       <segment>
         <source>Fatal</source>
-      </segment>
-    </unit>
-    <unit id="5008579417033317628">
-      <segment>
-        <source>{VAR_PLURAL, plural, =1 {time} other {times}}</source>
-      </segment>
-    </unit>
-    <unit id="501903640172656596">
-      <segment>
-        <source>
-          <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a target=&quot;_blank&quot; [href]=&quot; &apos;/organizations/&apos; + orgSlug() + &apos;/issues/&apos; + event.groupID + &apos;/events/&apos; + $safeNavigationMigration(event?.id) + &apos;/json/&apos; &quot; &gt;" dispEnd="&lt;/a &gt;">raw JSON</pc>
-          <pc id="1" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;action-separator&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/span&gt;">·</pc>
-        </source>
       </segment>
     </unit>
     <unit id="5035487597527491900">
@@ -3156,11 +2352,6 @@
         <source>The bot&apos;s API key, shown when the bot is created</source>
       </segment>
     </unit>
-    <unit id="5097410080658371920">
-      <segment>
-        <source>Update Preferences</source>
-      </segment>
-    </unit>
     <unit id="510225673022156846">
       <segment>
         <source>Resend confirmation</source>
@@ -3169,11 +2360,6 @@
     <unit id="5103788378973384072">
       <segment>
         <source>Desktop</source>
-      </segment>
-    </unit>
-    <unit id="5116080714558828759">
-      <segment>
-        <source>Give your token a name, so you can easily identify it.</source>
       </segment>
     </unit>
     <unit id="5131472756655110143">
@@ -3186,14 +2372,14 @@
         <source>The platform you selected doesn&apos;t have specific setup instructions yet. Many sentry-compatible SDKs are available as open-source packages — search for a sentry SDK for your language or framework on your package manager.</source>
       </segment>
     </unit>
-    <unit id="5148439736793042731">
+    <unit id="7915303557181190233">
       <segment>
-        <source> copy for AI </source>
+        <source>Copy for AI</source>
       </segment>
     </unit>
-    <unit id="5168224160973980905">
+    <unit id="1129515771277907562">
       <segment>
-        <source>Add Email Address</source>
+        <source>Add email address</source>
       </segment>
     </unit>
     <unit id="5206959576487617077">
@@ -3208,17 +2394,12 @@
     </unit>
     <unit id="5233534213779202035">
       <segment>
-        <source>This will use approximately <ph id="0" equiv="INTERPOLATION" disp="{{ intervalPerMonth | number: &quot;1.0-0&quot; }}"/> <pc id="1" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [routerLink]=&quot;[]&quot; (click)=&quot;openEventInfoDialog()&quot;&gt;" dispEnd="&lt;/a&gt;">events</pc> per month, exceeding the <ph id="2" equiv="INTERPOLATION_1" disp="{{ totalEventsAllowed | number: &quot;1.0-0&quot; }}"/> events your organization&apos;s subscription allows for.</source>
+        <source>This will use approximately <ph id="0" equiv="INTERPOLATION" disp="{{ estimate.perMonth | number: &quot;1.0-0&quot; }}"/> <pc id="1" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [routerLink]=&quot;[]&quot; (click)=&quot;openEventInfoDialog()&quot;&gt;" dispEnd="&lt;/a&gt;">events</pc> per month, exceeding the <ph id="2" equiv="INTERPOLATION_1" disp="{{ estimate.allowed | number: &quot;1.0-0&quot; }}"/> events your organization&apos;s subscription allows for.</source>
       </segment>
     </unit>
     <unit id="5254377412613509729">
       <segment>
         <source>Don&apos;t lose events!</source>
-      </segment>
-    </unit>
-    <unit id="5268699304743131665">
-      <segment>
-        <source>Remove notification?</source>
       </segment>
     </unit>
     <unit id="5273032674861258152">
@@ -3231,14 +2412,9 @@
         <source>Last Month</source>
       </segment>
     </unit>
-    <unit id="5312920202255242319">
+    <unit id="5628164219997802241">
       <segment>
-        <source>Remove member</source>
-      </segment>
-    </unit>
-    <unit id="5314138898559452100">
-      <segment>
-        <source> Primary </source>
+        <source>Primary</source>
       </segment>
     </unit>
     <unit id="532760154730713972">
@@ -3259,11 +2435,6 @@
     <unit id="5377494958922638201">
       <segment>
         <source> Add your license key in Django admin once subscribed. </source>
-      </segment>
-    </unit>
-    <unit id="5387848024685492875">
-      <segment>
-        <source>View all Releases</source>
       </segment>
     </unit>
     <unit id="5397872675147465130">
@@ -3301,11 +2472,6 @@
         <source>Channel</source>
       </segment>
     </unit>
-    <unit id="5467352678489644349">
-      <segment>
-        <source>Test recipient</source>
-      </segment>
-    </unit>
     <unit id="5495676136158732653">
       <segment>
         <source>Time range</source>
@@ -3314,18 +2480,6 @@
     <unit id="5504009211874075446">
       <segment>
         <source> There were errors while processing your request </source>
-      </segment>
-    </unit>
-    <unit id="5527977519316114214">
-      <segment>
-        <source>Create a New Project</source>
-      </segment>
-    </unit>
-    <unit id="5557936965735860825">
-      <segment>
-        <source>
-          <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span i18n-matTooltip class=&quot;tooltip&quot; matTooltip=&quot;Send an email to team members on this project.&quot; matTooltipClass=&quot;tt-wrapping&quot; &gt;" dispEnd="&lt;/span&gt;">Send an email to team members on this project. </pc>
-        </source>
       </segment>
     </unit>
     <unit id="5581711712041838743">
@@ -3338,11 +2492,6 @@
         <source>No transactions</source>
       </segment>
     </unit>
-    <unit id="5615185955636860545">
-      <segment>
-        <source>Success: Your recipient has been updated</source>
-      </segment>
-    </unit>
     <unit id="5633083782376260608">
       <segment>
         <source>Create an alert to get notified when this project has new issues.</source>
@@ -3351,11 +2500,6 @@
     <unit id="5636312106761697772">
       <segment>
         <source>Predicted End of Month</source>
-      </segment>
-    </unit>
-    <unit id="5636764407212225116">
-      <segment>
-        <source>Delete Alert <ph id="0" equiv="number" disp="n"/></source>
       </segment>
     </unit>
     <unit id="5649499879754160121">
@@ -3378,11 +2522,6 @@
         <source>Title</source>
       </segment>
     </unit>
-    <unit id="5738316044190537396">
-      <segment>
-        <source>Issue #</source>
-      </segment>
-    </unit>
     <unit id="5768343853895020811">
       <segment>
         <source>Usage: Last 30 Days</source>
@@ -3391,16 +2530,6 @@
     <unit id="5769292297914455214">
       <segment>
         <source>Disabled</source>
-      </segment>
-    </unit>
-    <unit id="5775443604282913568">
-      <segment>
-        <source>All issues for <ph id="0" equiv="project" disp="project"/></source>
-      </segment>
-    </unit>
-    <unit id="5802517735561227285">
-      <segment>
-        <source>Zulip: <ph id="0" equiv="INTERPOLATION" disp="{{ recipient.url }}"/></source>
       </segment>
     </unit>
     <unit id="5819125010421830334">
@@ -3443,11 +2572,6 @@
         <source>Initialize the SDK early in your application&apos;s startup.</source>
       </segment>
     </unit>
-    <unit id="5926658517548210439">
-      <segment>
-        <source> Add Member to Organization </source>
-      </segment>
-    </unit>
     <unit id="5939430732238938397">
       <segment>
         <source> for details. Your current plan cannot be billed for on-demand usage, so raising your spend cap will not change this. </source>
@@ -3463,9 +2587,9 @@
         <source>Let us handle hosting, updates, and backups for you.</source>
       </segment>
     </unit>
-    <unit id="5945359866777111462">
+    <unit id="7008439939460403347">
       <segment>
-        <source> Report </source>
+        <source>Report</source>
       </segment>
     </unit>
     <unit id="5957088263227854656">
@@ -3493,29 +2617,14 @@
         <source>On-demand billing</source>
       </segment>
     </unit>
-    <unit id="6026579876287900884">
-      <segment>
-        <source>raw data</source>
-      </segment>
-    </unit>
     <unit id="6027882252867875379">
       <segment>
         <source> for details.</source>
       </segment>
     </unit>
-    <unit id="6037692836891993429">
+    <unit id="7093928105617239602">
       <segment>
-        <source>
-          <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;caption-text&quot;&gt;" dispEnd="&lt;/span&gt;">Operation</pc>
-          <pc id="1" equivStart="START_TAG_SPAN_1" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;body-text-strong&quot;&gt;" dispEnd="&lt;/span&gt;">
-            <ph id="2" equiv="INTERPOLATION" disp="{{ group.op }}"/>
-          </pc>
-        </source>
-      </segment>
-    </unit>
-    <unit id="6083399226303311703">
-      <segment>
-        <source>Delete Organization</source>
+        <source>Delete organization</source>
       </segment>
     </unit>
     <unit id="6095052631454715389">
@@ -3533,16 +2642,6 @@
         <source>Billing Cycle: <ph id="0" equiv="INTERPOLATION" disp="{{ subscription.subscriptionCycleStart ?? subscription.currentPeriodStart | date }}"/> to <ph id="1" equiv="INTERPOLATION_1" disp="{{ subscription.subscriptionCycleEnd ?? subscription.currentPeriodEnd | date }}"/> <pc id="2" equivStart="START_BLOCK_IF" equivEnd="CLOSE_BLOCK_IF" type="other" dispStart="@if (daysRemaining() !== null) {" dispEnd="}"> (<ph id="3" equiv="INTERPOLATION_2" disp="{{ daysRemaining() }}"/> <ph id="4" equiv="INTERPOLATION_3" disp="{{ daysRemaining() === 1 ? &quot;day&quot; : &quot;days&quot; }}"/> remaining) </pc></source>
       </segment>
     </unit>
-    <unit id="6135551083632800789">
-      <segment>
-        <source>Release files for </source>
-      </segment>
-    </unit>
-    <unit id="6178565847852899075">
-      <segment>
-        <source>Endpoint URL</source>
-      </segment>
-    </unit>
     <unit id="6192930354402829130">
       <segment>
         <source>Any tag works, e.g. environment:production or release:v1.2.0. One value per key.</source>
@@ -3551,11 +2650,6 @@
     <unit id="6215186523080321">
       <segment>
         <source>Headers</source>
-      </segment>
-    </unit>
-    <unit id="6234831298944462737">
-      <segment>
-        <source>Back to Teams</source>
       </segment>
     </unit>
     <unit id="6234985323744540610">
@@ -3570,7 +2664,7 @@
     </unit>
     <unit id="6251233207987462868">
       <segment>
-        <source>This will use approximately <ph id="0" equiv="INTERPOLATION" disp="{{ intervalPerMonth | number: &quot;1.0-0&quot; }}"/> <pc id="1" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [routerLink]=&quot;[]&quot; (click)=&quot;openEventInfoDialog()&quot;&gt;" dispEnd="&lt;/a&gt;">events</pc> per month out of the <ph id="2" equiv="INTERPOLATION_1" disp="{{ totalEventsAllowed | number: &quot;1.0-0&quot; }}"/> events your organization&apos;s subscription allows for.</source>
+        <source>This will use approximately <ph id="0" equiv="INTERPOLATION" disp="{{ estimate.perMonth | number: &quot;1.0-0&quot; }}"/> <pc id="1" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [routerLink]=&quot;[]&quot; (click)=&quot;openEventInfoDialog()&quot;&gt;" dispEnd="&lt;/a&gt;">events</pc> per month out of the <ph id="2" equiv="INTERPOLATION_1" disp="{{ estimate.allowed | number: &quot;1.0-0&quot; }}"/> events your organization&apos;s subscription allows for.</source>
       </segment>
     </unit>
     <unit id="6252070156626006029">
@@ -3583,19 +2677,9 @@
         <source><ph id="0" equiv="INTERPOLATION" disp="{{ element.type }}"/> report</source>
       </segment>
     </unit>
-    <unit id="6286501917375397305">
-      <segment>
-        <source>Mark As</source>
-      </segment>
-    </unit>
     <unit id="6287909774398170318">
       <segment>
         <source>Zulip Server URL</source>
-      </segment>
-    </unit>
-    <unit id="6289232145462433421">
-      <segment>
-        <source>Request Body View</source>
       </segment>
     </unit>
     <unit id="6292286448154259248">
@@ -3623,11 +2707,6 @@
         <source> Spend cap reached, so about <ph id="0" equiv="INTERPOLATION" disp="{{ throttleRate() }}"/>% of new events are being dropped. Raise the cap to keep collecting events. </source>
       </segment>
     </unit>
-    <unit id="6360600151505327572">
-      <segment>
-        <source>Last used</source>
-      </segment>
-    </unit>
     <unit id="6408782743242722551">
       <segment>
         <source> <ph id="0" equiv="INTERPOLATION" disp="{{ reportedOwedDollars() | currency }}"/> of on-demand usage has already been counted towards your bill this cycle and will still be on your invoice. No further on-demand usage is being charged. </source>
@@ -3636,11 +2715,6 @@
     <unit id="6409383856975229343">
       <segment>
         <source>Each health check counts as 1/10 of an event — 10 checks equal 1 event, whether polled by GlitchTip or pushed from your app</source>
-      </segment>
-    </unit>
-    <unit id="6409746709109864687">
-      <segment>
-        <source>Uptime details for <ph id="0" equiv="monitor" disp="monitor"/></source>
       </segment>
     </unit>
     <unit id="6419559875078961819">
@@ -3658,9 +2732,9 @@
         <source>General</source>
       </segment>
     </unit>
-    <unit id="6475969597256383239">
+    <unit id="4765715527929190364">
       <segment>
-        <source>Email Addresses</source>
+        <source>Email addresses</source>
       </segment>
     </unit>
     <unit id="6477814403397758627">
@@ -3688,14 +2762,9 @@
         <source>Select at least one scope</source>
       </segment>
     </unit>
-    <unit id="6522129131388866369">
+    <unit id="7635960815457697966">
       <segment>
-        <source> If you initialize an open-source Sentry SDK with an environment, it will tag events with that environment and GlitchTip will keep a record of them. The environments persist even if the event that reported it is deleted, which is why hiding is an option. </source>
-      </segment>
-    </unit>
-    <unit id="6524067569228558279">
-      <segment>
-        <source>Leave Team</source>
+        <source>Leave team</source>
       </segment>
     </unit>
     <unit id="655046618668721877">
@@ -3721,21 +2790,6 @@
     <unit id="6623196464003506422">
       <segment>
         <source>Add Recipient</source>
-      </segment>
-    </unit>
-    <unit id="662936269308455040">
-      <segment>
-        <source>
-          <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;caption-text&quot;&gt;" dispEnd="&lt;/span&gt;">Transaction Count</pc>
-          <pc id="1" equivStart="START_TAG_SPAN_1" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;body-text-strong&quot;&gt;" dispEnd="&lt;/span&gt;">
-            <ph id="2" equiv="INTERPOLATION" disp="{{ group.count }}"/>
-          </pc>
-        </source>
-      </segment>
-    </unit>
-    <unit id="6637293344403222779">
-      <segment>
-        <source>Remove recipient?</source>
       </segment>
     </unit>
     <unit id="6652394106594262390">
@@ -3778,34 +2832,14 @@
         <source>/ <ph id="0" equiv="INTERPOLATION" disp="{{ activePrice.interval === &quot;year&quot; ? &quot;year&quot; : &quot;month&quot; }}"/></source>
       </segment>
     </unit>
-    <unit id="6762504134540024018">
-      <segment>
-        <source>Quantity</source>
-      </segment>
-    </unit>
     <unit id="6762743264882388498">
       <segment>
         <source>Monthly</source>
       </segment>
     </unit>
-    <unit id="6771264285759676728">
-      <segment>
-        <source>Remove Alert <ph id="0" equiv="number" disp="n"/></source>
-      </segment>
-    </unit>
-    <unit id="678063613946250439">
-      <segment>
-        <source>Are you sure you want to remove this recipient?</source>
-      </segment>
-    </unit>
     <unit id="678589061657776031">
       <segment>
         <source>{VAR_PLURAL, plural, =1 {1 Transaction} other {<ph id="0" equiv="INTERPOLATION"/> Transactions}}</source>
-      </segment>
-    </unit>
-    <unit id="6793423169871086690">
-      <segment>
-        <source>Hide Projects</source>
       </segment>
     </unit>
     <unit id="6794398718047270044">
@@ -3828,19 +2862,9 @@
         <source> Only organization owners can change on-demand billing. </source>
       </segment>
     </unit>
-    <unit id="6835811099795223678">
-      <segment>
-        <source>full csp report data</source>
-      </segment>
-    </unit>
     <unit id="6837724342954729520">
       <segment>
         <source>Each transaction report for a tracked activity on your app</source>
-      </segment>
-    </unit>
-    <unit id="6839441563723086895">
-      <segment>
-        <source>Query String</source>
       </segment>
     </unit>
     <unit id="6845549858773411205">
@@ -3863,11 +2887,6 @@
         <source>Project (A-Z)</source>
       </segment>
     </unit>
-    <unit id="6897988037897344822">
-      <segment>
-        <source>If they do not already have an account, they will first be asked to create one.</source>
-      </segment>
-    </unit>
     <unit id="6917659899238781671">
       <segment>
         <source>Test notification sent successfully</source>
@@ -3876,16 +2895,6 @@
     <unit id="6924440309066833860">
       <segment>
         <source>Highest Priority</source>
-      </segment>
-    </unit>
-    <unit id="6935451648422904638">
-      <segment>
-        <source>An event is every occurrence of the same error (aka: issue) in your application.</source>
-      </segment>
-    </unit>
-    <unit id="696165417453751380">
-      <segment>
-        <source>Set up new device</source>
       </segment>
     </unit>
     <unit id="6970095445233536269">
@@ -3923,11 +2932,6 @@
         <source>Date Created</source>
       </segment>
     </unit>
-    <unit id="7136018875175606726">
-      <segment>
-        <source>in</source>
-      </segment>
-    </unit>
     <unit id="7165913391990223528">
       <segment>
         <source>Chat with support</source>
@@ -3938,9 +2942,9 @@
         <source>Create a token to use the GlitchTip API.</source>
       </segment>
     </unit>
-    <unit id="718317616403991404">
+    <unit id="6381762701019694219">
       <segment>
-        <source>Resend Invite</source>
+        <source>Resend invite</source>
       </segment>
     </unit>
     <unit id="7188521810884384359">
@@ -4018,11 +3022,6 @@
         <source>Environments</source>
       </segment>
     </unit>
-    <unit id="7473676707373218484">
-      <segment>
-        <source>Older</source>
-      </segment>
-    </unit>
     <unit id="7505192479854511779">
       <segment>
         <source>{VAR_PLURAL, plural, =1 {1 event} other {<ph id="0" equiv="INTERPOLATION"/> events}}</source>
@@ -4043,19 +3042,9 @@
         <source>You&apos;re not on this project&apos;s team. Ask an organization admin to add you.</source>
       </segment>
     </unit>
-    <unit id="7612440083886953496">
-      <segment>
-        <source>Update Member</source>
-      </segment>
-    </unit>
     <unit id="7619773636555096367">
       <segment>
         <source>Get started with GlitchTip</source>
-      </segment>
-    </unit>
-    <unit id="7619777566974442327">
-      <segment>
-        <source>Success: Your alert has been updated</source>
       </segment>
     </unit>
     <unit id="7630657062625682111">
@@ -4078,29 +3067,9 @@
         <source>Sort by</source>
       </segment>
     </unit>
-    <unit id="7744292213705278878">
-      <segment>
-        <source>User Profile</source>
-      </segment>
-    </unit>
-    <unit id="7758726334480915397">
-      <segment>
-        <source>View all uptime monitors</source>
-      </segment>
-    </unit>
-    <unit id="7777236975974969865">
-      <segment>
-        <source>Social Auth Accounts</source>
-      </segment>
-    </unit>
     <unit id="7787181108395830509">
       <segment>
         <source>Event not found</source>
-      </segment>
-    </unit>
-    <unit id="7796789454513080982">
-      <segment>
-        <source>Two-factor authentication will be turned off for your account.</source>
       </segment>
     </unit>
     <unit id="7796896248780270295">
@@ -4116,11 +3085,6 @@
     <unit id="7818840609640140503">
       <segment>
         <source>ntfy.sh topic URL or self-hosted endpoint</source>
-      </segment>
-    </unit>
-    <unit id="784766187028158077">
-      <segment>
-        <source>first</source>
       </segment>
     </unit>
     <unit id="7850408651157666146">
@@ -4148,11 +3112,6 @@
         <source>A confirmation email has been sent to <ph id="0" equiv="PH" disp="email"/>.</source>
       </segment>
     </unit>
-    <unit id="7891490867363843855">
-      <segment>
-        <source> This monitor is associated with the <pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b&gt;" dispEnd="&lt;/b&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ monitor.projectName }}"/></pc> project. This project has no uptime alerts configured, so no notifications will be sent for monitor events. Visit the <pc id="2" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [routerLink]=&quot;[ &apos;../../settings/projects/&apos;, associatedProjectSlug, ]&quot; &gt;" dispEnd="&lt;/a &gt;">project settings</pc> page to configure alerts. </source>
-      </segment>
-    </unit>
     <unit id="7951009620799507577">
       <segment>
         <source>Configure it with your <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">DSN</pc> (Data Source Name) so it knows where to send events. Your DSN is shown on this page, and can also be found in your project&apos;s settings.</source>
@@ -4166,11 +3125,6 @@
     <unit id="7997497639597459089">
       <segment>
         <source> Undo </source>
-      </segment>
-    </unit>
-    <unit id="8015170681432023270">
-      <segment>
-        <source>at line <ph id="0" equiv="INTERPOLATION" disp="{{ frame.lineNo }}"/></source>
       </segment>
     </unit>
     <unit id="8016006443159143828">
@@ -4208,14 +3162,9 @@
         <source>Your Zulip organization URL</source>
       </segment>
     </unit>
-    <unit id="8150927731388569232">
+    <unit id="227121252510918433">
       <segment>
-        <source> Disable </source>
-      </segment>
-    </unit>
-    <unit id="8152807564169066325">
-      <segment>
-        <source>Transfer Ownership</source>
+        <source>Transfer ownership</source>
       </segment>
     </unit>
     <unit id="815548590681541036">
@@ -4253,24 +3202,9 @@
         <source>Your system time zone is <ph id="0" equiv="INTERPOLATION" disp="{{ currentTimeZone }}"/></source>
       </segment>
     </unit>
-    <unit id="8271264900906777016">
-      <segment>
-        <source>Are you sure you want to delete your user account? You will permanently lose access to all organizations, projects, and teams associated with it.</source>
-      </segment>
-    </unit>
     <unit id="8299215096475112763">
       <segment>
         <source>First Seen</source>
-      </segment>
-    </unit>
-    <unit id="8314700931837210100">
-      <segment>
-        <source>Newer</source>
-      </segment>
-    </unit>
-    <unit id="8325766446982949829">
-      <segment>
-        <source>{VAR_PLURAL, plural, =1 {is 1 uptime alert} other {are <ph id="0" equiv="INTERPOLATION"/> uptime alerts}}</source>
       </segment>
     </unit>
     <unit id="8384428628181609310">
@@ -4291,18 +3225,6 @@
     <unit id="8424845532412516589">
       <segment>
         <source>Your DSN tells your SDK how to send events to your GlitchTip project. The Security Endpoint is used for browser Content Security Policy (CSP) reporting.</source>
-      </segment>
-    </unit>
-    <unit id="8435281898584959676">
-      <segment>
-        <source>Create a new team for this project</source>
-      </segment>
-    </unit>
-    <unit id="8453133049989433527">
-      <segment>
-        <source>
-          <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a mat-flat-button color=&quot;primary&quot; [routerLink]=&quot;[&apos;new&apos;]&quot; [disabled]=&quot;!accessMemberWrite()&quot; &gt;" dispEnd="&lt;/a &gt;">Invite Member</pc>
-        </source>
       </segment>
     </unit>
     <unit id="8461609631969932886">
@@ -4330,9 +3252,9 @@
         <source>Monitor has been deleted.</source>
       </segment>
     </unit>
-    <unit id="850544545559918850">
+    <unit id="9055124640750843491">
       <segment>
-        <source>{VAR_PLURAL, plural, =1 {1 Member} other {<ph id="0" equiv="INTERPOLATION"/> Members}}</source>
+        <source>{VAR_PLURAL, plural, =1 {1 member} other {<ph id="0" equiv="COUNT"/> members}}</source>
       </segment>
     </unit>
     <unit id="8517109745758603034">
@@ -4350,31 +3272,14 @@
         <source>No tokens</source>
       </segment>
     </unit>
-    <unit id="8585474066646620696">
+    <unit id="341730818232738724">
       <segment>
-        <source>Default <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span &gt;" dispEnd="&lt;/span &gt;">(<ph id="1" equiv="INTERPOLATION" disp="{{ (subscribeByDefault()) === true ? onText : offText }}"/>)</pc></source>
+        <source>Default <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span &gt;" dispEnd="&lt;/span &gt;">(<ph id="1" equiv="DEFAULT" disp="{{ subscribeByDefault() ? onText : offText // i18n(ph=&quot;default&quot;) }}"/>)</pc></source>
       </segment>
     </unit>
-    <unit id="8605967835704545279">
+    <unit id="8693603235657020323">
       <segment>
-        <source> Other </source>
-      </segment>
-    </unit>
-    <unit id="8621472262044489748">
-      <segment>
-        <source>View monitor details</source>
-      </segment>
-    </unit>
-    <unit id="8626615484230609084">
-      <segment>
-        <source><ph id="0" equiv="ICU" disp="{projectFormTimespan.value, plural, =1 {minute} other {minutes}}" subFlows="9191257308058195560"/>, send an alert.</source>
-      </segment>
-    </unit>
-    <unit id="8641756572097863677">
-      <segment>
-        <source>
-          <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span i18n-matTooltip class=&quot;tooltip&quot; matTooltip=&quot;Zulip: {{ recipient.url }}&quot; matTooltipClass=&quot;tt-wrapping&quot; &gt;" dispEnd="&lt;/span&gt;">Zulip: <ph id="1" equiv="INTERPOLATION" disp="{{ recipient.channel || recipient.url }}"/> </pc>
-        </source>
+        <source>Other</source>
       </segment>
     </unit>
     <unit id="8648986371331516485">
@@ -4392,29 +3297,14 @@
         <source>Issue resolved. No release was found to tie it to.</source>
       </segment>
     </unit>
-    <unit id="8693083713920193137">
+    <unit id="6332560496547676473">
       <segment>
-        <source> To add a security key to your account, plug it in, click the button below and follow the prompt from your browser. </source>
+        <source>One of this project&apos;s <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span i18n-matTooltip class=&quot;tooltip&quot; matTooltip=&quot;An uptime monitor checks a URL on a schedule and triggers when the site stops responding.&quot; &gt;" dispEnd="&lt;/span &gt;">uptime monitors</pc> goes down</source>
       </segment>
     </unit>
-    <unit id="8695095837095693007">
+    <unit id="4163658450493387918">
       <segment>
-        <source>If an <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span i18n-matTooltip class=&quot;tooltip&quot; matTooltip=&quot;An uptime monitor checks a URL on a schedule and triggers when the site stops responding.&quot; &gt;" dispEnd="&lt;/span &gt;">uptime monitor</pc> detects downtime.</source>
-      </segment>
-    </unit>
-    <unit id="8723088463093015914">
-      <segment>
-        <source> Unverified </source>
-      </segment>
-    </unit>
-    <unit id="8741674114304193554">
-      <segment>
-        <source>Send me project alerts</source>
-      </segment>
-    </unit>
-    <unit id="8751977620930715509">
-      <segment>
-        <source>Update Name</source>
+        <source>Unverified</source>
       </segment>
     </unit>
     <unit id="8752850584799350495">
@@ -4457,19 +3347,9 @@
         <source>Try GlitchTip Cloud</source>
       </segment>
     </unit>
-    <unit id="8846842076713252373">
-      <segment>
-        <source>Copy JSON to clipboard</source>
-      </segment>
-    </unit>
     <unit id="8852819672524659401">
       <segment>
         <source>Sponsor on Liberapay</source>
-      </segment>
-    </unit>
-    <unit id="886307740162055983">
-      <segment>
-        <source>Success! Your new alert has been added.</source>
       </segment>
     </unit>
     <unit id="8896527314268590280">
@@ -4477,14 +3357,9 @@
         <source>Markdown supported</source>
       </segment>
     </unit>
-    <unit id="8906199686828527073">
+    <unit id="7790638898836393238">
       <segment>
-        <source>Add a team</source>
-      </segment>
-    </unit>
-    <unit id="8913401436752573259">
-      <segment>
-        <source>No Teams</source>
+        <source>No teams</source>
       </segment>
     </unit>
     <unit id="8945198047207390803">
@@ -4495,16 +3370,6 @@
     <unit id="8949368183634013537">
       <segment>
         <source>No projects found</source>
-      </segment>
-    </unit>
-    <unit id="895272273359299117">
-      <segment>
-        <source>Remove email address</source>
-      </segment>
-    </unit>
-    <unit id="8965085627650180482">
-      <segment>
-        <source>Edit By Project</source>
       </segment>
     </unit>
     <unit id="8990769651805334695">
@@ -4547,11 +3412,6 @@
         <source>Filter platforms</source>
       </segment>
     </unit>
-    <unit id="9097450677105109097">
-      <segment>
-        <source> This is the default setting for project alerts. You can change the setting per project below. </source>
-      </segment>
-    </unit>
     <unit id="9110048041619766424">
       <segment>
         <source> Use <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://authy.com/download/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; &gt;" dispEnd="&lt;/a &gt;">Authy</pc>, <pc id="1" equivStart="START_LINK_1" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; &gt;" dispEnd="&lt;/a &gt;">Google Authenticator</pc>, or any TOTP app on your phone. </source>
@@ -4567,19 +3427,9 @@
         <source>Load</source>
       </segment>
     </unit>
-    <unit id="9140746073528136226">
-      <segment>
-        <source> Alert when any of these: </source>
-      </segment>
-    </unit>
     <unit id="9146510295912883664">
       <segment>
         <source>Your password has been changed.</source>
-      </segment>
-    </unit>
-    <unit id="9172017117456370362">
-      <segment>
-        <source>Are you sure you want to remove <ph id="0" equiv="PH" disp="member.email"/> from this organization?</source>
       </segment>
     </unit>
     <unit id="9178360613965745088">
@@ -4597,24 +3447,14 @@
         <source>Last 24 hours</source>
       </segment>
     </unit>
-    <unit id="9187855490716817910">
-      <segment>
-        <source>Disable</source>
-      </segment>
-    </unit>
     <unit id="9188245856763101265">
       <segment>
         <source>All services</source>
       </segment>
     </unit>
-    <unit id="9188868345776929450">
+    <unit id="5385408710926538560">
       <segment>
-        <source>Organization Members</source>
-      </segment>
-    </unit>
-    <unit id="918986430725137551">
-      <segment>
-        <source>Create Token</source>
+        <source>Create token</source>
       </segment>
     </unit>
     <unit id="9191257308058195560">
@@ -4622,21 +3462,9 @@
         <source>{VAR_PLURAL, plural, =1 {minute} other {minutes}}</source>
       </segment>
     </unit>
-    <unit id="9200128029436327726">
-      <segment>
-        <source>Only existing GlitchTip users may be invited.</source>
-      </segment>
-    </unit>
     <unit id="9206334208746012915">
       <segment>
         <source>Tokens combine with a space (AND). There is no OR.</source>
-      </segment>
-    </unit>
-    <unit id="92735816928764242">
-      <segment>
-        <source>
-          <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span&gt;" dispEnd="&lt;/span&gt;">Enter an integer greater than 0.</pc>
-        </source>
       </segment>
     </unit>
     <unit id="929931417515884982">
@@ -4672,6 +3500,2604 @@
     <unit id="996392855508119363">
       <segment>
         <source>Hidden</source>
+      </segment>
+    </unit>
+    <unit id="1011324234357414466">
+      <segment>
+        <source>Only organization managers and owners can manage single sign-on.</source>
+      </segment>
+    </unit>
+    <unit id="1018506977001403371">
+      <segment>
+        <source>Event and uptime alert</source>
+      </segment>
+    </unit>
+    <unit id="1084555886467348334">
+      <segment>
+        <source>Other values</source>
+      </segment>
+    </unit>
+    <unit id="1126469735382901728">
+      <segment>
+        <source>Reload the page to try again.</source>
+      </segment>
+    </unit>
+    <unit id="1128233782096154062">
+      <segment>
+        <source>Teams: admin</source>
+      </segment>
+    </unit>
+    <unit id="1135142783168803512">
+      <segment>
+        <source>write</source>
+      </segment>
+    </unit>
+    <unit id="1135662346206404164">
+      <segment>
+        <source>Disconnect <ph id="0" equiv="name" disp="name"/></source>
+      </segment>
+    </unit>
+    <unit id="1139624927916459217">
+      <segment>
+        <source>This event</source>
+      </segment>
+    </unit>
+    <unit id="1140790158666271177">
+      <segment>
+        <source> Okta, Microsoft Entra ID, Auth0, Keycloak or any other OpenID Connect provider. </source>
+      </segment>
+    </unit>
+    <unit id="1141243473376814632">
+      <segment>
+        <source>Changes between up and down appear here.</source>
+      </segment>
+    </unit>
+    <unit id="1145707012539841761">
+      <segment>
+        <source>Remove <ph id="0" equiv="email" disp="email"/>?</source>
+      </segment>
+    </unit>
+    <unit id="1148580104303860524">
+      <segment>
+        <source>New team</source>
+      </segment>
+    </unit>
+    <unit id="1150128542114547627">
+      <segment>
+        <source>Enter a name</source>
+      </segment>
+    </unit>
+    <unit id="1156899587168372409">
+      <segment>
+        <source>function <ph id="0" equiv="FUNCTION" disp="{{ m.fn // i18n(ph=&quot;function&quot;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="1161189579514154030">
+      <segment>
+        <source>Account email and alerts go to your primary address.</source>
+      </segment>
+    </unit>
+    <unit id="117068237894470695">
+      <segment>
+        <source>More actions</source>
+      </segment>
+    </unit>
+    <unit id="1183330264613010640">
+      <segment>
+        <source>Projects: releases</source>
+      </segment>
+    </unit>
+    <unit id="119716714063167026">
+      <segment>
+        <source>Log in or create an account to accept it.</source>
+      </segment>
+    </unit>
+    <unit id="1203312461457950425">
+      <segment>
+        <source>Security endpoint</source>
+      </segment>
+    </unit>
+    <unit id="1234709746630139322">
+      <segment>
+        <source>Confirmation</source>
+      </segment>
+    </unit>
+    <unit id="1238894742531790887">
+      <segment>
+        <source>Alerts when an issue gets <ph id="0" equiv="ICU" disp="{quantity, plural, =1 {1 event} other {{{ quantity // i18n(ph=&quot;quantity&quot;) }} events} }" subFlows="3805627284839455702"/> in <ph id="1" equiv="ICU_1" disp="{timespan, plural, =1 {1 minute} other {{{ timespan // i18n(ph=&quot;timespan&quot;) }} minutes} }" subFlows="2186980265834132722"/>.</source>
+      </segment>
+    </unit>
+    <unit id="1244998215932464089">
+      <segment>
+        <source>Organization: read</source>
+      </segment>
+    </unit>
+    <unit id="1279358045895035740">
+      <segment>
+        <source>Alert deleted</source>
+      </segment>
+    </unit>
+    <unit id="1303680906639344669">
+      <segment>
+        <source>Raw JSON</source>
+      </segment>
+    </unit>
+    <unit id="1305269519408372193">
+      <segment>
+        <source>Your project&apos;s Data Source Name. Paste it into your SDK setup.</source>
+      </segment>
+    </unit>
+    <unit id="1337118425000987553">
+      <segment>
+        <source>Delete monitor</source>
+      </segment>
+    </unit>
+    <unit id="1347441130350294092">
+      <segment>
+        <source>The alert couldn&apos;t be deleted. Try again.</source>
+      </segment>
+    </unit>
+    <unit id="1354778442289481919">
+      <segment>
+        <source>Alert created</source>
+      </segment>
+    </unit>
+    <unit id="1373010552909142421">
+      <segment>
+        <source>No source context for this frame.</source>
+      </segment>
+    </unit>
+    <unit id="137893065096147881">
+      <segment>
+        <source>CSP report format</source>
+      </segment>
+    </unit>
+    <unit id="1457803245534039402">
+      <segment>
+        <source>Heartbeat URL</source>
+      </segment>
+    </unit>
+    <unit id="1470944231743699443">
+      <segment>
+        <source>This monitor has no associated project, so it sends no alerts.</source>
+      </segment>
+    </unit>
+    <unit id="1482311792816259324">
+      <segment>
+        <source>Released <ph id="0" equiv="DATE" disp="{{ release.dateReleased | date: &quot;mediumDate&quot; // i18n(ph=&quot;date&quot;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="1493369553490824149">
+      <segment>
+        <source>Set up the authenticator app first. Not every browser supports security keys, so the app keeps you able to sign in.</source>
+      </segment>
+    </unit>
+    <unit id="1499293892087415261">
+      <segment>
+        <source>Document URI</source>
+      </segment>
+    </unit>
+    <unit id="1536798265549789411">
+      <segment>
+        <source>Signing in will no longer ask for a code from it.</source>
+      </segment>
+    </unit>
+    <unit id="1539882660592008431">
+      <segment>
+        <source>Setup wizard</source>
+      </segment>
+    </unit>
+    <unit id="1541081887269871353">
+      <segment>
+        <source>Delete <ph id="0" equiv="label" disp="label"/></source>
+      </segment>
+    </unit>
+    <unit id="1547551417771520256">
+      <segment>
+        <source> Collect every error from your project in real time and get alerts when and where you want.</source>
+      </segment>
+    </unit>
+    <unit id="1556711607199795371">
+      <segment>
+        <source>No checks yet</source>
+      </segment>
+    </unit>
+    <unit id="1558410327491090338">
+      <segment>
+        <source>Event link copied</source>
+      </segment>
+    </unit>
+    <unit id="1578831548348147990">
+      <segment>
+        <source>Its organization must also use the identifier <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="SLUG" disp="{{ activeOrg.slug // i18n(ph=&quot;slug&quot;) }}"/></pc>.</source>
+      </segment>
+    </unit>
+    <unit id="1583048821920445426">
+      <segment>
+        <source>The account owner holds the organization&apos;s subscription. Nobody&apos;s role changes.</source>
+      </segment>
+    </unit>
+    <unit id="1587331151933601993">
+      <segment>
+        <source>Each code signs you in once if you lose your phone. A new set replaces the old one, so save it somewhere safe.</source>
+      </segment>
+    </unit>
+    <unit id="1587981423324974296">
+      <segment>
+        <source>Blocked URI</source>
+      </segment>
+    </unit>
+    <unit id="1590126705882018251">
+      <segment>
+        <source>Distinct <ph id="0" equiv="key" disp="users.key"/> values across all events (<ph id="1" equiv="tagged" disp="users.tagged"/> tagged)</source>
+      </segment>
+    </unit>
+    <unit id="1626336953585139528">
+      <segment>
+        <source>This project has no alerts yet.</source>
+      </segment>
+    </unit>
+    <unit id="1631000119886196659">
+      <segment>
+        <source>Picks the setup guide and icon for this project. <pc id="0" equivStart="START_BLOCK_IF" equivEnd="CLOSE_BLOCK_IF" type="other" dispStart="@if (platformCtrl.value) {" dispEnd="}"><pc id="1" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://glitchtip.com/sdkdocs/{{ platformCtrl.value }}&quot; target=&quot;_blank&quot; &gt;" dispEnd="&lt;/a &gt;">Setup docs</pc></pc></source>
+      </segment>
+    </unit>
+    <unit id="1643118004423092053">
+      <segment>
+        <source>{VAR_PLURAL, plural, other {Show all <ph id="0" equiv="COUNT"/>}}</source>
+      </segment>
+    </unit>
+    <unit id="1643124870893584064">
+      <segment>
+        <source>View all projects</source>
+      </segment>
+    </unit>
+    <unit id="1652688361121469148">
+      <segment>
+        <source> Your organization&apos;s login page lists the sign-in options it set up.</source>
+      </segment>
+    </unit>
+    <unit id="1664620352147673062">
+      <segment>
+        <source>Resource</source>
+      </segment>
+    </unit>
+    <unit id="1694841979365166069">
+      <segment>
+        <source>Select <ph id="0" equiv="HASH" disp="{{ hash.id // i18n(ph=&apos;hash&apos;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="1696913661624203460">
+      <segment>
+        <source>p95 <pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b&gt;" dispEnd="&lt;/b&gt;"><ph id="1" equiv="DURATION" disp="{{ group.p95 | shortDuration // i18n(ph=&quot;duration&quot;) }}"/></pc></source>
+      </segment>
+    </unit>
+    <unit id="1698989071064321491">
+      <segment>
+        <source>Set up</source>
+      </segment>
+    </unit>
+    <unit id="1703412989223609981">
+      <segment>
+        <source>Its recipients will stop getting these notifications. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="1726534924962913009">
+      <segment>
+        <source><ph id="0" equiv="SELECTED" disp="{{ selectedCount() // i18n(ph=&quot;selected&quot;) }}"/> of <ph id="1" equiv="TOTAL" disp="{{ hashes().length // i18n(ph=&quot;total&quot;) }}"/> selected</source>
+      </segment>
+    </unit>
+    <unit id="1745820943215395282">
+      <segment>
+        <source>Most recent first</source>
+      </segment>
+    </unit>
+    <unit id="1770423401395185121">
+      <segment>
+        <source>Managers only</source>
+      </segment>
+    </unit>
+    <unit id="177885375474567741">
+      <segment>
+        <source>Log in with your organization&apos;s single sign-on</source>
+      </segment>
+    </unit>
+    <unit id="1803299887858988363">
+      <segment>
+        <source>Checkout errors</source>
+      </segment>
+    </unit>
+    <unit id="1803539262345380617">
+      <segment>
+        <source>You will no longer sign in with this account.</source>
+      </segment>
+    </unit>
+    <unit id="1806667489382256324">
+      <segment>
+        <source>Category</source>
+      </segment>
+    </unit>
+    <unit id="1830163214248502738">
+      <segment>
+        <source>latest</source>
+      </segment>
+    </unit>
+    <unit id="1842263050947252125">
+      <segment>
+        <source> Use an OAuth client whose audience is Internal to your Google Workspace. An external client lets anyone with a Google account join this organization. </source>
+      </segment>
+    </unit>
+    <unit id="1863371231995380290">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 event} other {<ph id="0" equiv="QUANTITY"/> events}}</source>
+      </segment>
+    </unit>
+    <unit id="1868590028232677569">
+      <segment>
+        <source>The account you&apos;re logged into is already part of this organization. You might want to <pc id="0" equivStart="START_TAG_BUTTON" equivEnd="CLOSE_TAG_BUTTON" type="other" dispStart="&lt;button type=&quot;button&quot; class=&quot;auth-link-button&quot; (click)=&quot;logout()&quot; &gt;" dispEnd="&lt;/button &gt;"> log out</pc>, then log into or create the account this invite was meant for.</source>
+      </segment>
+    </unit>
+    <unit id="1880655908068937032">
+      <segment>
+        <source>The invite to <ph id="0" equiv="email" disp="member.email"/> will stop working.</source>
+      </segment>
+    </unit>
+    <unit id="1902100407096396858">
+      <segment>
+        <source>Categories</source>
+      </segment>
+    </unit>
+    <unit id="1906965160683028661">
+      <segment>
+        <source>Merge similar issues from the issue list. Their hashes show here and can be split off again.</source>
+      </segment>
+    </unit>
+    <unit id="1916966250952702227">
+      <segment>
+        <source>Copy members, teams and projects from another GlitchTip server. Existing ones stay as they are; imported projects get new DSNs.</source>
+      </segment>
+    </unit>
+    <unit id="1925886836004337373">
+      <segment>
+        <source>You&apos;ll lose access to its projects and stop getting its alerts.</source>
+      </segment>
+    </unit>
+    <unit id="1933149130011573488">
+      <segment>
+        <source>OpenID Connect</source>
+      </segment>
+    </unit>
+    <unit id="194335706357261107">
+      <segment>
+        <source>Event alert</source>
+      </segment>
+    </unit>
+    <unit id="1944772743590425251">
+      <segment>
+        <source>No platform set</source>
+      </segment>
+    </unit>
+    <unit id="2004389955776462270">
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ statsPeriod }}"/> trend</source>
+      </segment>
+    </unit>
+    <unit id="2015992566915684306">
+      <segment>
+        <source>Clear time zone</source>
+      </segment>
+    </unit>
+    <unit id="2041972919066327099">
+      <segment>
+        <source>Projects <ph id="0" equiv="projects" disp="projects"/> · Teams <ph id="1" equiv="teams" disp="teams"/></source>
+      </segment>
+    </unit>
+    <unit id="2043176880967755189">
+      <segment>
+        <source>No comments</source>
+      </segment>
+    </unit>
+    <unit id="2097186394067506700">
+      <segment>
+        <source>Only events and uptime monitors in these environments trigger this alert. Monitors with no environment only trigger alerts set to all environments.</source>
+      </segment>
+    </unit>
+    <unit id="2099239240199961037">
+      <segment>
+        <source>resolved in <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;chip&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="RELEASE" disp="{{ release // i18n(ph=&quot;release&quot;) }}"/></pc></source>
+      </segment>
+    </unit>
+    <unit id="210968366333824924">
+      <segment>
+        <source>Alerts when an issue gets <ph id="0" equiv="ICU" disp="{quantity, plural, =1 {1 event} other {{{ quantity // i18n(ph=&quot;quantity&quot;) }} events} }" subFlows="3805627284839455702"/> in <ph id="1" equiv="ICU_1" disp="{timespan, plural, =1 {1 minute} other {{{ timespan // i18n(ph=&quot;timespan&quot;) }} minutes} }" subFlows="2186980265834132722"/> or an uptime monitor goes down.</source>
+      </segment>
+    </unit>
+    <unit id="2112768397949905814">
+      <segment>
+        <source>Enter a valid email address.</source>
+      </segment>
+    </unit>
+    <unit id="2168900639425373569">
+      <segment>
+        <source>None of this project&apos;s alerts fire when this monitor goes down.</source>
+      </segment>
+    </unit>
+    <unit id="2207632639131472239">
+      <segment>
+        <source>DSN</source>
+      </segment>
+    </unit>
+    <unit id="2224947564116830026">
+      <segment>
+        <source>Create your account</source>
+      </segment>
+    </unit>
+    <unit id="2225909512296134237">
+      <segment>
+        <source>Simple, open source error tracking.</source>
+      </segment>
+    </unit>
+    <unit id="2240584068324683170">
+      <segment>
+        <source>The alert couldn&apos;t be saved. Try again.</source>
+      </segment>
+    </unit>
+    <unit id="2247598613878040710">
+      <segment>
+        <source>Organization: write</source>
+      </segment>
+    </unit>
+    <unit id="2251134510866223024">
+      <segment>
+        <source>Organization import completed.</source>
+      </segment>
+    </unit>
+    <unit id="22557930423004262">
+      <segment>
+        <source>No organization yet</source>
+      </segment>
+    </unit>
+    <unit id="2260456570969408352">
+      <segment>
+        <source>Could not remove the project.</source>
+      </segment>
+    </unit>
+    <unit id="2290719969011670211">
+      <segment>
+        <source>Edit alert</source>
+      </segment>
+    </unit>
+    <unit id="2294137855591459558">
+      <segment>
+        <source>Environments appear here once your SDK sends events with one set.</source>
+      </segment>
+    </unit>
+    <unit id="2296340395756840910">
+      <segment>
+        <source>Nothing in the selected projects and time range.</source>
+      </segment>
+    </unit>
+    <unit id="2330577258297101609">
+      <segment>
+        <source>You lose access to every organization you belong to. Transfer or delete the organizations you own first; owners of a paid subscription can&apos;t delete their account.</source>
+      </segment>
+    </unit>
+    <unit id="2332325634567585901">
+      <segment>
+        <source>Delete #<ph id="0" equiv="team" disp="this.teamSlug()"/>?</source>
+      </segment>
+    </unit>
+    <unit id="2340955666397953172">
+      <segment>
+        <source>Create a team to choose who gets alerts for each project.</source>
+      </segment>
+    </unit>
+    <unit id="234247726651010556">
+      <segment>
+        <source>Open in a new tab</source>
+      </segment>
+    </unit>
+    <unit id="2342740533157538523">
+      <segment>
+        <source>You lose access to every organization you belong to. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="2375260419993138758">
+      <segment>
+        <source>URL</source>
+      </segment>
+    </unit>
+    <unit id="2382401438236960253">
+      <segment>
+        <source>No uptime alerts</source>
+      </segment>
+    </unit>
+    <unit id="2392488717875840729">
+      <segment>
+        <source>User</source>
+      </segment>
+    </unit>
+    <unit id="2406545228975766833">
+      <segment>
+        <source>Register key</source>
+      </segment>
+    </unit>
+    <unit id="2409658501179241583">
+      <segment>
+        <source>Search or filter, like level:error</source>
+      </segment>
+    </unit>
+    <unit id="2413361647471538151">
+      <segment>
+        <source>Disposition</source>
+      </segment>
+    </unit>
+    <unit id="2415088411614597760">
+      <segment>
+        <source>No one matches</source>
+      </segment>
+    </unit>
+    <unit id="2424473092282996244">
+      <segment>
+        <source> You can manage <ph id="0" equiv="PROJECT" disp="{{ project.name // i18n(ph=&quot;project&quot;) }}"/> as an admin of <ph id="1" equiv="ORGANIZATION" disp="{{ project.organization.name // i18n(ph=&quot;organization&quot;) }}"/>. To see its issues, join one of its teams. </source>
+      </segment>
+    </unit>
+    <unit id="2440616489615984995">
+      <segment>
+        <source>Members can see and act on issues and events, and see most other data in the organization.</source>
+      </segment>
+    </unit>
+    <unit id="2455433211811709596">
+      <segment>
+        <source>Issuer URL</source>
+      </segment>
+    </unit>
+    <unit id="245882674817262016">
+      <segment>
+        <source>Add a project so this team&apos;s members get its alerts.</source>
+      </segment>
+    </unit>
+    <unit id="2471307385744415446">
+      <segment>
+        <source>Use an https:// address</source>
+      </segment>
+    </unit>
+    <unit id="2474175100059228504">
+      <segment>
+        <source>Save name</source>
+      </segment>
+    </unit>
+    <unit id="2519921493749009145">
+      <segment>
+        <source>Sign up with <ph id="0" equiv="INTERPOLATION" disp="{{ socialApp.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="252302368881816422">
+      <segment>
+        <source>Almost there.</source>
+      </segment>
+    </unit>
+    <unit id="2540440104428622930">
+      <segment>
+        <source>The alerts could not be loaded. Reload the page to try again.</source>
+      </segment>
+    </unit>
+    <unit id="2543674983328572481">
+      <segment>
+        <source>every <ph id="0" equiv="count" disp="Math.round(seconds / 3600)"/> h</source>
+      </segment>
+    </unit>
+    <unit id="2577419713137706334">
+      <segment>
+        <source>Events: write</source>
+      </segment>
+    </unit>
+    <unit id="2605277180394593425">
+      <segment>
+        <source>Transfer ownership to <ph id="0" equiv="email" disp="email"/>?</source>
+      </segment>
+    </unit>
+    <unit id="2609929128066482644">
+      <segment>
+        <source>Event ID copied</source>
+      </segment>
+    </unit>
+    <unit id="2614607010577950577">
+      <segment>
+        <source>Overview</source>
+      </segment>
+    </unit>
+    <unit id="2614743645606335085">
+      <segment>
+        <source>Mechanism</source>
+      </segment>
+    </unit>
+    <unit id="2637542486542760274">
+      <segment>
+        <source>Create provider</source>
+      </segment>
+    </unit>
+    <unit id="2642286732529860535">
+      <segment>
+        <source>It is removed from your account.</source>
+      </segment>
+    </unit>
+    <unit id="2646014439280585377">
+      <segment>
+        <source>Provider not found</source>
+      </segment>
+    </unit>
+    <unit id="2652805893273448276">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 integration} other {<ph id="0" equiv="COUNT"/> integrations}}</source>
+      </segment>
+    </unit>
+    <unit id="2657043015926552641">
+      <segment>
+        <source>Unknown error</source>
+      </segment>
+    </unit>
+    <unit id="2727496946419791472">
+      <segment>
+        <source>Forgot password?</source>
+      </segment>
+    </unit>
+    <unit id="2732523968739645539">
+      <segment>
+        <source>Organization: admin</source>
+      </segment>
+    </unit>
+    <unit id="2747512226701202773">
+      <segment>
+        <source>Could not remove the member.</source>
+      </segment>
+    </unit>
+    <unit id="2769682867270945515">
+      <segment>
+        <source>first seen in <ph id="0" equiv="RELEASE" disp="{{ release // i18n(ph=&quot;release&quot;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="2774216198026124286">
+      <segment>
+        <source>Set a password to disconnect</source>
+      </segment>
+    </unit>
+    <unit id="2779385091210500468">
+      <segment>
+        <source>Copy event link</source>
+      </segment>
+    </unit>
+    <unit id="278887221769940702">
+      <segment>
+        <source>Actions for <ph id="0" equiv="email" disp="email"/></source>
+      </segment>
+    </unit>
+    <unit id="2790412278777193354">
+      <segment>
+        <source>Join <ph id="0" equiv="INTERPOLATION" disp="{{ acceptInfo.orgUser.organization.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="2800987287142415575">
+      <segment>
+        <source>Add a comment to share context with your team.</source>
+      </segment>
+    </unit>
+    <unit id="2817854193603709089">
+      <segment>
+        <source>Checks appear here after the monitor&apos;s first run.</source>
+      </segment>
+    </unit>
+    <unit id="2818570902941667477">
+      <segment>
+        <source>App</source>
+      </segment>
+    </unit>
+    <unit id="2819347620733325742">
+      <segment>
+        <source> Only owners can grant the Owner role or change an owner&apos;s role. </source>
+      </segment>
+    </unit>
+    <unit id="2820031676440667416">
+      <segment>
+        <source>Latest</source>
+      </segment>
+    </unit>
+    <unit id="2821179408673282599">
+      <segment>
+        <source>Home</source>
+      </segment>
+    </unit>
+    <unit id="2907016025519254862">
+      <segment>
+        <source>Disconnect</source>
+      </segment>
+    </unit>
+    <unit id="2921387740571799172">
+      <segment>
+        <source>You&apos;re notified once per issue.</source>
+      </segment>
+    </unit>
+    <unit id="2940041039094076934">
+      <segment>
+        <source>OS</source>
+      </segment>
+    </unit>
+    <unit id="294161283968671227">
+      <segment>
+        <source>Thrown</source>
+      </segment>
+    </unit>
+    <unit id="2954343486947772217">
+      <segment>
+        <source>Enter the client secret</source>
+      </segment>
+    </unit>
+    <unit id="2960679467412481094">
+      <segment>
+        <source>last event <ph id="0" equiv="TIME" disp="{{ lastSeen | daysAgo // i18n(ph=&quot;time&quot;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="3046026746734509553">
+      <segment>
+        <source>People who signed in with it keep their accounts but can no longer sign in this way. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="3050109534939566544">
+      <segment>
+        <source><pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b&gt;" dispEnd="&lt;/b&gt;"><ph id="1" equiv="COUNT" disp="{{ facts?.unresolved === undefined ? &quot;–&quot; : (facts!.unresolved | compactNumber) + (facts!.unresolvedAtLimit ? &quot;+&quot; : &quot;&quot;) // i18n(ph=&quot;count&quot;) }}"/></pc> unresolved</source>
+      </segment>
+    </unit>
+    <unit id="3091819333763458246">
+      <segment>
+        <source>Frames</source>
+      </segment>
+    </unit>
+    <unit id="3102327953975762543">
+      <segment>
+        <source>Never alerts: no trigger is set.</source>
+      </segment>
+    </unit>
+    <unit id="3124590104924870686">
+      <segment>
+        <source>Organization login page</source>
+      </segment>
+    </unit>
+    <unit id="313854265968026491">
+      <segment>
+        <source>Transaction</source>
+      </segment>
+    </unit>
+    <unit id="3155632249225368365">
+      <segment>
+        <source>Your project platform has been updated to <ph id="0" equiv="platform" disp="platform"/>.</source>
+      </segment>
+    </unit>
+    <unit id="3158623840850589896">
+      <segment>
+        <source>Its projects, teams and events are deleted too. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="3161967038659040621">
+      <segment>
+        <source>Try a longer time range.</source>
+      </segment>
+    </unit>
+    <unit id="3163481413295670361">
+      <segment>
+        <source>Projects: write</source>
+      </segment>
+    </unit>
+    <unit id="3163769123370270454">
+      <segment>
+        <source>Pick at least one trigger above.</source>
+      </segment>
+    </unit>
+    <unit id="3164295100461390548">
+      <segment>
+        <source>Optional. Members of a team get email alerts for the team&apos;s projects.</source>
+      </segment>
+    </unit>
+    <unit id="317091809670330433">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {<pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt">1</pc> team} other {<pc id="1" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt"><ph id="2" equiv="COUNT"/></pc> teams}}</source>
+      </segment>
+    </unit>
+    <unit id="3182258430442630569">
+      <segment>
+        <source>Nothing merged</source>
+      </segment>
+    </unit>
+    <unit id="3190805508821921683">
+      <segment>
+        <source>Edit monitor</source>
+      </segment>
+    </unit>
+    <unit id="3198123723060667787">
+      <segment>
+        <source>When</source>
+      </segment>
+    </unit>
+    <unit id="3250750855803602375">
+      <segment>
+        <source>Save role</source>
+      </segment>
+    </unit>
+    <unit id="3263197444364938423">
+      <segment>
+        <source>No environments</source>
+      </segment>
+    </unit>
+    <unit id="3269447405205696929">
+      <segment>
+        <source>Choose a provider</source>
+      </segment>
+    </unit>
+    <unit id="327329584251965291">
+      <segment>
+        <source>Showing <ph id="0" equiv="PH" disp="shown"/> of <ph id="1" equiv="PH_1" disp="total"/>. Type to narrow.</source>
+      </segment>
+    </unit>
+    <unit id="3290193501558345471">
+      <segment>
+        <source>Unassign</source>
+      </segment>
+    </unit>
+    <unit id="3337301694210287595">
+      <segment>
+        <source>Next page</source>
+      </segment>
+    </unit>
+    <unit id="3358418292883679120">
+      <segment>
+        <source>Save slug</source>
+      </segment>
+    </unit>
+    <unit id="3362033469957869127">
+      <segment>
+        <source>Providers</source>
+      </segment>
+    </unit>
+    <unit id="3375099151605330483">
+      <segment>
+        <source>This team&apos;s members will stop getting its email alerts.</source>
+      </segment>
+    </unit>
+    <unit id="3383147275471169235">
+      <segment>
+        <source>Last used <ph id="0" equiv="date" disp="date"/></source>
+      </segment>
+    </unit>
+    <unit id="3450640345287708883">
+      <segment>
+        <source>Save monitor</source>
+      </segment>
+    </unit>
+    <unit id="3476509402134314867">
+      <segment>
+        <source>Disconnect <ph id="0" equiv="provider" disp="name"/>?</source>
+      </segment>
+    </unit>
+    <unit id="350193664740934074">
+      <segment>
+        <source>Could not add the member.</source>
+      </segment>
+    </unit>
+    <unit id="3552278228507697772">
+      <segment>
+        <source>Enter your current password</source>
+      </segment>
+    </unit>
+    <unit id="3562894771148454229">
+      <segment>
+        <source>You sign in with a connected account. Set a password to also sign in with your email.</source>
+      </segment>
+    </unit>
+    <unit id="3588415639242079458">
+      <segment>
+        <source>New password</source>
+      </segment>
+    </unit>
+    <unit id="3594174528600198475">
+      <segment>
+        <source>Breadcrumb categories</source>
+      </segment>
+    </unit>
+    <unit id="3624960307007626463">
+      <segment>
+        <source><ph id="0" equiv="email" disp="member.email"/> will lose access to <ph id="1" equiv="org" disp="orgName"/> and its projects.</source>
+      </segment>
+    </unit>
+    <unit id="3627039414641331443">
+      <segment>
+        <source>Generate new codes</source>
+      </segment>
+    </unit>
+    <unit id="3627684294873608184">
+      <segment>
+        <source>Connected accounts</source>
+      </segment>
+    </unit>
+    <unit id="3629960544875360046">
+      <segment>
+        <source>Previous page</source>
+      </segment>
+    </unit>
+    <unit id="3637945073659558487">
+      <segment>
+        <source>read</source>
+      </segment>
+    </unit>
+    <unit id="3638139391493987223">
+      <segment>
+        <source>Call showReportDialog in the JavaScript SDK to collect feedback from users.</source>
+      </segment>
+    </unit>
+    <unit id="3652676092815531259">
+      <segment>
+        <source>Deletes <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="NAME" disp="{{ activeOrg.name // i18n(ph=&quot;name&quot;) }}"/></pc> and all of its projects, teams and events. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="3660504421450298711">
+      <segment>
+        <source>Its check history is deleted too. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="3681958495937279208">
+      <segment>
+        <source>This alert isn&apos;t being sent anywhere. Add a recipient to get started.</source>
+      </segment>
+    </unit>
+    <unit id="3685409646616481157">
+      <segment>
+        <source>Save platform</source>
+      </segment>
+    </unit>
+    <unit id="3700372667272911276">
+      <segment>
+        <source>Add a second step at sign-in: a code from an app on your phone.</source>
+      </segment>
+    </unit>
+    <unit id="3724555994114026834">
+      <segment>
+        <source>Delete <ph id="0" equiv="label" disp="label"/>?</source>
+      </segment>
+    </unit>
+    <unit id="3724571715235176944">
+      <segment>
+        <source>Platform category</source>
+      </segment>
+    </unit>
+    <unit id="3749065407276046386">
+      <segment>
+        <source>View all transaction groups in <ph id="0" equiv="ORGANIZATION" disp="{{ organization.name // i18n(ph=&quot;organization&quot;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="3826755799721128435">
+      <segment>
+        <source>avg <pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b&gt;" dispEnd="&lt;/b&gt;"><ph id="1" equiv="DURATION" disp="{{ group.avgDuration! | shortDuration // i18n(ph=&quot;duration&quot;) }}"/></pc></source>
+      </segment>
+    </unit>
+    <unit id="3833117555309197940">
+      <segment>
+        <source>Anything using this token loses access to the API. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="3845062398576714015">
+      <segment>
+        <source>Enter a valid URL</source>
+      </segment>
+    </unit>
+    <unit id="3863180918840213696">
+      <segment>
+        <source>Enter a host name and port</source>
+      </segment>
+    </unit>
+    <unit id="3865744924578848383">
+      <segment>
+        <source>New provider</source>
+      </segment>
+    </unit>
+    <unit id="3941471745663063518">
+      <segment>
+        <source>Could not copy to the clipboard</source>
+      </segment>
+    </unit>
+    <unit id="395458548533072070">
+      <segment>
+        <source>Root cause</source>
+      </segment>
+    </unit>
+    <unit id="395498831039124618">
+      <segment>
+        <source>Tokens let scripts and tools use the GlitchTip API, with only the scopes you give them.</source>
+      </segment>
+    </unit>
+    <unit id="397098723873502323">
+      <segment>
+        <source>Done</source>
+      </segment>
+    </unit>
+    <unit id="3974448018240772225">
+      <segment>
+        <source>All of its issues, events and settings will be deleted. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="4020027102229123500">
+      <segment>
+        <source>You aren&apos;t on any projects yet.</source>
+      </segment>
+    </unit>
+    <unit id="4025901873737005499">
+      <segment>
+        <source>Show issues assigned to <ph id="0" equiv="PH" disp="assigneeLabel(actor)"/></source>
+      </segment>
+    </unit>
+    <unit id="4029923374456368175">
+      <segment>
+        <source>Couldn&apos;t load providers</source>
+      </segment>
+    </unit>
+    <unit id="4032149578444701690">
+      <segment>
+        <source>There was an error deleting this monitor. Please try again.</source>
+      </segment>
+    </unit>
+    <unit id="4070586340004409935">
+      <segment>
+        <source>Assign to me</source>
+      </segment>
+    </unit>
+    <unit id="4078221323735098392">
+      <segment>
+        <source>Wrong status code</source>
+      </segment>
+    </unit>
+    <unit id="4078675345732585633">
+      <segment>
+        <source>Log in with single sign-on</source>
+      </segment>
+    </unit>
+    <unit id="4109205891084963566">
+      <segment>
+        <source>Query</source>
+      </segment>
+    </unit>
+    <unit id="4111511663509094921">
+      <segment>
+        <source>Client time. Received <ph id="0" equiv="received" disp="fmt(event.dateReceived)"/></source>
+      </segment>
+    </unit>
+    <unit id="411740894591360541">
+      <segment>
+        <source>Runtime</source>
+      </segment>
+    </unit>
+    <unit id="4128292212320867070">
+      <segment>
+        <source>Assigned to </source>
+      </segment>
+    </unit>
+    <unit id="4152281968104332950">
+      <segment>
+        <source>every <ph id="0" equiv="count" disp="Math.round(seconds / 60)"/> min</source>
+      </segment>
+    </unit>
+    <unit id="416345554106398613">
+      <segment>
+        <source>Not a member</source>
+      </segment>
+    </unit>
+    <unit id="4183698770873988405">
+      <segment>
+        <source>Enter the server&apos;s address</source>
+      </segment>
+    </unit>
+    <unit id="4242752931124560850">
+      <segment>
+        <source>GPU</source>
+      </segment>
+    </unit>
+    <unit id="4242779641762352898">
+      <segment>
+        <source>Handled</source>
+      </segment>
+    </unit>
+    <unit id="428257599695460172">
+      <segment>
+        <source>SSL error</source>
+      </segment>
+    </unit>
+    <unit id="4289701571090708493">
+      <segment>
+        <source>Email team members. This project has no teams, so nobody gets these emails.</source>
+      </segment>
+    </unit>
+    <unit id="431955930085342170">
+      <segment>
+        <source>Delete issue</source>
+      </segment>
+    </unit>
+    <unit id="4330998227530354685">
+      <segment>
+        <source>Choose a provider to connect.</source>
+      </segment>
+    </unit>
+    <unit id="4350838898083465112">
+      <segment>
+        <source>Receives browser Content Security Policy violation reports.</source>
+      </segment>
+    </unit>
+    <unit id="4359766079914976371">
+      <segment>
+        <source>Send test</source>
+      </segment>
+    </unit>
+    <unit id="4371680625121499898">
+      <segment>
+        <source>Reset your password</source>
+      </segment>
+    </unit>
+    <unit id="4386830340730244417">
+      <segment>
+        <source>Release</source>
+      </segment>
+    </unit>
+    <unit id="4428712452768372570">
+      <segment>
+        <source>Latest event</source>
+      </segment>
+    </unit>
+    <unit id="4494451705633031887">
+      <segment>
+        <source>Frame order</source>
+      </segment>
+    </unit>
+    <unit id="4504671981177559197">
+      <segment>
+        <source>Latest event <ph id="0" equiv="id" disp="this.shortId()"/></source>
+      </segment>
+    </unit>
+    <unit id="4507408901298958144">
+      <segment>
+        <source>Copy trace</source>
+      </segment>
+    </unit>
+    <unit id="4516124744118816397">
+      <segment>
+        <source>Cookies</source>
+      </segment>
+    </unit>
+    <unit id="4527014578217524707">
+      <segment>
+        <source>Remove <ph id="0" equiv="name" disp="name"/>?</source>
+      </segment>
+    </unit>
+    <unit id="4538118784500258783">
+      <segment>
+        <source>Remove <ph id="0" equiv="email" disp="memberEmail"/> from #<ph id="1" equiv="team" disp="this.teamSlug"/>?</source>
+      </segment>
+    </unit>
+    <unit id="4548203507916807065">
+      <segment>
+        <source>No release files</source>
+      </segment>
+    </unit>
+    <unit id="4550688916057386842">
+      <segment>
+        <source>Error, unable to assign issue</source>
+      </segment>
+    </unit>
+    <unit id="4552713374439295668">
+      <segment>
+        <source>It may have been deleted, or it belongs to a project you cannot access.</source>
+      </segment>
+    </unit>
+    <unit id="4569131362541538379">
+      <segment>
+        <source>Most recent last</source>
+      </segment>
+    </unit>
+    <unit id="4580615040208685037">
+      <segment>
+        <source><pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b &gt;" dispEnd="&lt;/b &gt;"><ph id="1" equiv="MILLISECONDS" disp="{{ avgResponseMs()! | number: &quot;1.0-0&quot; // i18n(ph=&quot;milliseconds&quot;) }}"/>ms</pc> avg response</source>
+      </segment>
+    </unit>
+    <unit id="4584987841136507550">
+      <segment>
+        <source>Use the main login page</source>
+      </segment>
+    </unit>
+    <unit id="4589873251796647528">
+      <segment>
+        <source>Not used yet</source>
+      </segment>
+    </unit>
+    <unit id="4593918519532311872">
+      <segment>
+        <source>Leave blank to keep the current secret.</source>
+      </segment>
+    </unit>
+    <unit id="459846565670024354">
+      <segment>
+        <source>Notification settings</source>
+      </segment>
+    </unit>
+    <unit id="4605094641974968809">
+      <segment>
+        <source>Email the members of <ph id="0" equiv="teams" disp="names"/>.</source>
+      </segment>
+    </unit>
+    <unit id="4607944903558321342">
+      <segment>
+        <source>Source server</source>
+      </segment>
+    </unit>
+    <unit id="4620417385037141790">
+      <segment>
+        <source>Welcome back.</source>
+      </segment>
+    </unit>
+    <unit id="4650373414575345792">
+      <segment>
+        <source>Log in to GlitchTip</source>
+      </segment>
+    </unit>
+    <unit id="4682378280152847206">
+      <segment>
+        <source>Enter your organization identifier</source>
+      </segment>
+    </unit>
+    <unit id="4690678143736245496">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 library frame} other {<ph id="0" equiv="COUNT"/> library frames}}</source>
+      </segment>
+    </unit>
+    <unit id="4692593459672400566">
+      <segment>
+        <source>Enter your organization&apos;s identifier: the name after the first slash in its GlitchTip addresses. Your admin can also send you the link.</source>
+      </segment>
+    </unit>
+    <unit id="4698196443608139083">
+      <segment>
+        <source>They&apos;ll stop getting email alerts for this team&apos;s projects.</source>
+      </segment>
+    </unit>
+    <unit id="471816275243265264">
+      <segment>
+        <source>Location</source>
+      </segment>
+    </unit>
+    <unit id="4719540949083963328">
+      <segment>
+        <source>Edit comment</source>
+      </segment>
+    </unit>
+    <unit id="4788801785737851463">
+      <segment>
+        <source><ph id="0" equiv="SHOWN" disp="{{ organization.homeProjects.length // i18n(ph=&quot;shown&quot;) }}"/> of <ph id="1" equiv="TOTAL" disp="{{ organization.projects.length // i18n(ph=&quot;total&quot;) }}"/> projects</source>
+      </segment>
+    </unit>
+    <unit id="4799356079144976413">
+      <segment>
+        <source>Remove invite?</source>
+      </segment>
+    </unit>
+    <unit id="4811468465742771669">
+      <segment>
+        <source>Over the last check</source>
+      </segment>
+    </unit>
+    <unit id="4818756186610589018">
+      <segment>
+        <source>Enter the API token</source>
+      </segment>
+    </unit>
+    <unit id="482938557882376760">
+      <segment>
+        <source>API token</source>
+      </segment>
+    </unit>
+    <unit id="4842913289608026830">
+      <segment>
+        <source>Copy body</source>
+      </segment>
+    </unit>
+    <unit id="4854348134954172552">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {<pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt">1</pc> error} other {<pc id="1" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt"><ph id="2" equiv="COUNT"/></pc> errors}}</source>
+      </segment>
+    </unit>
+    <unit id="4870310580656461459">
+      <segment>
+        <source> Syntax </source>
+      </segment>
+    </unit>
+    <unit id="4928350875256534719">
+      <segment>
+        <source>file <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;gt-mono&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="FILE" disp="{{ item.filename // i18n(ph=&quot;file&quot;) }}"/></pc></source>
+      </segment>
+    </unit>
+    <unit id="4934887400973642645">
+      <segment>
+        <source>Import organization</source>
+      </segment>
+    </unit>
+    <unit id="4944300054490605648">
+      <segment>
+        <source>Signing in with your company?</source>
+      </segment>
+    </unit>
+    <unit id="4945549352954718867">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 project} other {<ph id="0" equiv="COUNT"/> projects}}</source>
+      </segment>
+    </unit>
+    <unit id="4961808959268844596">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 alert} other {<ph id="0" equiv="COUNT"/> alerts}}</source>
+      </segment>
+    </unit>
+    <unit id="4964924586047640393">
+      <segment>
+        <source> Join your team to track errors, uptime monitors and logs together.</source>
+      </segment>
+    </unit>
+    <unit id="496990543101732839">
+      <segment>
+        <source> Logging in to <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ orgSlug }}"/></pc></source>
+      </segment>
+    </unit>
+    <unit id="4976965009176595392">
+      <segment>
+        <source>Send invites</source>
+      </segment>
+    </unit>
+    <unit id="5004612938044828666">
+      <segment>
+        <source>Over the last <ph id="0" equiv="count" disp="count"/> checks</source>
+      </segment>
+    </unit>
+    <unit id="5015907154394739493">
+      <segment>
+        <source>Upload source maps or other artifacts for this release to see them here.</source>
+      </segment>
+    </unit>
+    <unit id="5029509754449212029">
+      <segment>
+        <source>Create an organization to add projects and track errors.</source>
+      </segment>
+    </unit>
+    <unit id="5074229920253259531">
+      <segment>
+        <source>Anyone who signs in through one of these joins this organization as a member.</source>
+      </segment>
+    </unit>
+    <unit id="5079287332793902394">
+      <segment>
+        <source>Show issues with this value</source>
+      </segment>
+    </unit>
+    <unit id="5094656202985856080">
+      <segment>
+        <source>Remove <ph id="0" equiv="project" disp="projectName"/> from #<ph id="1" equiv="team" disp="this.teamSlug()"/>?</source>
+      </segment>
+    </unit>
+    <unit id="5105541980040113505">
+      <segment>
+        <source><ph id="0" equiv="project" disp="name"/> settings</source>
+      </segment>
+    </unit>
+    <unit id="5107130829363524213">
+      <segment>
+        <source>Source file</source>
+      </segment>
+    </unit>
+    <unit id="5111842031822965750">
+      <segment>
+        <source>Send reset link</source>
+      </segment>
+    </unit>
+    <unit id="5120008413919135658">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {<pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt">1</pc> file} other {<pc id="1" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt"><ph id="2" equiv="COUNT"/></pc> files}}</source>
+      </segment>
+    </unit>
+    <unit id="5214205764723752873">
+      <segment>
+        <source>More event data</source>
+      </segment>
+    </unit>
+    <unit id="5218693906677107857">
+      <segment>
+        <source>No team projects</source>
+      </segment>
+    </unit>
+    <unit id="5218834811454106148">
+      <segment>
+        <source><ph id="0" equiv="ICU" disp="{alerts().length, plural, =1 {1 alert} other {{{ alerts().length // i18n(ph=&quot;count&quot;) }} alerts} }" subFlows="1028060817892847430"/> from <ph id="1" equiv="PROJECT" disp="{{ projectName // i18n(ph=&quot;project&quot;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="5220760867113030775">
+      <segment>
+        <source> Could not load events. Open again to retry. </source>
+      </segment>
+    </unit>
+    <unit id="5238358767042380123">
+      <segment>
+        <source>First seen <ph id="0" equiv="date" disp="date"/></source>
+      </segment>
+    </unit>
+    <unit id="5241223076967248456">
+      <segment>
+        <source>At least 8 characters</source>
+      </segment>
+    </unit>
+    <unit id="5267949617608104810">
+      <segment>
+        <source>Assigned to <ph id="0" equiv="PH" disp="label"/></source>
+      </segment>
+    </unit>
+    <unit id="5273501066845923426">
+      <segment>
+        <source>Client ID</source>
+      </segment>
+    </unit>
+    <unit id="5280218112746407598">
+      <segment>
+        <source>New</source>
+      </segment>
+    </unit>
+    <unit id="5281189341202876606">
+      <segment>
+        <source>Script sample</source>
+      </segment>
+    </unit>
+    <unit id="5320776978745757959">
+      <segment>
+        <source>Members of a team get email alerts for the team&apos;s projects.</source>
+      </segment>
+    </unit>
+    <unit id="5323934277331977492">
+      <segment>
+        <source>Hidden environments aren&apos;t offered when you set up alerts or uptime monitors. An environment stays listed after its events are deleted, so hide the ones you no longer use.</source>
+      </segment>
+    </unit>
+    <unit id="5346075567161370242">
+      <segment>
+        <source>Create a team, or ask an organization manager or owner to add you to one.</source>
+      </segment>
+    </unit>
+    <unit id="5346149756929594162">
+      <segment>
+        <source>Only owners can manage another owner.</source>
+      </segment>
+    </unit>
+    <unit id="5354759729762294609">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {<pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt">1</pc> project} other {<pc id="1" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt"><ph id="2" equiv="COUNT"/></pc> projects}}</source>
+      </segment>
+    </unit>
+    <unit id="5382715531175540381">
+      <segment>
+        <source>New token</source>
+      </segment>
+    </unit>
+    <unit id="5390994926339790248">
+      <segment>
+        <source>No incidents</source>
+      </segment>
+    </unit>
+    <unit id="5406362184615609971">
+      <segment>
+        <source>Actions for <ph id="0" equiv="recipient" disp="this.recipientLabel(recipient)"/></source>
+      </segment>
+    </unit>
+    <unit id="543051149940352697">
+      <segment>
+        <source>Deletes <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="ALERT" disp="{{ displayName() // i18n(ph=&quot;alert&quot;) }}"/></pc> and stops its notifications. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="5448250423159030072">
+      <segment>
+        <source>Account ownership</source>
+      </segment>
+    </unit>
+    <unit id="5469111090959035943">
+      <segment>
+        <source>Ask an organization manager or owner to add you to one.</source>
+      </segment>
+    </unit>
+    <unit id="5498973552717207785">
+      <segment>
+        <source>No providers</source>
+      </segment>
+    </unit>
+    <unit id="5503015700330009757">
+      <segment>
+        <source>Create alert</source>
+      </segment>
+    </unit>
+    <unit id="5527448850438163186">
+      <segment>
+        <source>Shown on the sign-in button.</source>
+      </segment>
+    </unit>
+    <unit id="5528675904305383067">
+      <segment>
+        <source>Save time zone</source>
+      </segment>
+    </unit>
+    <unit id="5533488830072251366">
+      <segment>
+        <source>Original policy</source>
+      </segment>
+    </unit>
+    <unit id="5560451569384956775">
+      <segment>
+        <source>You will no longer sign in with this key.</source>
+      </segment>
+    </unit>
+    <unit id="5592034975294693857">
+      <segment>
+        <source>Only in <ph id="0" equiv="environments" disp="envs"/>.</source>
+      </segment>
+    </unit>
+    <unit id="5593956771125400784">
+      <segment>
+        <source> No single sign-on providers are set up for identifier <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ orgSlug }}"/></pc>. Log in with your email, or check the identifier with your admin. </source>
+      </segment>
+    </unit>
+    <unit id="5595029378303409315">
+      <segment>
+        <source>Trend period</source>
+      </segment>
+    </unit>
+    <unit id="5609635280437202273">
+      <segment>
+        <source>Members: write</source>
+      </segment>
+    </unit>
+    <unit id="5610425955750546094">
+      <segment>
+        <source>Template</source>
+      </segment>
+    </unit>
+    <unit id="5614902793849938907">
+      <segment>
+        <source>Deletes <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">#<ph id="1" equiv="TEAM" disp="{{ team.slug // i18n(ph=&quot;team&quot;) }}"/></pc>. Its projects and members stay in the organization. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="5621538299858834729">
+      <segment>
+        <source>No teams joined</source>
+      </segment>
+    </unit>
+    <unit id="565507355768489053">
+      <segment>
+        <source>Join a team below, or create a new one.</source>
+      </segment>
+    </unit>
+    <unit id="5778075043231231436">
+      <segment>
+        <source>Contexts</source>
+      </segment>
+    </unit>
+    <unit id="579122537134680807">
+      <segment>
+        <source>Couldn&apos;t import. Check the address and token, then try again.</source>
+      </segment>
+    </unit>
+    <unit id="584754872792429089">
+      <segment>
+        <source>Assign</source>
+      </segment>
+    </unit>
+    <unit id="5890994044179861071">
+      <segment>
+        <source>Share this with your team. Providers here appear only on this page, not on the main login page.</source>
+      </segment>
+    </unit>
+    <unit id="5900236585725902780">
+      <segment>
+        <source>Your notifications</source>
+      </segment>
+    </unit>
+    <unit id="5907476126990913307">
+      <segment>
+        <source>Create account</source>
+      </segment>
+    </unit>
+    <unit id="594339853929686055">
+      <segment>
+        <source>Members: read</source>
+      </segment>
+    </unit>
+    <unit id="5956676188249888095">
+      <segment>
+        <source>Leave #<ph id="0" equiv="team" disp="this.teamSlug"/>?</source>
+      </segment>
+    </unit>
+    <unit id="5967527020153018537">
+      <segment>
+        <source>Clear platform</source>
+      </segment>
+    </unit>
+    <unit id="5969349457365616195">
+      <segment>
+        <source>Number of events</source>
+      </segment>
+    </unit>
+    <unit id="6010524500778641187">
+      <segment>
+        <source>Name this key</source>
+      </segment>
+    </unit>
+    <unit id="6013258661675314438">
+      <segment>
+        <source> Loading events </source>
+      </segment>
+    </unit>
+    <unit id="6018521495329977399">
+      <segment>
+        <source> We&apos;ll email you a link to set a new password, then you&apos;re back to your issues.</source>
+      </segment>
+    </unit>
+    <unit id="6031805658313880609">
+      <segment>
+        <source>Alert saved</source>
+      </segment>
+    </unit>
+    <unit id="6035549592328076369">
+      <segment>
+        <source>All levels</source>
+      </segment>
+    </unit>
+    <unit id="6037696141150545111">
+      <segment>
+        <source>Unmerging moves the selected hashes and their events to a new issue. Keep at least one hash on this issue.</source>
+      </segment>
+    </unit>
+    <unit id="6044459841031003063">
+      <segment>
+        <source>Any assignee</source>
+      </segment>
+    </unit>
+    <unit id="6115156663057645994">
+      <segment>
+        <source>Add security key</source>
+      </segment>
+    </unit>
+    <unit id="6129238842492772031">
+      <segment>
+        <source>No security keys</source>
+      </segment>
+    </unit>
+    <unit id="6170082236603228916">
+      <segment>
+        <source>Request</source>
+      </segment>
+    </unit>
+    <unit id="6195145639963313026">
+      <segment>
+        <source>Remove <ph id="0" equiv="name" disp="name"/></source>
+      </segment>
+    </unit>
+    <unit id="6238789220798140108">
+      <segment>
+        <source> Send a POST with no body to this URL <ph id="0" equiv="INTERVAL" disp="{{ intervalLabel() // i18n(ph=&quot;interval&quot;) }}"/>. If none arrives in time, the monitor is marked down. </source>
+      </segment>
+    </unit>
+    <unit id="6272114462096702815">
+      <segment>
+        <source>Connect an account</source>
+      </segment>
+    </unit>
+    <unit id="6290577316175795021">
+      <segment>
+        <source>Deletes <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="MONITOR" disp="{{ monitor.name // i18n(ph=&quot;monitor&quot;) }}"/></pc> and its check history. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="6369865946289227564">
+      <segment>
+        <source>last seen <ph id="0" equiv="TIME" disp="{{ issue.lastSeen | daysAgo // i18n(ph=&quot;time&quot;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="6381661854214989609">
+      <segment>
+        <source>Referrer</source>
+      </segment>
+    </unit>
+    <unit id="6408751921303135630">
+      <segment>
+        <source>Alerts when an uptime monitor goes down.</source>
+      </segment>
+    </unit>
+    <unit id="6410417684302474167">
+      <segment>
+        <source>Violated directive</source>
+      </segment>
+    </unit>
+    <unit id="6422021634673499867">
+      <segment>
+        <source>Locked out?</source>
+      </segment>
+    </unit>
+    <unit id="6451471892469336596">
+      <segment>
+        <source>Teams: write</source>
+      </segment>
+    </unit>
+    <unit id="6463243346939297725">
+      <segment>
+        <source>Projects: admin</source>
+      </segment>
+    </unit>
+    <unit id="6475352062941645955">
+      <segment>
+        <source>Turn off the authenticator app?</source>
+      </segment>
+    </unit>
+    <unit id="6500046673576579541">
+      <segment>
+        <source>Could not add the project.</source>
+      </segment>
+    </unit>
+    <unit id="6528180404277206905">
+      <segment>
+        <source>No recipients</source>
+      </segment>
+    </unit>
+    <unit id="6535310354973070697">
+      <segment>
+        <source>Client secret</source>
+      </segment>
+    </unit>
+    <unit id="6545140179719575390">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 minute} other {<ph id="0" equiv="TIMESPAN"/> minutes}}</source>
+      </segment>
+    </unit>
+    <unit id="6548853881841413464">
+      <segment>
+        <source>Unhandled</source>
+      </segment>
+    </unit>
+    <unit id="6549091996845470744">
+      <segment>
+        <source> Choose a new password and pick up right where you left off.</source>
+      </segment>
+    </unit>
+    <unit id="656103998293931989">
+      <segment>
+        <source>raw sources</source>
+      </segment>
+    </unit>
+    <unit id="6571890022910545755">
+      <segment>
+        <source>No events yet</source>
+      </segment>
+    </unit>
+    <unit id="6591065967603460527">
+      <segment>
+        <source>Add project</source>
+      </segment>
+    </unit>
+    <unit id="6604095411629866583">
+      <segment>
+        <source>handled yes</source>
+      </segment>
+    </unit>
+    <unit id="6644250849566845821">
+      <segment>
+        <source>Enter the issuer URL</source>
+      </segment>
+    </unit>
+    <unit id="665041561883379210">
+      <segment>
+        <source>Edit provider</source>
+      </segment>
+    </unit>
+    <unit id="6652396226393836653">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {<pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt">1</pc> user} other {<pc id="1" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt"><ph id="2" equiv="COUNT"/></pc> users }}</source>
+      </segment>
+    </unit>
+    <unit id="6660364282786111622">
+      <segment>
+        <source>The https:// issuer or discovery URL from your identity provider.</source>
+      </segment>
+    </unit>
+    <unit id="6682798854155882133">
+      <notes>
+        <note category="description">Between the step arrows, when this event&apos;s place is unknown</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="COUNT" disp="{{ eventCount() | number // i18n(ph=&quot;count&quot;) }}"/> events</source>
+      </segment>
+    </unit>
+    <unit id="6693110323291900181">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {<pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt">1</pc> transaction} other {<pc id="1" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt"><ph id="2" equiv="COUNT"/></pc> transactions}}</source>
+      </segment>
+    </unit>
+    <unit id="6718358849969639785">
+      <segment>
+        <source> Type <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong class=&quot;match-target gt-mono&quot;&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="TARGET" disp="{{ data.matchTarget // i18n(ph=&quot;target&quot;) }}"/></pc> to confirm. </source>
+      </segment>
+    </unit>
+    <unit id="6721652515457811736">
+      <segment>
+        <source>Filter people and teams</source>
+      </segment>
+    </unit>
+    <unit id="6726644883053342464">
+      <segment>
+        <source>Members of the team get email alerts for this project.</source>
+      </segment>
+    </unit>
+    <unit id="6727202714421097191">
+      <segment>
+        <source>Security endpoint: <ph id="0" equiv="keyName" disp="keyName"/></source>
+      </segment>
+    </unit>
+    <unit id="6728873895924158802">
+      <segment>
+        <source>No user reports</source>
+      </segment>
+    </unit>
+    <unit id="6759205696902713848">
+      <segment>
+        <source>Warning</source>
+      </segment>
+    </unit>
+    <unit id="676470382375560530">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {Show 1 more frame} other {Show <ph id="0" equiv="COUNT"/> more frames}}</source>
+      </segment>
+    </unit>
+    <unit id="6769492481464666479">
+      <segment>
+        <source>Expected response not found</source>
+      </segment>
+    </unit>
+    <unit id="6786637141307824568">
+      <segment>
+        <source>Emails</source>
+      </segment>
+    </unit>
+    <unit id="6788287611060937904">
+      <segment>
+        <source>Zulip: <ph id="0" equiv="destination" disp="channel || recipient.url"/></source>
+      </segment>
+    </unit>
+    <unit id="6794180111646207879">
+      <segment>
+        <source>Full access</source>
+      </segment>
+    </unit>
+    <unit id="6801538458442544866">
+      <segment>
+        <source>View all projects in <ph id="0" equiv="organization" disp="organization.name"/></source>
+      </segment>
+    </unit>
+    <unit id="6803020898941339822">
+      <segment>
+        <source>{VAR_PLURAL, plural, =0 {Nobody is notified until you add a recipient.} =1 {Notifies 1 recipient.} other {Notifies <ph id="0" equiv="COUNT"/> recipients.}}</source>
+      </segment>
+    </unit>
+    <unit id="6807996178211026679">
+      <segment>
+        <source>Show fewer</source>
+      </segment>
+    </unit>
+    <unit id="6908429302189588668">
+      <segment>
+        <source>Set password</source>
+      </segment>
+    </unit>
+    <unit id="6913455406728660300">
+      <segment>
+        <source>Ask an organization manager or owner to add projects to this team.</source>
+      </segment>
+    </unit>
+    <unit id="692340891799997781">
+      <segment>
+        <source>Remembered your password?</source>
+      </segment>
+    </unit>
+    <unit id="6950709550164920678">
+      <segment>
+        <source>Invite members</source>
+      </segment>
+    </unit>
+    <unit id="6962699013778688473">
+      <segment>
+        <source>Continue</source>
+      </segment>
+    </unit>
+    <unit id="6967251217192937941">
+      <segment>
+        <source><pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt" dispStart="&lt;b &gt;" dispEnd="&lt;/b &gt;"><ph id="1" equiv="PERCENT" disp="{{ uptimePercent()! | number: &quot;1.0-1&quot; // i18n(ph=&quot;percent&quot;) }}"/>%</pc> uptime</source>
+      </segment>
+    </unit>
+    <unit id="6973644108531787686">
+      <segment>
+        <source>Enter the client ID</source>
+      </segment>
+    </unit>
+    <unit id="7019998384044877612">
+      <segment>
+        <source>Separate several with commas. People without an account are asked to create one.</source>
+      </segment>
+    </unit>
+    <unit id="702491632462706247">
+      <segment>
+        <source>Only organization administrators can import data.</source>
+      </segment>
+    </unit>
+    <unit id="7047572971445448461">
+      <segment>
+        <source>Choose a project</source>
+      </segment>
+    </unit>
+    <unit id="7049782228091522906">
+      <segment>
+        <source><ph id="0" equiv="count" disp="v.count"/> of <ph id="1" equiv="total" disp="tag.totalValues"/></source>
+      </segment>
+    </unit>
+    <unit id="7077851441688432868">
+      <segment>
+        <source>releases</source>
+      </segment>
+    </unit>
+    <unit id="7093310333741158440">
+      <segment>
+        <source>Number of minutes</source>
+      </segment>
+    </unit>
+    <unit id="7096662863196014324">
+      <segment>
+        <source>Created <ph id="0" equiv="DATE" disp="{{ release.dateCreated | date: &quot;mediumDate&quot; // i18n(ph=&quot;date&quot;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="715768049142889703">
+      <segment>
+        <source>Save alert</source>
+      </segment>
+    </unit>
+    <unit id="7160709993426906319">
+      <segment>
+        <source>Trace copied</source>
+      </segment>
+    </unit>
+    <unit id="7188265306479950892">
+      <segment>
+        <source>An issue groups every occurrence of the same error. Each occurrence is an event.</source>
+      </segment>
+    </unit>
+    <unit id="7190575743743591238">
+      <segment>
+        <source>GlitchTip shows this token only once. Store it somewhere safe. If you lose it, delete it and create a new one.</source>
+      </segment>
+    </unit>
+    <unit id="7192480874904213736">
+      <segment>
+        <source>Leave <ph id="0" equiv="org" disp="orgName"/>?</source>
+      </segment>
+    </unit>
+    <unit id="7222513967324895834">
+      <segment>
+        <source>From that server, with read access.</source>
+      </segment>
+    </unit>
+    <unit id="7235258544838499232">
+      <segment>
+        <source>Send this alert when any of these happen.</source>
+      </segment>
+    </unit>
+    <unit id="7292902857194439444">
+      <segment>
+        <source>Device</source>
+      </segment>
+    </unit>
+    <unit id="7300873019676383631">
+      <segment>
+        <source>No matching spans</source>
+      </segment>
+    </unit>
+    <unit id="7303761131714824582">
+      <segment>
+        <source>Send to</source>
+      </segment>
+    </unit>
+    <unit id="7312727366009602261">
+      <segment>
+        <source>The organization could not be imported. Please try again.</source>
+      </segment>
+    </unit>
+    <unit id="7320334533769794495">
+      <segment>
+        <source>Could not load everyone. Open again to retry.</source>
+      </segment>
+    </unit>
+    <unit id="7352838484051028841">
+      <segment>
+        <source>Choose a member</source>
+      </segment>
+    </unit>
+    <unit id="7374288759772534541">
+      <segment>
+        <source>In group</source>
+      </segment>
+    </unit>
+    <unit id="7379208166039180669">
+      <segment>
+        <source>More event actions</source>
+      </segment>
+    </unit>
+    <unit id="7410230122004734341">
+      <segment>
+        <source>Uptime alert</source>
+      </segment>
+    </unit>
+    <unit id="7442915511208259010">
+      <segment>
+        <source>Log in with email instead</source>
+      </segment>
+    </unit>
+    <unit id="7450145707361502409">
+      <segment>
+        <source>Other (OpenID Connect)</source>
+      </segment>
+    </unit>
+    <unit id="7508287670175103969">
+      <segment>
+        <source>Delete alert</source>
+      </segment>
+    </unit>
+    <unit id="7550240144321281918">
+      <segment>
+        <source>Ask an organization owner, manager or admin to create one.</source>
+      </segment>
+    </unit>
+    <unit id="7551138510254123097">
+      <segment>
+        <source>What this token can do. Give it only what the tool needs.</source>
+      </segment>
+    </unit>
+    <unit id="7552664543865927991">
+      <segment>
+        <source>Events: read</source>
+      </segment>
+    </unit>
+    <unit id="7577998228724153536">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {<pc id="0" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt">1</pc> event} other {<pc id="1" equivStart="START_BOLD_TEXT" equivEnd="CLOSE_BOLD_TEXT" type="fmt"><ph id="2" equiv="COUNT"/></pc> events }}</source>
+      </segment>
+    </unit>
+    <unit id="7585826646011739428">
+      <segment>
+        <source>Edit</source>
+      </segment>
+    </unit>
+    <unit id="7605006805848527771">
+      <segment>
+        <source>They will hold the organization&apos;s subscription. Nobody&apos;s role changes.</source>
+      </segment>
+    </unit>
+    <unit id="7638036165521236511">
+      <segment>
+        <source>Ask an organization manager or owner to create one.</source>
+      </segment>
+    </unit>
+    <unit id="763982378603811482">
+      <segment>
+        <source>Column</source>
+      </segment>
+    </unit>
+    <unit id="7640407998781967086">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {Share of the 1 tagged event} other {Share of <ph id="0" equiv="COUNT"/> tagged events}}</source>
+      </segment>
+    </unit>
+    <unit id="7662015208795302518">
+      <segment>
+        <source>Delete account</source>
+      </segment>
+    </unit>
+    <unit id="7682436888601370097">
+      <segment>
+        <source><ph id="0" equiv="count" disp="picked.length"/> selected</source>
+      </segment>
+    </unit>
+    <unit id="7689291225948261785">
+      <segment>
+        <source>Add recipient</source>
+      </segment>
+    </unit>
+    <unit id="7689395791327213061">
+      <segment>
+        <source>mechanism <ph id="0" equiv="MECHANISM" disp="{{ m.type // i18n(ph=&quot;mechanism&quot;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="7695373486187407775">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {event} other {events}}</source>
+      </segment>
+    </unit>
+    <unit id="7727051121843844006">
+      <segment>
+        <source><ph id="0" equiv="count" disp="n"/> in chain, thrown first</source>
+      </segment>
+    </unit>
+    <unit id="7761920785849511454">
+      <segment>
+        <source>Ask an organization manager or owner to add members to this team.</source>
+      </segment>
+    </unit>
+    <unit id="776966453836208668">
+      <segment>
+        <source>Deletes <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="PROJECT" disp="{{ project.name // i18n(ph=&quot;project&quot;) }}"/></pc> and all of its issues, events and settings. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="7781461956745622604">
+      <segment>
+        <source>Network error</source>
+      </segment>
+    </unit>
+    <unit id="7843423909186347572">
+      <segment>
+        <source>Newer event</source>
+      </segment>
+    </unit>
+    <unit id="7846643244803883224">
+      <segment>
+        <source>Hide tags</source>
+      </segment>
+    </unit>
+    <unit id="7860528542747267228">
+      <segment>
+        <source>You&apos;re invited.</source>
+      </segment>
+    </unit>
+    <unit id="7881494938252065628">
+      <segment>
+        <source>Associate a project with this monitor to get alerts.</source>
+      </segment>
+    </unit>
+    <unit id="7889909065193723586">
+      <segment>
+        <source>Turn off</source>
+      </segment>
+    </unit>
+    <unit id="7919045311577028884">
+      <segment>
+        <source>Projects: read</source>
+      </segment>
+    </unit>
+    <unit id="795052870492562480">
+      <segment>
+        <source>Error, unable to assign issues</source>
+      </segment>
+    </unit>
+    <unit id="7978668497183230348">
+      <segment>
+        <source>Delete comment</source>
+      </segment>
+    </unit>
+    <unit id="7987627101932370874">
+      <segment>
+        <source>Teams: read</source>
+      </segment>
+    </unit>
+    <unit id="7995824546575539685">
+      <segment>
+        <source>No issues</source>
+      </segment>
+    </unit>
+    <unit id="8014103675898775762">
+      <segment>
+        <source>Caused by</source>
+      </segment>
+    </unit>
+    <unit id="8081243238146040889">
+      <segment>
+        <source>It may have been deleted.</source>
+      </segment>
+    </unit>
+    <unit id="8113448440115182550">
+      <segment>
+        <source>Older event</source>
+      </segment>
+    </unit>
+    <unit id="8117065239815718097">
+      <segment>
+        <source>Members of a team get email alerts for the team&apos;s projects. Access to projects comes from <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;../members&quot;&gt;" dispEnd="&lt;/a&gt;">organization membership</pc>.</source>
+      </segment>
+    </unit>
+    <unit id="813263746069473514">
+      <segment>
+        <source>Connect</source>
+      </segment>
+    </unit>
+    <unit id="8144673955679816891">
+      <segment>
+        <source>Copy event ID</source>
+      </segment>
+    </unit>
+    <unit id="8167513183851535531">
+      <segment>
+        <source>current</source>
+      </segment>
+    </unit>
+    <unit id="8190072498590809048">
+      <segment>
+        <source>Key <ph id="0" equiv="keyNumber" disp="index + 1"/></source>
+      </segment>
+    </unit>
+    <unit id="8190456424078094416">
+      <segment>
+        <source>By project</source>
+      </segment>
+    </unit>
+    <unit id="8197898674110024376">
+      <segment>
+        <source>Enter whole numbers above 0.</source>
+      </segment>
+    </unit>
+    <unit id="8203341668775539805">
+      <segment>
+        <source> Show more </source>
+      </segment>
+    </unit>
+    <unit id="8224724288725812333">
+      <segment>
+        <source>Assignee</source>
+      </segment>
+    </unit>
+    <unit id="8232773653071363045">
+      <segment>
+        <source>Provider</source>
+      </segment>
+    </unit>
+    <unit id="8234871669027443991">
+      <segment>
+        <source>Ask an organization Admin or above to add one.</source>
+      </segment>
+    </unit>
+    <unit id="8265523992901818196">
+      <notes>
+        <note category="description">Between the step arrows: this event&apos;s place, 1 is the latest</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="POSITION" disp="{{ pos | number // i18n(ph=&quot;position&quot;) }}"/> of <ph id="1" equiv="COUNT" disp="{{ eventCount() | number // i18n(ph=&quot;count&quot;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="8282309360961339523">
+      <segment>
+        <source>Set a new password</source>
+      </segment>
+    </unit>
+    <unit id="8299801744704271666">
+      <segment>
+        <source>Admins can also create teams and projects, and manage the teams they are on.</source>
+      </segment>
+    </unit>
+    <unit id="8303295116577858498">
+      <segment>
+        <source>Loading event</source>
+      </segment>
+    </unit>
+    <unit id="8304655745036103282">
+      <segment>
+        <source> Your issues, uptime monitors and logs are right where you left them.</source>
+      </segment>
+    </unit>
+    <unit id="8304901832646989691">
+      <segment>
+        <source>Only owners can invite an owner.</source>
+      </segment>
+    </unit>
+    <unit id="831471775761770243">
+      <segment>
+        <source>Delete provider</source>
+      </segment>
+    </unit>
+    <unit id="8315911787556994080">
+      <segment>
+        <source>Effective directive</source>
+      </segment>
+    </unit>
+    <unit id="8336670715213720401">
+      <segment>
+        <source>Could not delete the team.</source>
+      </segment>
+    </unit>
+    <unit id="8393803355978523760">
+      <segment>
+        <source>No team members</source>
+      </segment>
+    </unit>
+    <unit id="8394095066397508659">
+      <segment>
+        <source>You&apos;ll stop getting email alerts for this team&apos;s projects.</source>
+      </segment>
+    </unit>
+    <unit id="8402696305361715603">
+      <segment>
+        <source>Transfer</source>
+      </segment>
+    </unit>
+    <unit id="8403585829722604510">
+      <segment>
+        <source>Request format</source>
+      </segment>
+    </unit>
+    <unit id="8403818770605759491">
+      <segment>
+        <source>Add your identity provider (Google Workspace, Okta, Microsoft Entra ID, Auth0, Keycloak or any OpenID Connect provider) so your team can sign in with it.</source>
+      </segment>
+    </unit>
+    <unit id="8406787523492971076">
+      <segment>
+        <source>Unassigned</source>
+      </segment>
+    </unit>
+    <unit id="8418176846277012931">
+      <segment>
+        <source>Source context</source>
+      </segment>
+    </unit>
+    <unit id="8440838750721158005">
+      <segment>
+        <source>No associated project</source>
+      </segment>
+    </unit>
+    <unit id="8445286434557565433">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {All 1 tag} other {All <ph id="0" equiv="COUNT"/> tags}}</source>
+      </segment>
+    </unit>
+    <unit id="8449184899078100357">
+      <segment>
+        <source>DSN: <ph id="0" equiv="keyName" disp="keyName"/></source>
+      </segment>
+    </unit>
+    <unit id="8463167092294386360">
+      <segment>
+        <source>Joined <ph id="0" equiv="DATE" disp="{{ member.dateCreated | date: &quot;mediumDate&quot; // i18n(ph=&quot;date&quot;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="847099483141353019">
+      <segment>
+        <source>Members: admin</source>
+      </segment>
+    </unit>
+    <unit id="8482020058755214518">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {Show 1 earlier} other {Show <ph id="0" equiv="COUNT"/> earlier}}</source>
+      </segment>
+    </unit>
+    <unit id="8483167425313766687">
+      <segment>
+        <source>ms</source>
+      </segment>
+    </unit>
+    <unit id="8489849387873246050">
+      <segment>
+        <source>Separate several with commas. Only people who already have an account can be invited.</source>
+      </segment>
+    </unit>
+    <unit id="8494071784823331869">
+      <segment>
+        <source>Owners have full access to the organization, its data and its settings.</source>
+      </segment>
+    </unit>
+    <unit id="8506651801275186518">
+      <segment>
+        <source>Managers can also add and remove members, and manage every team.</source>
+      </segment>
+    </unit>
+    <unit id="8540729217579212886">
+      <segment>
+        <source>New project</source>
+      </segment>
+    </unit>
+    <unit id="8543119714580512727">
+      <segment>
+        <source>Line</source>
+      </segment>
+    </unit>
+    <unit id="8547434482108418130">
+      <segment>
+        <source>Single sign-on</source>
+      </segment>
+    </unit>
+    <unit id="8572150819952701186">
+      <segment>
+        <source>within <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;gt-mono&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="PACKAGE" disp="{{ item.pkg // i18n(ph=&quot;package&quot;) }}"/></pc></source>
+      </segment>
+    </unit>
+    <unit id="858592354685834555">
+      <segment>
+        <source>Its projects and members stay in the organization. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="8599366149201144113">
+      <segment>
+        <source>first seen <ph id="0" equiv="TIME" disp="{{ issue.firstSeen | daysAgo // i18n(ph=&quot;time&quot;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="8653223531015406304">
+      <segment>
+        <source>New monitor</source>
+      </segment>
+    </unit>
+    <unit id="8656126574213649581">
+      <segment>
+        <source>Confirm new password</source>
+      </segment>
+    </unit>
+    <unit id="8657363741356284688">
+      <segment>
+        <source>Error, unable to merge issues</source>
+      </segment>
+    </unit>
+    <unit id="86770805401291669">
+      <segment>
+        <source>Checks</source>
+      </segment>
+    </unit>
+    <unit id="8735898909983023348">
+      <segment>
+        <source>Assigned to me</source>
+      </segment>
+    </unit>
+    <unit id="8736024740795213389">
+      <segment>
+        <source>Events: admin</source>
+      </segment>
+    </unit>
+    <unit id="876405475661895781">
+      <segment>
+        <source>Formatted</source>
+      </segment>
+    </unit>
+    <unit id="8769624931452809974">
+      <segment>
+        <source>Event <ph id="0" equiv="id" disp="this.shortId()"/></source>
+      </segment>
+    </unit>
+    <unit id="8782111053458341475">
+      <segment>
+        <source>Register this redirect URI with your identity provider.</source>
+      </segment>
+    </unit>
+    <unit id="8788394418343013673">
+      <segment>
+        <source>Assign issue</source>
+      </segment>
+    </unit>
+    <unit id="8794427930159632234">
+      <segment>
+        <source>No teams yet</source>
+      </segment>
+    </unit>
+    <unit id="8820799704557585858">
+      <segment>
+        <source>Optional. Picks the setup guide and icon for this project.</source>
+      </segment>
+    </unit>
+    <unit id="8825034308627169404">
+      <segment>
+        <source>Change your subscription</source>
+      </segment>
+    </unit>
+    <unit id="8828250745357841189">
+      <segment>
+        <source>every <ph id="0" equiv="count" disp="seconds"/>s</source>
+      </segment>
+    </unit>
+    <unit id="883225603593837541">
+      <segment>
+        <source>Something went wrong. Please try again.</source>
+      </segment>
+    </unit>
+    <unit id="8847898072904693402">
+      <segment>
+        <source>Save provider</source>
+      </segment>
+    </unit>
+    <unit id="8856905278208146821">
+      <segment>
+        <source>
+          <ph id="0" equiv="ICU" disp="{hiddenCount(), plural, =1 {Show 1 earlier} other {Show {{ hiddenCount() // i18n(ph=&quot;count&quot;) }} earlier} }" subFlows="4930462588276423022"/>
+        </source>
+      </segment>
+    </unit>
+    <unit id="892002159874911654">
+      <segment>
+        <source>Params</source>
+      </segment>
+    </unit>
+    <unit id="8922614921595142859">
+      <segment>
+        <source>Enter the email on your account and we&apos;ll send you a reset link.</source>
+      </segment>
+    </unit>
+    <unit id="8932109958812312054">
+      <segment>
+        <source>View latest event</source>
+      </segment>
+    </unit>
+    <unit id="8934101384080410515">
+      <segment>
+        <source>Add email</source>
+      </segment>
+    </unit>
+    <unit id="893447428492824411">
+      <segment>
+        <source>Copy your token</source>
+      </segment>
+    </unit>
+    <unit id="8942046589418406541">
+      <segment>
+        <source>Organization identifier</source>
+      </segment>
+    </unit>
+    <unit id="8970723859333955754">
+      <segment>
+        <source>Add organization members to this team so they get alerts for its projects.</source>
+      </segment>
+    </unit>
+    <unit id="9007557124073345496">
+      <segment>
+        <source>Create new project in <ph id="0" equiv="organization" disp="organization.name"/></source>
+      </segment>
+    </unit>
+    <unit id="9014142653747263417">
+      <segment>
+        <source>Assignee: <ph id="0" equiv="PH" disp="this.display() || this.anyLabel"/></source>
+      </segment>
+    </unit>
+    <unit id="9016851168776914805">
+      <segment>
+        <source>Deletes <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong &gt;"><ph id="1" equiv="NAME" disp="{{ provider.name // i18n(ph=&quot;name&quot;) }}"/></pc>. Accounts created through it stay, but can no longer sign in with it. This cannot be undone.</source>
+      </segment>
+    </unit>
+    <unit id="9038883655806818090">
+      <segment>
+        <source>Project settings</source>
+      </segment>
+    </unit>
+    <unit id="9052181364494431549">
+      <segment>
+        <source>Body copied</source>
+      </segment>
+    </unit>
+    <unit id="9154254628583824215">
+      <segment>
+        <source>Join a team below.</source>
+      </segment>
+    </unit>
+    <unit id="920707969278930052">
+      <segment>
+        <source>My teams</source>
+      </segment>
+    </unit>
+    <unit id="924662538456812418">
+      <segment>
+        <source>Callback URL</source>
+      </segment>
+    </unit>
+    <unit id="931773981157828593">
+      <segment>
+        <source>admin</source>
+      </segment>
+    </unit>
+    <unit id="993951292828963313">
+      <segment>
+        <source>Email the members of this project&apos;s teams.</source>
       </segment>
     </unit>
   </file>
