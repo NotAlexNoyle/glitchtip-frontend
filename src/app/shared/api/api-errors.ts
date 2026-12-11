@@ -66,10 +66,11 @@ export function handleError(
       break;
     case 402:
     case 403:
+    case 409:
     case 502:
       // The server writes user-facing text for these (a card decline, the scope
-      // a role lacks, a failed Stripe call); passing it through beats a generic
-      // message.
+      // a role lacks, an existing member, a failed Stripe call); passing it
+      // through beats a generic message.
       if (error && typeof error === "object" && "detail" in error) {
         return { detail: [{ msg: error.detail }] };
       }
@@ -96,7 +97,13 @@ export function apiErrorMessage(
   response: Response,
   fallback: string,
 ): string {
-  if (!error || typeof error !== "object" || !("detail" in error)) {
+  // A 404's only text is its status line, which names nothing for the user
+  if (
+    !error ||
+    typeof error !== "object" ||
+    !("detail" in error) ||
+    response.status === 404
+  ) {
     return fallback;
   }
   const msg: unknown = handleError(error, response).detail[0]?.msg;
