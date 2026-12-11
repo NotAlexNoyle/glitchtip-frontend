@@ -119,11 +119,16 @@ export class OrganizationComponent implements OnDestroy, OnInit {
   }
 
   removeOrganization(slug: string, name: string) {
+    const org = this.activeOrganizationDetail();
+    const projects = org?.projects.length ?? 0;
+    const teams = org?.teams.length ?? 0;
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       data: {
         title: $localize`Delete ${name}:name:?`,
         message: $localize`Its projects, teams and events are deleted too. This cannot be undone.`,
+        details: $localize`Projects ${projects}:projects: · Teams ${teams}:teams:`,
         confirmText: $localize`Delete`,
+        matchTarget: slug,
       },
     });
 
