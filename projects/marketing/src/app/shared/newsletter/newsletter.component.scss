@@ -1,0 +1,100 @@
+@use "../../../../../../src/assets/styles/variables" as vars;
+@use "../../styles/split-band" as *;
+@use "../../styles/side-pattern" as *;
+
+:host {
+  display: block;
+}
+
+// Newsletter band: full width on the lighter sheet, the form centred.
+.news {
+  display: flex;
+  justify-content: center;
+  padding: var(--mkt-section-lg) var(--mkt-pad);
+  border-block: 1px solid var(--mat-sys-outline-variant);
+  // The hero copy's lighter sheet, dots fading in from the left edge.
+  @include split-band-sheet;
+}
+
+// Bands either side of the form, centred on it and clipped at the hairlines.
+.news__bands {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  // Spots on the band turns either side of the form (see newsBands in the ts).
+  @include dot-spots(
+    (
+      (calc(50% + 450px) 250px 170px),
+      (calc(50% + 640px) 400px 150px),
+      (calc(50% - 400px) 170px 170px)
+    )
+  );
+
+  mkt-bands {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 960px);
+  }
+
+  @media screen and (max-width: vars.$medium) {
+    display: none;
+  }
+}
+
+// Heading, line and form centred as one column.
+.news__text {
+  position: relative;
+  max-width: 560px;
+  text-align: center;
+
+  .marketing-heading {
+    margin: 0;
+    text-wrap: balance;
+  }
+}
+
+// Phones: one more step down so the heading doesn't run four lines.
+.news .marketing-heading {
+  @media screen and (max-width: vars.$small) {
+    font-size: 1.75rem;
+  }
+}
+
+.newsletter-sub {
+  max-width: var(--gt-measure-narrow);
+  margin: var(--gt-space-3) auto var(--gt-space-5);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.subscribe-wrapper {
+  display: flex;
+  align-items: center;
+  margin-inline: auto;
+  text-align: start;
+  gap: var(--gt-space-2) var(--gt-space-3);
+  max-width: 500px;
+
+  @media screen and (max-width: vars.$small) {
+    flex-direction: column;
+    align-items: stretch;
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .mc-field-group {
+    flex: 1;
+
+    mat-form-field {
+      width: 100%;
+    }
+  }
+}
+
+// Bot trap from the Mailchimp embed: off screen, never filled by people.
+.news__honeypot {
+  position: absolute;
+  left: -5000px;
+}

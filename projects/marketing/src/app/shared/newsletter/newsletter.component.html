@@ -1,0 +1,70 @@
+<section class="news">
+  <!-- The hero's bands either side of the form, clipped by the hairlines. -->
+  <div class="news__bands">
+    <mkt-bands
+      name="news"
+      [bands]="newsBands"
+      [box]="[-960, 0, 1920, 640]"
+      [faint]="0"
+    />
+  </div>
+  <div class="news__text">
+    <h2 class="marketing-heading">
+      Stay up‑to‑date on our latest features and releases
+    </h2>
+    <p class="newsletter-sub marketing-body">
+      Product updates and release notes, straight to your inbox. No spam,
+      unsubscribe anytime.
+    </p>
+
+    <!-- Begin Mailchimp Signup Form -->
+    <div id="mc_embed_signup">
+      <form
+        action="https://burkesoftware.us7.list-manage.com/subscribe/post?u=894614c6582c030b526699146&amp;id=116edb1090"
+        method="post"
+        id="mc-embedded-subscribe-form"
+        name="mc-embedded-subscribe-form"
+        class="validate"
+        target="_blank"
+        novalidate
+      >
+        <div class="subscribe-wrapper" id="mc_embed_signup_scroll">
+          <div class="mc-field-group">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Email address</mat-label>
+              <input
+                matInput
+                type="email"
+                value=""
+                name="EMAIL"
+                class="required email"
+                id="mce-EMAIL"
+              />
+            </mat-form-field>
+          </div>
+          <!-- real people should not fill this in and expect good things - do not remove this or risk form bot signups-->
+          <div class="news__honeypot" aria-hidden="true">
+            <input
+              type="text"
+              name="b_894614c6582c030b526699146_116edb1090"
+              tabindex="-1"
+              value=""
+            />
+          </div>
+          <div class="clear">
+            <button
+              mat-stroked-button
+              color="primary"
+              type="submit"
+              name="subscribe"
+              id="mc-embedded-subscribe"
+            >
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <!--End mc_embed_signup-->
+  </div>
+</section>
