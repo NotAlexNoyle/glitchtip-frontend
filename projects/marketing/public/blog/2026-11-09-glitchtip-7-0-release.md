@@ -4,7 +4,7 @@ description: Simpler Permissions, Better Stack Traces and QoL Improvements
 published: true
 ---
 
-GlitchTip 7.0 is out! It brings simpler permissions, much better stack traces, and a batch of quality of life improvements. Make sure to read [Breaking Changes](/blog/2026-11-09-glitchtip-7-0-release#breaking-changes) to understand how these changes affect you!
+GlitchTip 7.0 is out! It brings simpler permissions, much better stack traces, and a batch of quality of life improvements. Make sure to read [Breaking Changes](/blog/2026-11-09-glitchtip-7-0-release/#breaking-changes) to understand how these changes affect you!
 
 <h2 id="simpler-permissions">Simpler Permissions</h2>
 
@@ -48,7 +48,7 @@ Symbolication turns a minified, compiled or obfuscated stack trace back into rea
 
 ## AI Assistants
 
-GlitchTip's built-in [MCP server](/documentation/mcp) lets AI assistants read your issues, events, performance data and logs. In 7.0 it returns a trimmed event by default to save on token usage. It always keeps the exception and the frames where the crash happened, and a new `get_event_detail` tool fetches anything left out.
+GlitchTip's built-in [MCP server](/documentation/mcp/) lets AI assistants read your issues, events, performance data and logs. In 7.0 it returns a trimmed event by default to save on token usage. It always keeps the exception and the frames where the crash happened, and a new `get_event_detail` tool fetches anything left out.
 
 ## Other Improvements
 
@@ -63,13 +63,13 @@ GlitchTip's built-in [MCP server](/documentation/mcp) lets AI assistants read yo
 
 <h2 id="breaking-changes">Breaking Changes</h2>
 
-Hosted users only need to read [For All Users](/blog/2026-11-09-glitchtip-7-0-release#for-all-users). Self-hosting? Read both sections.
+Hosted users only need to read [For All Users](/blog/2026-11-09-glitchtip-7-0-release/#for-all-users). Self-hosting? Read both sections.
 
 <h3 id="for-all-users">For All Users</h3>
 
 - **All-digit org slugs renamed.** To improve compatibility with third-party API clients, every URL with an organization in it now also accepts the organization's numeric id, so slugs can no longer be all digits. Existing all-digit slugs got the first free "-N" appended: `2024` becomes `2024-1`, or `2024-2` if that one is taken. If your slug was all digits, update your links, bookmarks, CI configs and API scripts. Nothing redirects from the old slug.
 - **Some tokens need reminting.** An API token with scopes beyond its owner's role stops working. Mint a new one.
-- **Some actions now need admin.** Members lose a few configuration actions. See the table in [Simpler Permissions](/blog/2026-11-09-glitchtip-7-0-release#simpler-permissions).
+- **Some actions now need admin.** Members lose a few configuration actions. See the table in [Simpler Permissions](/blog/2026-11-09-glitchtip-7-0-release/#simpler-permissions).
 
 ### For Self-Hosted Users
 
@@ -77,7 +77,7 @@ As always, back up your database before upgrading.
 
 - **On a release older than 6.0.9?** To keep your existing events, upgrade to the latest 6.x (6.2.6) and let it migrate before moving to 7.0.
 - **PostgreSQL 15 or newer is required.** The easiest path is pg_dump and restore onto a new server. Upgrade Postgres while you are still on GlitchTip 6.x.
-- **Renamed environment variables.** 7.0 no longer reads the old names in the [table below](/blog/2026-11-09-glitchtip-7-0-release#renamed-environment-variables) and uses the default instead. If you set a retention variable under its old name, rename it before upgrading, or retention falls back to 90 days and older events are **deleted**. GlitchTip 6.2.6 already reads the new names.
+- **Renamed environment variables.** 7.0 no longer reads the old names in the [table below](/blog/2026-11-09-glitchtip-7-0-release/#renamed-environment-variables) and uses the default instead. If you set a retention variable under its old name, rename it before upgrading, or retention falls back to 90 days and older events are **deleted**. GlitchTip 6.2.6 already reads the new names.
 - **Check `TRUSTED_PROXIES`.** The default changed from `*` to `private`, so X-Forwarded-For is only read from proxies on private addresses. Behind Cloudflare, set `TRUSTED_PROXIES=cloudflare,private`. Behind another proxy with public addresses, list its ranges plus `private`. Until you do, users behind that proxy share one login rate limit, and GlitchTip logs a warning. `TRUSTED_PROXIES=*` restores the old behavior.
 - **uWSGI removed.** The legacy uWSGI server is no longer installed in the Docker image. If you override GlitchTip's startup command, we recommend switching back to the default, `bin/start.sh`.
 - **No more memory-based restarts.** GlitchTip no longer restarts workers when memory grows. Reported memory will look higher because those restarts were hiding the spikes. Size your containers for spikes. For periodic restarts, set `GRANIAN_WORKERS_LIFETIME`.

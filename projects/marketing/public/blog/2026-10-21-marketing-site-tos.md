@@ -10,7 +10,7 @@ We also rebuilt glitchtip.com from the ground up, starting with docs that are mu
 
 ## What we promise now
 
-Our old terms were short and left a lot unsaid. The new [Terms of Service](https://glitchtip.com/legal/tos), [Privacy Policy](https://glitchtip.com/legal/privacy), and [Data Processing Agreement](https://glitchtip.com/legal/data-processing-agreement) spell out what we promise, what we expect from you, and what happens to your data.
+Our old terms were short and left a lot unsaid. The new [Terms of Service](https://glitchtip.com/legal/tos/), [Privacy Policy](https://glitchtip.com/legal/privacy/), and [Data Processing Agreement](https://glitchtip.com/legal/data-processing-agreement/) spell out what we promise, what we expect from you, and what happens to your data.
 
 ### Your data is yours
 
@@ -28,7 +28,7 @@ Other DPA changes:
 
 ### What's in the Terms
 
-- **Acceptable use:** Don't intentionally send special category data (health, biometric, genetic, and so on). Don't send PHI unless you have a signed BAA with us. BAAs are available on the Large plan for app.glitchtip.com; see our [HIPAA page](https://glitchtip.com/hipaa).
+- **Acceptable use:** Don't intentionally send special category data (health, biometric, genetic, and so on). Don't send PHI unless you have a signed BAA with us. BAAs are available on the Large plan for app.glitchtip.com; see our [HIPAA page](https://glitchtip.com/hipaa/).
 - **Free plan:** Provided as is, with no uptime or support commitment.
 - **Cancellation:** Cancel any time from your subscription settings. The Terms now explain what happens to your data afterward.
 
@@ -36,13 +36,13 @@ The Privacy Policy was rewritten too. It has separate sections for the hosted se
 
 ### A subprocessor we missed
 
-While reviewing everything, we found that Chatwoot, which runs our support email and the in-app chat on app.glitchtip.com, was never listed as a subprocessor. We've used it since launch. It's now listed on our [Hosted Architecture](https://glitchtip.com/documentation/hosted-architecture) page, along with what it receives and how long it keeps it.
+While reviewing everything, we found that Chatwoot, which runs our support email and the in-app chat on app.glitchtip.com, was never listed as a subprocessor. We've used it since launch. It's now listed on our [Hosted Architecture](https://glitchtip.com/documentation/hosted-architecture/) page, along with what it receives and how long it keeps it.
 
 We also changed how the chat loads. It used to load on every page of the site and the app. Now nothing is sent to Chatwoot until you open the chat, and if it can't load you'll see our support email instead. If you object to us using Chatwoot, email support@glitchtip.com.
 
 ### When this takes effect
 
-New accounts accept the new terms when they sign up. Existing accounts move to them on November 21, 2026. Until then, the [previous Terms](https://glitchtip.com/legal/tos-2026-07-22), [Privacy Policy](https://glitchtip.com/legal/privacy-2026-07-22), and [DPA](https://glitchtip.com/legal/data-processing-agreement-2026-07-22) still apply. You don't need to do anything. If you don't agree, cancel any paid subscription and delete your organization or account before November 21.
+New accounts accept the new terms when they sign up. Existing accounts move to them on November 21, 2026. Until then, the [previous Terms](https://glitchtip.com/legal/tos-2026-07-22/), [Privacy Policy](https://glitchtip.com/legal/privacy-2026-07-22/), and [DPA](https://glitchtip.com/legal/data-processing-agreement-2026-07-22/) still apply. You don't need to do anything. If you don't agree, cancel any paid subscription and delete your organization or account before November 21.
 
 ## Docs you can find your way around
 
@@ -57,7 +57,7 @@ The biggest change to glitchtip.com is the documentation. Here's before and afte
 
 The docs now have a sidebar for navigation, a table of contents that follows you as you scroll, and a copy button on every code block.
 
-Self-hosting? Read the new [PostgreSQL tuning](https://glitchtip.com/documentation/install#postgresql-tuning) section. It covers the one setting most installs get wrong, and new Docker Compose installs now set it for you.
+Self-hosting? Read the new [PostgreSQL tuning](https://glitchtip.com/documentation/install/#postgresql-tuning) section. It covers the one setting most installs get wrong, and new Docker Compose installs now set it for you.
 
 ## Also new on glitchtip.com
 
@@ -78,7 +78,7 @@ GlitchTip now has one clean design system, from glitchtip.com to the app.
 
 GlitchTip 7.0 is well on its way. If you follow our repos on GitLab, you've probably seen the activity. Highlights include on-demand billing, a permissions rework, and plenty of efficiency upgrades. We haven't set a date yet, so for now the answer is "soon."
 
-**[Read the new Terms](https://glitchtip.com/legal/tos)**, **[browse the docs](https://glitchtip.com/documentation)**, or **[try GlitchTip free](https://app.glitchtip.com/register)**.
+**[Read the new Terms](https://glitchtip.com/legal/tos/)**, **[browse the docs](https://glitchtip.com/documentation/)**, or **[try GlitchTip free](https://app.glitchtip.com/register)**.
 
 ## Support us
 

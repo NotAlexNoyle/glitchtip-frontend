@@ -37,4 +37,4 @@ async def trigger_error():
 ## Tips
 
 - FastAPI's async handlers are fully supported. The SDK tracks async context across `await` calls.
-- Set `traces_sample_rate` to a low value in production. Each HTTP request is a transaction — even 1% gives useful [performance data](/documentation/performance).
+- Set `traces_sample_rate` to a low value in production. Each HTTP request is a transaction — even 1% gives useful [performance data](/documentation/performance/).

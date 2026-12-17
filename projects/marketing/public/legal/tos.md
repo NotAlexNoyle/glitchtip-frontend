@@ -15,11 +15,11 @@ These Terms cover the hosted Services only. The open source GlitchTip software i
 
 ## Terms of Service
 
-Please read these Terms carefully before accessing or using our Services. By accessing or using any part of our Services, you agree to be bound by these Terms, our [Data Processing Agreement](/legal/data-processing-agreement) where it applies, and any other operating rules or policies that we publish via the Services (collectively, the “Agreement”).
+Please read these Terms carefully before accessing or using our Services. By accessing or using any part of our Services, you agree to be bound by these Terms, our [Data Processing Agreement](/legal/data-processing-agreement/) where it applies, and any other operating rules or policies that we publish via the Services (collectively, the “Agreement”).
 
 ## Specific Service Terms
 
-Glitchtip.com enables you to track errors, performance, logs, and uptime on your applications. We offer a free plan and [paid subscriptions](/pricing). Plan features, event limits, and prices are described on our [pricing page](/pricing) and may change as described in these Terms.
+Glitchtip.com enables you to track errors, performance, logs, and uptime on your applications. We offer a free plan and [paid subscriptions](/pricing/). Plan features, event limits, and prices are described on our [pricing page](/pricing/) and may change as described in these Terms.
 
 ### Free plan
 
@@ -29,7 +29,7 @@ The free plan is provided as is, without any service level, uptime, or support c
 
 “Customer Data” means the error events, logs, transactions, and other content that you or your applications send to the Services. As between you and us, you own Customer Data. You grant us the rights needed to host, process, transmit, and display Customer Data solely to provide, secure, and support the Services for you. We do not sell Customer Data or use it to train AI models.
 
-For Customer Data that contains personal data, you are the controller (or processor on behalf of your own customer) and we are your processor (or subprocessor), as described in our [Data Processing Agreement](/legal/data-processing-agreement). For your account and billing information, we are the controller, as described in our [Privacy Policy](/legal/privacy).
+For Customer Data that contains personal data, you are the controller (or processor on behalf of your own customer) and we are your processor (or subprocessor), as described in our [Data Processing Agreement](/legal/data-processing-agreement/). For your account and billing information, we are the controller, as described in our [Privacy Policy](/legal/privacy/).
 
 You are responsible for configuring your applications and SDKs so that you send us only the data you need and are permitted to send, including scrubbing sensitive fields before they leave your systems.
 
@@ -39,7 +39,7 @@ You agree not to use the Services to:
 
 - break any law, or send data you do not have the right to send;
 - send special categories of personal data (as defined in Article 9 of the GDPR, such as health, biometric, or genetic data) or data about criminal convictions, except incidentally and in small amounts despite reasonable scrubbing, or as PHI permitted by the next item;
-- send protected health information (“PHI”) as defined under HIPAA, unless you and we have both signed a Business Associate Agreement (“BAA”) that is in effect. We do not enter into a BAA by accepting these Terms, and we only offer BAAs as described on our [HIPAA page](/hipaa);
+- send protected health information (“PHI”) as defined under HIPAA, unless you and we have both signed a Business Associate Agreement (“BAA”) that is in effect. We do not enter into a BAA by accepting these Terms, and we only offer BAAs as described on our [HIPAA page](/hipaa/);
 - send payment card numbers, government identification numbers, passwords, or similar credentials on purpose; or
 - probe, attack, overload, or disrupt the Services or other customers, or get around usage limits or access controls.
 
@@ -47,7 +47,7 @@ We do not monitor Customer Data for prohibited content. If data this section pro
 
 ## Data Processing
 
-If, in providing the Services, we process personal data on your behalf — whether you act as a data controller and we act as a data processor, or you act as a data processor and we act as a subprocessor — our [Data Processing Agreement](/legal/data-processing-agreement) (“DPA”) applies and forms part of this Agreement. This applies to free and paid plans alike. It applies automatically; no signature or separate request is needed.
+If, in providing the Services, we process personal data on your behalf — whether you act as a data controller and we act as a data processor, or you act as a data processor and we act as a subprocessor — our [Data Processing Agreement](/legal/data-processing-agreement/) (“DPA”) applies and forms part of this Agreement. This applies to free and paid plans alike. It applies automatically; no signature or separate request is needed.
 
 ## Fees and Charges
 

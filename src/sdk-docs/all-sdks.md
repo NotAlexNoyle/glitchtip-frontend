@@ -16,16 +16,16 @@ Most SDKs support these options:
 
 ## Performance Monitoring
 
-Enable [performance monitoring](/documentation/performance) by setting `traces_sample_rate`. Sample your transactions to keep data volume manageable — most teams find 1–10% sufficient.
+Enable [performance monitoring](/documentation/performance/) by setting `traces_sample_rate`. Sample your transactions to keep data volume manageable — most teams find 1–10% sufficient.
 
 ## Logs
 
-GlitchTip can ingest [application logs](/documentation/logs) via OpenTelemetry. See the logs documentation for setup.
+GlitchTip can ingest [application logs](/documentation/logs/) via OpenTelemetry. See the logs documentation for setup.
 
 ## Source Maps & Debug Symbols
 
-Use the [GlitchTip CLI](/documentation/cli) to upload source maps and debug symbols for readable stack traces in production.
+Use the [GlitchTip CLI](/documentation/cli/) to upload source maps and debug symbols for readable stack traces in production.
 
 ## AI-Assisted Debugging
 
-GlitchTip includes an [MCP server](/documentation/mcp) that lets AI assistants investigate errors, analyze performance, and query logs.
+GlitchTip includes an [MCP server](/documentation/mcp/) that lets AI assistants investigate errors, analyze performance, and query logs.

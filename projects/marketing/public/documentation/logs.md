@@ -76,11 +76,11 @@ Log retention is controlled by these environment variables:
 
 ### Cold Storage
 
-When [DuckDB cold storage](/documentation/install#cold-storage) is enabled, logs older than `GLITCHTIP_LOG_HOT_DAYS` are archived to Parquet files on S3 or the local filesystem. Archived logs remain queryable through the UI and API — GlitchTip queries hot storage (PostgreSQL) first and falls back to cold storage (DuckDB + Parquet) for older data.
+When [DuckDB cold storage](/documentation/install/#cold-storage) is enabled, logs older than `GLITCHTIP_LOG_HOT_DAYS` are archived to Parquet files on S3 or the local filesystem. Archived logs remain queryable through the UI and API — GlitchTip queries hot storage (PostgreSQL) first and falls back to cold storage (DuckDB + Parquet) for older data.
 
 ## CLI Access
 
-You can query logs from the command line using the [GlitchTip CLI](/documentation/cli):
+You can query logs from the command line using the [GlitchTip CLI](/documentation/cli/):
 
 ```bash
 glitchtip-cli logs list --org your-org

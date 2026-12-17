@@ -35,4 +35,4 @@ app.MapGet("/debug-glitchtip", () =>
 
 ## Tips
 
-- Set `TracesSampleRate` to a low value in production. Each HTTP request is a transaction — even 1% gives useful [performance data](/documentation/performance).
+- Set `TracesSampleRate` to a low value in production. Each HTTP request is a transaction — even 1% gives useful [performance data](/documentation/performance/).

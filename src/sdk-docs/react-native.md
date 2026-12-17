@@ -26,7 +26,7 @@ Sentry.captureException(new Error("Test GlitchTip error!"));
 
 ## Debug Symbols
 
-Upload native debug symbols for readable crash stack traces using the [GlitchTip CLI](/documentation/cli):
+Upload native debug symbols for readable crash stack traces using the [GlitchTip CLI](/documentation/cli/):
 
 ```bash
 glitchtip-cli debug-files upload ./ios/build --org my-org --project my-project

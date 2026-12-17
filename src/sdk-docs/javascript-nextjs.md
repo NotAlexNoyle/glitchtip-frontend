@@ -59,7 +59,7 @@ module.exports = withSentryConfig(module.exports, {
 });
 ```
 
-Or upload manually with the [GlitchTip CLI](/documentation/cli):
+Or upload manually with the [GlitchTip CLI](/documentation/cli/):
 
 ```bash
 glitchtip-cli sourcemaps inject .next

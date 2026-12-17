@@ -35,6 +35,6 @@ try await sentry.close()
 
 ## Tips
 
-- For iOS/macOS apps, consider using the [Cocoa SDK](/sdkdocs/cocoa) instead — it provides richer context including crash reporting.
+- For iOS/macOS apps, consider using the [Cocoa SDK](/sdkdocs/cocoa/) instead — it provides richer context including crash reporting.
 - This SDK is best suited for server-side Swift applications.
 - Set the DSN via the `SENTRY_DSN` environment variable to avoid hardcoding it.
