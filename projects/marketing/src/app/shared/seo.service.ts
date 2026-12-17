@@ -29,7 +29,8 @@ export class SeoService {
     const fullTitle = seo.title ? `${seo.title} | ${SITE_NAME}` : SITE_NAME;
     const description = seo.description || DEFAULT_DESCRIPTION;
     const path = this.injector.get(Router).url.split("#")[0].split("?")[0];
-    const url = SITE_URL + (path === "/" ? "" : path);
+    // Pages are served from folders, so the canonical form ends in a slash.
+    const url = SITE_URL + path.replace(/\/?$/, "/");
     const image = this.absoluteUrl(seo.image) || DEFAULT_IMAGE;
     const type = seo.type || "website";
 
