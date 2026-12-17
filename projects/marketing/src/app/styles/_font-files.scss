@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "../../../../../src/assets/styles/variables" as vars;
 
 // Self-hosted Material Symbols font (minimal subset: arrow_forward, avg_pace, breaking_news, check, check_circle, close, code, content_copy, dns, email, expand_more, forum, info, medical_information, menu, open_in_new, passport, public, receipt_long, rss_feed, share_eta, shield, text_snippet)
@@ -8,8 +9,40 @@
   font-family: "Material Symbols Outlined";
   font-style: normal;
   font-weight: 100 700;
+  // Hide icons until they load; a fallback would show the ligature names.
+  font-display: block;
   src: url("/assets/fonts/material-symbols.woff2") format("woff2");
 }
+
+// Local faces sized to match Plex, so the swap causes no shift (scripts/font-fallbacks.py).
+@mixin fallback-face($family, $local, $weight, $size, $style: normal) {
+  @font-face {
+    font-family: $family;
+    src: local($local);
+    font-weight: $weight;
+    font-style: $style;
+    size-adjust: $size;
+    ascent-override: math.div(102.5%, $size) * 100%;
+    descent-override: math.div(27.5%, $size) * 100%;
+    line-gap-override: 0%;
+  }
+}
+
+@include fallback-face("Plex Sans Fallback", "Arial", 400, 100.93%);
+@include fallback-face("Plex Sans Fallback", "Arial", 500, 103.05%);
+// 600 700, as Plex's SemiBold face also serves 700 text.
+@include fallback-face("Plex Sans Fallback", "Arial Bold", 600 700, 96.85%);
+@include fallback-face(
+  "Plex Sans Fallback",
+  "Arial Bold Italic",
+  700,
+  95.21%,
+  italic
+);
+@include fallback-face("Plex Mono Fallback", "Courier New", 400, 99.98%);
+
+$sans: (vars.$font-sans-serif, "Plex Sans Fallback", sans-serif);
+$mono: (vars.$font-mono, "Plex Mono Fallback", ui-monospace, monospace);
 
 .material-symbols-filled {
   font-family: "Material Symbols Outlined";

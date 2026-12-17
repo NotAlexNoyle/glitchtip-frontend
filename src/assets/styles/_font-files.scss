@@ -4,6 +4,8 @@
 $icon-font: true !default;
 // Marketing serves the fonts at fixed URLs so index.html can preload them.
 $font-path: vars.$font-path !default;
+// Marketing swaps to Plex over metric-matched fallbacks; null keeps the browser default.
+$font-display: null !default;
 
 // Plex ships conflicting hhea and typo metrics and platforms pick different ones; pin hhea.
 @mixin plex-face(
@@ -26,6 +28,7 @@ $font-path: vars.$font-path !default;
     }
     font-weight: $weight;
     font-style: $style;
+    font-display: $font-display;
     ascent-override: 102.5%;
     descent-override: 27.5%;
     line-gap-override: 0%;
