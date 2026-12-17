@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse } from "@angular/common/http";
 import { inject } from "@angular/core";
 import { ResolveFn } from "@angular/router";
 import { EMPTY, catchError, map, of } from "rxjs";
-import { PageSeo } from "../shared/seo.service";
+import { NOT_FOUND_SEO, PageSeo } from "../shared/seo.service";
 
 /** A post's page metadata and its markdown body. */
 export interface BlogPost extends PageSeo {
@@ -17,9 +17,7 @@ export const blogPost: ResolveFn<BlogPost> = (route) => {
       map((raw) => toPost(slug, raw)),
       // A missing post is noindexed; other failures cancel the navigation.
       catchError((error: HttpErrorResponse) =>
-        error.status === 404
-          ? of({ title: "Post not found", robots: "noindex", markdown: "" })
-          : EMPTY,
+        error.status === 404 ? of({ ...NOT_FOUND_SEO, markdown: "" }) : EMPTY,
       ),
     );
 };

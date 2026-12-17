@@ -1,5 +1,5 @@
 import { ResolveFn } from "@angular/router";
-import { PageSeo } from "../shared/seo.service";
+import { NOT_FOUND_SEO, PageSeo } from "../shared/seo.service";
 
 const LEGAL_PAGES: Record<string, { title: string; description: string }> = {
   tos: {
@@ -23,10 +23,11 @@ export const legalSeo: ResolveFn<PageSeo> = (route) => {
   const slug = route.paramMap.get("slug") ?? "";
   const [, base, date] = slug.match(/^(.*?)(?:-(\d{4}-\d{2}-\d{2}))?$/)!;
   const page = LEGAL_PAGES[base];
+  if (!page) return NOT_FOUND_SEO;
   return {
-    title: page && (date ? `${page.title} (${date})` : page.title),
-    description: page?.description,
+    title: date ? `${page.title} (${date})` : page.title,
+    description: page.description,
     // Dated copies are archives of the current terms; keep them out of search.
-    robots: date || !page ? "noindex" : undefined,
+    robots: date ? "noindex" : undefined,
   };
 };

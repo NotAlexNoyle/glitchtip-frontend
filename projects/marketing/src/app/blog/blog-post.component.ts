@@ -18,6 +18,7 @@ import { ActivatedRoute, RouterLink } from "@angular/router";
 import { MarkdownComponent } from "../shared/markdown/markdown.component";
 import { HighlightService } from "../shared/highlight.service";
 import { BlogPost } from "./blog-post.resolver";
+import { NotFoundComponent } from "../shared/not-found/not-found.component";
 
 interface BlogRef {
   title: string;
@@ -28,7 +29,13 @@ interface BlogRef {
 
 @Component({
   selector: "app-blog-post",
-  imports: [MarkdownComponent, PageShellComponent, RouterLink, DatePipe],
+  imports: [
+    MarkdownComponent,
+    PageShellComponent,
+    RouterLink,
+    DatePipe,
+    NotFoundComponent,
+  ],
   templateUrl: "./blog-post.component.html",
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./blog-post.component.scss",
@@ -44,6 +51,7 @@ export class BlogPostComponent implements OnInit {
     this.route.data.pipe(map((data) => data["seo"] as BlogPost)),
     { requireSync: true },
   );
+  protected readonly notFound = computed(() => !!this.post().notFound);
   protected readonly title = computed(() => this.post().title);
   protected readonly cleanedMarkdown = computed(() => this.post().markdown);
   protected readonly postDate = computed(() => this.post().publishedTime);

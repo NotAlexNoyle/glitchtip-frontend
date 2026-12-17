@@ -11,12 +11,12 @@ import { HighlightService } from "../shared/highlight.service";
 import { MarkdownComponent } from "../shared/markdown/markdown.component";
 import { ActivatedRoute } from "@angular/router";
 import { PageShellComponent } from "../shared/page-shell/page-shell.component";
+import { NotFoundComponent } from "../shared/not-found/not-found.component";
 import { flattenedPlatforms } from "src/app/settings/projects/new-project/platform-picker/platforms-for-picker";
 
 @Component({
-  imports: [MarkdownComponent, PageShellComponent],
+  imports: [MarkdownComponent, PageShellComponent, NotFoundComponent],
   templateUrl: "./sdkdocs.component.html",
-  styleUrls: ["./sdkdocs.component.scss"],
   preserveWhitespaces: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.Emulated,
@@ -27,14 +27,17 @@ export class SDKDocsComponent implements AfterViewChecked, OnInit {
 
   slug: string | null = null;
   title?: string;
+  notFound = false;
 
   ngAfterViewChecked() {
     this.highlightService.highlightAll();
   }
 
   ngOnInit() {
-    const sdk = this.route.snapshot.params.slug;
-    this.slug = `/static/sdk-docs/${sdk}.md`;
+    const { params, data } = this.route.snapshot;
+    const sdk = params.slug;
+    this.notFound = !!data["seo"]?.notFound;
+    if (!this.notFound) this.slug = `/static/sdk-docs/${sdk}.md`;
     this.title = flattenedPlatforms.find(
       (platform) => platform.id === sdk,
     )?.name;
