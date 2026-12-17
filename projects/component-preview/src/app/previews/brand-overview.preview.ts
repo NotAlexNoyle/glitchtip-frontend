@@ -66,8 +66,8 @@ import { Component, ChangeDetectionStrategy } from "@angular/core";
           <p class="bo-col__label">Added by the brand</p>
           <ul>
             <li>Display type scale (.marketing-heading)</li>
-            <li>The .fancy italic accent</li>
-            <li>--mkt-accent-blue / --mkt-accent-yellow</li>
+            <li>Two-tone statements (.mkt-muted)</li>
+            <li>Transit bands and the dot texture, in red and neutrals</li>
           </ul>
         </div>
       </div>

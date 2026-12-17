@@ -1,0 +1,5 @@
+// The page frame: one centred column capped at $max, so header, footer and bands line up.
+@mixin container($max: var(--mkt-container)) {
+  width: min(100% - 2 * var(--mkt-pad), #{$max});
+  margin-inline: auto;
+}

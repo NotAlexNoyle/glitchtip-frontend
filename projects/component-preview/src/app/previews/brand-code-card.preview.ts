@@ -48,7 +48,10 @@ import { ApiRow, PreviewDocComponent } from "../docs/preview-doc.component";
           >
             <pre>SENTRY_DSN=https://key&#64;app.glitchtip.com/1</pre>
           </mkt-code-card>
-          <mkt-code-card filename="Terminal" copyText="npm install @sentry/browser">
+          <mkt-code-card
+            filename="Terminal"
+            copyText="npm install @sentry/browser"
+          >
             <pre>npm install &#64;sentry/browser</pre>
           </mkt-code-card>
         </div>
@@ -72,9 +75,25 @@ export class BrandCodeCardPreview {
     "Leave copyText empty when the snippet is meant to be copied (the copy button won't render)",
   ];
   readonly api: ApiRow[] = [
-    { name: "filename", type: "string", default: "\"\"", description: "Monospace chip label in the header, e.g. .env or Terminal" },
-    { name: "copyText", type: "string", default: "\"\"", description: "Exact string copied to the clipboard; the copy button only renders when this is set" },
-    { name: "(content)", type: "projected", default: "", description: "The code body; project a single <pre> element" },
+    {
+      name: "filename",
+      type: "string",
+      default: '""',
+      description: "Monospace chip label in the header, e.g. .env or Terminal",
+    },
+    {
+      name: "copyText",
+      type: "string",
+      default: '""',
+      description:
+        "Exact string copied to the clipboard; the copy button only renders when this is set",
+    },
+    {
+      name: "(content)",
+      type: "projected",
+      default: "",
+      description: "The code body; project a single <pre> element",
+    },
   ];
   readonly importCode = `import { CodeCardComponent } from "projects/marketing/src/app/shared/code-card/code-card.component";`;
   readonly code = `<mkt-code-card filename=".env" [copyText]="dsn">

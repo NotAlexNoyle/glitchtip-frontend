@@ -86,11 +86,11 @@ import { ApiRow, PreviewDocComponent } from "../docs/preview-doc.component";
 })
 export class BrandCtaPreview {
   readonly whenToUse = [
-    "Any marketing call to action: sign up, self-host, compare, view docs",
+    "Any marketing call to action: sign up, self-host, view docs",
     "Pairing a primary conversion CTA with a secondary path",
   ];
   readonly dos = [
-    "Use one filled color=\"primary\" CTA per viewport (the same CTA may repeat down a long page)",
+    'Use one filled color="primary" CTA per viewport (the same CTA may repeat down a long page)',
     "Use one sign-up verb sitewide: Start free",
     "Make secondary CTAs neutral mat-stroked-button (no color)",
     "Lay CTAs out in one shared .cta-row",
@@ -106,10 +106,30 @@ export class BrandCtaPreview {
     "Secondary CTAs name the path: See pricing, Self-host, Read the docs",
   ];
   readonly api: ApiRow[] = [
-    { name: "mat-flat-button color=\"primary\"", type: "filled", default: "", description: "The one primary conversion CTA" },
-    { name: "mat-stroked-button", type: "outlined, neutral", default: "", description: "Secondary CTA (no color)" },
-    { name: "mat-button", type: "text", default: "", description: "Low-emphasis / inline link action" },
-    { name: ".cta-row", type: "layout", default: "", description: "Shared flex row for a CTA pair, one 12px gap" },
+    {
+      name: 'mat-flat-button color="primary"',
+      type: "filled",
+      default: "",
+      description: "The one primary conversion CTA",
+    },
+    {
+      name: "mat-stroked-button",
+      type: "outlined, neutral",
+      default: "",
+      description: "Secondary CTA (no color)",
+    },
+    {
+      name: "mat-button",
+      type: "text",
+      default: "",
+      description: "Low-emphasis / inline link action",
+    },
+    {
+      name: ".cta-row",
+      type: "layout",
+      default: "",
+      description: "Shared flex row for a CTA pair, one 12px gap",
+    },
   ];
   readonly code = `<!-- hero / closing CTA row -->
 <div class="cta-row">

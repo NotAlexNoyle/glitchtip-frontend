@@ -135,7 +135,7 @@
   padding: 9px 12px;
   border-radius: 6px;
   font: var(--mat-sys-label-large);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mat-sys-on-surface);
   text-decoration: none;
   transition:
@@ -174,7 +174,7 @@
   border-radius: 6px;
   background: none;
   font: var(--mat-sys-label-medium);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-align: left;
@@ -214,7 +214,7 @@
     // Matches the app's active nav item; the label span ignores the anchor's color.
     &.is-active {
       background: var(--mat-sys-primary);
-      font-weight: 600;
+      font-weight: 500;
 
       ::ng-deep .mdc-list-item__primary-text {
         color: var(--mat-sys-on-primary);
