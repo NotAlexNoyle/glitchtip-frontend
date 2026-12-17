@@ -27,8 +27,7 @@ export const routes: Routes = [
   },
   {
     path: "legal/:slug",
-    loadComponent: () =>
-      import("./legal/legal.component").then((m) => m.LegalComponent),
+    loadChildren: () => import("./legal/routes"),
   },
   {
     path: "blog",
