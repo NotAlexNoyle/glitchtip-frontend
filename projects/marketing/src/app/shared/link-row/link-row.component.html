@@ -1,0 +1,22 @@
+<ng-template #body>
+  @if (icon()) {
+    <mat-icon class="icon">{{ icon() }}</mat-icon>
+  }
+  <span class="text">
+    <span class="title">{{ title() }}</span>
+    @if (description()) {
+      <span class="desc">{{ description() }}</span>
+    }
+  </span>
+  <mat-icon class="go">{{ href() ? "open_in_new" : "arrow_forward" }}</mat-icon>
+</ng-template>
+
+@if (href(); as url) {
+  <a class="row" [href]="url" target="_blank" rel="noopener">
+    <ng-container [ngTemplateOutlet]="body" />
+  </a>
+} @else {
+  <a class="row" [routerLink]="link()">
+    <ng-container [ngTemplateOutlet]="body" />
+  </a>
+}

@@ -24,6 +24,7 @@ import { BrandOverviewPreview } from "./previews/brand-overview.preview";
 import { BrandPricingCardPreview } from "./previews/brand-pricing-card.preview";
 import { BrandQaPreview } from "./previews/brand-qa.preview";
 import { BrandSimpleTablePreview } from "./previews/brand-simple-table.preview";
+import { BrandLinkRowPreview } from "./previews/brand-link-row.preview";
 import { BrandLayoutPreview } from "./previews/brand-layout.preview";
 import { BrandSectionHeaderPreview } from "./previews/brand-section-header.preview";
 import { BrandCodeCardPreview } from "./previews/brand-code-card.preview";
@@ -423,6 +424,14 @@ export const PREVIEWS: PreviewEntry[] = [
     group: "Components",
     section: "brand",
     component: BrandSimpleTablePreview,
+    status: "stable",
+  },
+  {
+    id: "brand-link-row",
+    label: "Link row",
+    group: "Components",
+    section: "brand",
+    component: BrandLinkRowPreview,
     status: "stable",
   },
   {
