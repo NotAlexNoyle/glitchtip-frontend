@@ -3,7 +3,8 @@
 @use "../../../src/assets/styles/variables" as vars;
 @use "../../../src/assets/styles/font-files" as main-font-files with (
   $icon-font: false,
-  $font-path: "/assets/fonts"
+  $font-path: "/assets/fonts",
+  $font-display: swap
 );
 @use "../../../src/assets/styles/resets";
 @use "app/styles/font-files" as marketing-font-files;
@@ -20,7 +21,10 @@ html {
   @include mat.theme(
     (
       color: custom-theme.$primary-palette,
-      typography: vars.$font-sans-serif,
+      typography: (
+        plain-family: marketing-font-files.$sans,
+        brand-family: marketing-font-files.$sans,
+      ),
     )
   );
 }
@@ -33,7 +37,7 @@ html {
   --mkt-accent-blue: #4a7fd9;
   --mkt-accent-yellow: #d9b44a;
   --mkt-success: #1f9d6b;
-  --mkt-font-mono: "Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --mkt-font-mono: #{marketing-font-files.$mono};
   --mat-sys-corner-full: 8px;
 
   // Shared motion feel, so reveals/floats/hovers stay consistent.
@@ -74,7 +78,7 @@ body {
 
   // Elements without a Material typography class fall back to the browser
   // serif without this.
-  font-family: vars.$font-sans-serif;
+  font-family: marketing-font-files.$sans;
 
   background-color: var(--bg);
   // A soft central wash over the dot grid keeps text readable above it.
@@ -125,7 +129,7 @@ mkt-root {
 }
 
 mat-card-content {
-  font-family: vars.$font-sans-serif;
+  font-family: marketing-font-files.$sans;
 }
 
 body.loaded app-root {
