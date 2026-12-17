@@ -1,5 +1,8 @@
 @use "variables" as vars;
 
+// Marketing ships its own icon subset; it turns this face off.
+$icon-font: true !default;
+
 // Plex ships conflicting hhea and typo metrics and platforms pick different ones; pin hhea.
 @mixin plex-face(
   $file,
@@ -40,11 +43,13 @@
 );
 
 // Material symbols file downloaded via link in typography section on storybook
-@font-face {
-  font-family: "Material Symbols Outlined";
-  font-style: normal;
-  font-weight: 100 700;
-  src: url("#{ vars.$font-path}/material-symbols.woff2") format("woff2");
+@if $icon-font {
+  @font-face {
+    font-family: "Material Symbols Outlined";
+    font-style: normal;
+    font-weight: 100 700;
+    src: url("#{ vars.$font-path}/material-symbols.woff2") format("woff2");
+  }
 }
 
 // Outlined, weight 300, grade 0: icons stay light next to text.

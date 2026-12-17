@@ -1,7 +1,9 @@
 @use "@angular/material" as mat;
 @use "./app/styles/_theme-colors" as custom-theme;
 @use "../../../src/assets/styles/variables" as vars;
-@use "../../../src/assets/styles/font-files" as main-font-files;
+@use "../../../src/assets/styles/font-files" as main-font-files with (
+  $icon-font: false
+);
 @use "../../../src/assets/styles/resets";
 @use "app/styles/font-files" as marketing-font-files;
 @use "app/styles/material-overrides";
