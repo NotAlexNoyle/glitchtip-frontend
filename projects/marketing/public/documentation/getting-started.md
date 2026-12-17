@@ -10,16 +10,16 @@ After creating your account, the first step in getting GlitchTip up and running 
             type="image/webp"
             srcset="
                 /assets/screenshots/new-org@1x.webp,
-                /assets/screenshots/new-org@2x.webp,
-                /assets/screenshots/new-org@3x.webp,
+                /assets/screenshots/new-org@2x.webp 2x,
+                /assets/screenshots/new-org@3x.webp 3x,
             "
         />
         <img
             src="/assets/screenshots/new-org@1x.png"
             srcset="
                 /assets/screenshots/new-org@1x.png,
-                /assets/screenshots/new-org@2xpng 2x,
-                /assets/screenshots/new-org@3xpng 3x,
+                /assets/screenshots/new-org@2x.png 2x,
+                /assets/screenshots/new-org@3x.png 3x,
             "
             loading="lazy"
             alt="Screenshot of GlitchTip's organization creation form."
@@ -37,16 +37,16 @@ If you are using our hosted service, after you create an organization you will b
             type="image/webp"
             srcset="
                 /assets/screenshots/subscription@1x.webp,
-                /assets/screenshots/subscription@2x.webp,
-                /assets/screenshots/subscription@3x.webp,
+                /assets/screenshots/subscription@2x.webp 2x,
+                /assets/screenshots/subscription@3x.webp 3x,
             "
         />
         <img
             src="/assets/screenshots/subscription@1x.png"
             srcset="
                 /assets/screenshots/subscription@1x.png,
-                /assets/screenshots/subscription@2xpng 2x,
-                /assets/screenshots/subscription@3xpng 3x,
+                /assets/screenshots/subscription@2x.png 2x,
+                /assets/screenshots/subscription@3x.png 3x,
             "
             loading="lazy"
             alt="Screenshot of GlitchTip's subscription options."
@@ -64,16 +64,16 @@ The next step is to set up a project. A project corresponds to a single endpoint
             type="image/webp"
             srcset="
                 /assets/screenshots/new-project@1x.webp,
-                /assets/screenshots/new-project@2x.webp,
-                /assets/screenshots/new-project@3x.webp,
+                /assets/screenshots/new-project@2x.webp 2x,
+                /assets/screenshots/new-project@3x.webp 3x,
             "
         />
         <img
             src="/assets/screenshots/new-project@1x.png"
             srcset="
                 /assets/screenshots/new-project@1x.png,
-                /assets/screenshots/new-project@2xpng 2x,
-                /assets/screenshots/new-project@3xpng 3x,
+                /assets/screenshots/new-project@2x.png 2x,
+                /assets/screenshots/new-project@3x.png 3x,
             "
             loading="lazy"
             alt="Screenshot of GlitchTip's project creation form."
@@ -91,16 +91,16 @@ When making a project, you will also need to create a team if you have not alrea
             type="image/webp"
             srcset="
                 /assets/screenshots/new-team@1x.webp,
-                /assets/screenshots/new-team@2x.webp,
-                /assets/screenshots/new-team@3x.webp,
+                /assets/screenshots/new-team@2x.webp 2x,
+                /assets/screenshots/new-team@3x.webp 3x,
             "
         />
         <img
             src="/assets/screenshots/new-team@1x.png"
             srcset="
                 /assets/screenshots/new-team@1x.png,
-                /assets/screenshots/new-team@2xpng 2x,
-                /assets/screenshots/new-team@3xpng 3x,
+                /assets/screenshots/new-team@2x.png 2x,
+                /assets/screenshots/new-team@3x.png 3x,
             "
             loading="lazy"
             alt="Screenshot of GlitchTip's team creation form."

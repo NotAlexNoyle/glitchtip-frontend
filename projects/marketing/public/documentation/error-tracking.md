@@ -12,16 +12,16 @@ Once you have created your GlitchTip project, the next step is to set up your we
            type="image/webp"
            srcset="
                /assets/screenshots/start-project@1x.webp,
-               /assets/screenshots/start-project@2x.webp,
-               /assets/screenshots/start-project@3x.webp,
+               /assets/screenshots/start-project@2x.webp 2x,
+               /assets/screenshots/start-project@3x.webp 3x,
            "
        />
        <img
            src="/assets/screenshots/start-project@1x.png"
            srcset="
                /assets/screenshots/start-project@1x.png,
-               /assets/screenshots/start-project@2xpng 2x,
-               /assets/screenshots/start-project@3xpng 3x,
+               /assets/screenshots/start-project@2x.png 2x,
+               /assets/screenshots/start-project@3x.png 3x,
            "
            loading="lazy"
            alt="Screenshot of GlitchTip configuration instructions on issues page."
@@ -39,16 +39,16 @@ Next, add some code to your project that will generate an error, such as dividin
            type="image/webp"
            srcset="
                /assets/screenshots/one-issue@1x.webp,
-               /assets/screenshots/one-issue@2x.webp,
-               /assets/screenshots/one-issue@3x.webp,
+               /assets/screenshots/one-issue@2x.webp 2x,
+               /assets/screenshots/one-issue@3x.webp 3x,
            "
        />
        <img
            src="/assets/screenshots/one-issue@1x.png"
            srcset="
                /assets/screenshots/one-issue@1x.png,
-               /assets/screenshots/one-issue@2xpng 2x,
-               /assets/screenshots/one-issue@3xpng 3x,
+               /assets/screenshots/one-issue@2x.png 2x,
+               /assets/screenshots/one-issue@3x.png 3x,
            "
            loading="lazy"
            alt="Screenshot of GlitchTip's issues page with a new issue displayed."
@@ -66,16 +66,16 @@ Now that GlitchTip is receiving your project’s errors, you will probably want 
            type="image/webp"
            srcset="
                /assets/screenshots/new-project-alert@1x.webp,
-               /assets/screenshots/new-project-alert@2x.webp,
-               /assets/screenshots/new-project-alert@3x.webp,
+               /assets/screenshots/new-project-alert@2x.webp 2x,
+               /assets/screenshots/new-project-alert@3x.webp 3x,
            "
        />
        <img
            src="/assets/screenshots/new-project-alert@1x.png"
            srcset="
                /assets/screenshots/new-project-alert@1x.png,
-               /assets/screenshots/new-project-alert@2xpng 2x,
-               /assets/screenshots/new-project-alert@3xpng 3x,
+               /assets/screenshots/new-project-alert@2x.png 2x,
+               /assets/screenshots/new-project-alert@3x.png 3x,
            "
            loading="lazy"
            alt="Screenshot of GlitchTip's project alert form."
