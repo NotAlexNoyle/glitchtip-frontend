@@ -81,7 +81,7 @@ export const selfHostedPlanOptions: PlanOption[] = [
     ],
     monthlyPrice: "Free",
     ctaText: "Get started",
-    ctaUrl: "https://glitchtip.com/documentation/install",
+    ctaUrl: "https://glitchtip.com/documentation/install/",
   },
   {
     name: "Individual License",
@@ -91,7 +91,7 @@ export const selfHostedPlanOptions: PlanOption[] = [
     monthlyPrice: 5,
     annualPrice: 50,
     ctaText: "Subscribe",
-    ctaUrl: "https://glitchtip.com/documentation/install",
+    ctaUrl: "https://glitchtip.com/documentation/install/",
     paymentLinks: {
       monthly: "https://buy.stripe.com/14A4gA9Ifa3Iazyfpnds406",
       annual: "https://buy.stripe.com/fZufZiaMj5NsfTS7WVds405",
