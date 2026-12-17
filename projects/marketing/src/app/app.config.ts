@@ -17,6 +17,10 @@ import {
   withNoIncrementalHydration,
 } from "@angular/platform-browser";
 import { provideHttpClient, withFetch } from "@angular/common/http";
+import {
+  LocationStrategy,
+  TrailingSlashPathLocationStrategy,
+} from "@angular/common";
 
 const scrollConfig: InMemoryScrollingOptions = {
   scrollPositionRestoration: "top",
@@ -33,5 +37,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch()),
     provideClientHydration(withNoIncrementalHydration()),
     { provide: TitleStrategy, useClass: SeoTitleStrategy },
+    // Pages are served from folders; slashless links would each cost a redirect.
+    { provide: LocationStrategy, useClass: TrailingSlashPathLocationStrategy },
   ],
 };
