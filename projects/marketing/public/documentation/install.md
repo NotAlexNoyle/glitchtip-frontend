@@ -109,7 +109,7 @@ See configuration [docs](https://glitchtip.com/documentation/install/#configurat
 ## Nodion
 
 <a href="https://www.nodion.com/en/deploy/glitchtip/">
-<img src="https://nodion-static.nodioncdn.com/nodion-button-m.svg" alt="Run on Nodion" width="200" height="38" style="width:200px;"/>
+<img src="/assets/nodion.svg" alt="Deploy on Nodion" width="200" height="48" style="width:200px;"/>
 </a>
 
 Nodion is a managed hosting provider that offers easy deployment and management of open source applications with automated backups and monitoring.
