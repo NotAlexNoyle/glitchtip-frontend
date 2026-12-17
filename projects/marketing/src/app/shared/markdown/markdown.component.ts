@@ -13,6 +13,7 @@ import {
 import { takeUntilDestroyed, toObservable } from "@angular/core/rxjs-interop";
 import { Marked, RendererObject } from "marked";
 import { EMPTY, catchError, filter, of, switchMap } from "rxjs";
+import { lazyImages } from "./lazy-images";
 
 /** Renders a markdown file (`src`) or string (`data`). */
 @Component({
@@ -31,6 +32,7 @@ export class MarkdownComponent {
   private marked = computed(
     () =>
       new Marked({
+        hooks: { postprocess: lazyImages },
         renderer: this.renderer(),
       }),
   );

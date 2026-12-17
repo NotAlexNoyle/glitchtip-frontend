@@ -30,6 +30,7 @@ import { BrandCodeCardPreview } from "./previews/brand-code-card.preview";
 import { BrandPageShellPreview } from "./previews/brand-page-shell.preview";
 import { BrandBannerPreview } from "./previews/brand-banner.preview";
 import { BrandMotionPreview } from "./previews/brand-motion.preview";
+import { BrandMarkdownPreview } from "./previews/brand-markdown.preview";
 import { BannersPreview } from "./previews/banners.preview";
 import { IconsPreview } from "./previews/icons.preview";
 import { SymbolsPreview } from "./previews/symbols.preview";
@@ -449,6 +450,14 @@ export const PREVIEWS: PreviewEntry[] = [
     group: "Components",
     section: "brand",
     component: BrandBannerPreview,
+    status: "stable",
+  },
+  {
+    id: "brand-markdown",
+    label: "Markdown",
+    group: "Components",
+    section: "brand",
+    component: BrandMarkdownPreview,
     status: "stable",
   },
   {

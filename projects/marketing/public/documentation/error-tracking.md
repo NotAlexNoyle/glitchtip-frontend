@@ -17,6 +17,8 @@ Once you have created your GlitchTip project, the next step is to set up your we
            "
        />
        <img
+           width="800"
+           height="477"
            src="/assets/screenshots/start-project@1x.png"
            srcset="
                /assets/screenshots/start-project@1x.png,
@@ -44,6 +46,8 @@ Next, add some code to your project that will generate an error, such as dividin
            "
        />
        <img
+           width="800"
+           height="329"
            src="/assets/screenshots/one-issue@1x.png"
            srcset="
                /assets/screenshots/one-issue@1x.png,
@@ -71,6 +75,8 @@ Now that GlitchTip is receiving your project’s errors, you will probably want 
            "
        />
        <img
+           width="800"
+           height="507"
            src="/assets/screenshots/new-project-alert@1x.png"
            srcset="
                /assets/screenshots/new-project-alert@1x.png,

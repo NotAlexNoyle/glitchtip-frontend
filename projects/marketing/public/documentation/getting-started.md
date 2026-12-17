@@ -15,6 +15,8 @@ After creating your account, the first step in getting GlitchTip up and running 
             "
         />
         <img
+            width="800"
+            height="314"
             src="/assets/screenshots/new-org@1x.png"
             srcset="
                 /assets/screenshots/new-org@1x.png,
@@ -42,6 +44,8 @@ If you are using our hosted service, after you create an organization you will b
             "
         />
         <img
+            width="800"
+            height="511"
             src="/assets/screenshots/subscription@1x.png"
             srcset="
                 /assets/screenshots/subscription@1x.png,
@@ -69,6 +73,8 @@ The next step is to set up a project. A project corresponds to a single endpoint
             "
         />
         <img
+            width="800"
+            height="956"
             src="/assets/screenshots/new-project@1x.png"
             srcset="
                 /assets/screenshots/new-project@1x.png,
@@ -96,6 +102,8 @@ When making a project, you will also need to create a team if you have not alrea
             "
         />
         <img
+            width="800"
+            height="497"
             src="/assets/screenshots/new-team@1x.png"
             srcset="
                 /assets/screenshots/new-team@1x.png,
