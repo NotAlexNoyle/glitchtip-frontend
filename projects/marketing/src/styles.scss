@@ -9,7 +9,6 @@
 @use "app/styles/material-overrides";
 @import "prismjs/themes/prism.css";
 @import "./app/shared/payment/_payment.component.scss";
-$font-path: "../../../src/assets/fonts";
 
 html {
   color-scheme: light;
