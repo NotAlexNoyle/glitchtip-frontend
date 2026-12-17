@@ -2,6 +2,8 @@
 
 // Marketing ships its own icon subset; it turns this face off.
 $icon-font: true !default;
+// Marketing uses only 400 and 500; it turns the 600 and italic faces off.
+$heavy-faces: true !default;
 // Marketing serves the fonts at fixed URLs so index.html can preload them.
 $font-path: vars.$font-path !default;
 // Marketing swaps to Plex over metric-matched fallbacks; null keeps the browser default.
@@ -37,9 +39,11 @@ $font-display: null !default;
 
 @include plex-face("IBMPlexSans-Regular-Latin1", 400);
 @include plex-face("IBMPlexSans-Medium-Latin1", 500);
-// Real semibold, so 600 headings are not synthesized from Medium.
-@include plex-face("IBMPlexSans-SemiBold-Latin1", 600, $woff: false);
-@include plex-face("IBMPlexSans-BoldItalic-Latin1", 700, italic);
+@if $heavy-faces {
+  // Real semibold, so 600 headings are not synthesized from Medium.
+  @include plex-face("IBMPlexSans-SemiBold-Latin1", 600, $woff: false);
+  @include plex-face("IBMPlexSans-BoldItalic-Latin1", 700, italic);
+}
 @include plex-face(
   "IBMPlexMono-Regular-Latin1",
   400,

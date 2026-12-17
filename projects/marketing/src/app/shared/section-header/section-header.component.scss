@@ -11,7 +11,7 @@
 // Type comes from the global .marketing-eyebrow token; only the spacing below
 // the eyebrow is contextual to this header.
 .marketing-eyebrow {
-  margin: 0 0 var(--mkt-space-3);
+  margin: 0 0 var(--gt-space-3);
 }
 
 h2 {
@@ -19,6 +19,6 @@ h2 {
 }
 
 .subtitle {
-  margin: 14px auto 0;
+  margin: var(--gt-space-4) auto 0;
   color: var(--mat-sys-on-surface-variant);
 }

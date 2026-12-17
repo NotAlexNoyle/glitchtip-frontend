@@ -1,0 +1,16 @@
+@use "../../../../../src/assets/styles/variables" as vars;
+
+// Card primitive: flat and borderless; the corner only shapes the focus ring.
+.mkt-surface {
+  border-radius: vars.$surface-radius;
+}
+
+.mkt-card {
+  @extend .mkt-surface;
+}
+
+// Link cards and divider rows underline their title on hover.
+.mkt-card:hover .mkt-card__title,
+.mkt-row:hover .mkt-row__title {
+  text-decoration: underline;
+}

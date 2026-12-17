@@ -194,7 +194,7 @@
                 "input": "projects/marketing/public"
               },
               {
-                "glob": "plex-{sans,mono}/woff{,2}/*.woff{,2}",
+                "glob": "plex-{sans,mono}/woff{,2}/IBMPlex{Sans-Regular,Sans-Medium,Mono-Regular}-Latin1.woff{,2}",
                 "input": "src/assets/fonts",
                 "output": "assets/fonts"
               },
@@ -231,6 +231,11 @@
                   "maximumError": "10kB"
                 }
               ],
+              "optimization": {
+                "styles": {
+                  "inlineCritical": false
+                }
+              },
               "outputHashing": "all"
             },
             "development": {
@@ -318,7 +323,8 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true,
-              "namedChunks": true
+              "namedChunks": true,
+              "outputHashing": "media"
             }
           },
           "defaultConfiguration": "development"

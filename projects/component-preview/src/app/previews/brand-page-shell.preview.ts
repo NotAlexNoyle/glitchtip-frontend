@@ -2,12 +2,7 @@ import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { PageShellComponent } from "projects/marketing/src/app/shared/page-shell/page-shell.component";
 import { ApiRow, PreviewDocComponent } from "../docs/preview-doc.component";
 
-/**
- * The card-less marketing page wrapper. Every marketing page except full-width
- * bands sits in exactly one `mkt-page-shell`: a single centered, width-capped
- * column on the page's dot-grid background. It has no inputs; you compose the
- * page's own blocks (section-header, divider, markdown) inside it.
- */
+/** The card-less marketing page wrapper: one centered, width-capped column. */
 @Component({
   selector: "preview-brand-page-shell",
   imports: [PageShellComponent, PreviewDocComponent],
@@ -37,7 +32,7 @@ import { ApiRow, PreviewDocComponent } from "../docs/preview-doc.component";
     <preview-doc
       title="Page shell"
       status="stable"
-      description="The standard marketing page wrapper. Every marketing page except full-width bands sits in one mkt-page-shell: a card-less, centered, width-capped column on the page's dot-grid background. It replaces the old hero-container + big-card + centered-block boilerplate each page used to hand-roll."
+      description="The standard marketing page wrapper. Every marketing page except full-width bands sits in one mkt-page-shell: a card-less, centered, width-capped column."
       [whenToUse]="whenToUse"
       [dos]="dos"
       [donts]="donts"
@@ -89,7 +84,13 @@ export class BrandPageShellPreview {
   readonly anatomy = `mkt-page-shell            (width min(95%, 100% - 48px), max 1800px, centered)
   └─ page content         (section-header, dividers, markdown, blocks)`;
   readonly api: ApiRow[] = [
-    { name: "(none)", type: "", default: "", description: "No inputs. The shell is configured entirely by the content projected into it." },
+    {
+      name: "(none)",
+      type: "",
+      default: "",
+      description:
+        "No inputs. The shell is configured entirely by the content projected into it.",
+    },
   ];
   readonly composition = {
     contains: ["Section header", "any marketing content blocks"],

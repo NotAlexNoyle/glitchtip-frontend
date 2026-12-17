@@ -1,0 +1,74 @@
+// Marketing type scale on the product's tokens: 500 for headings and controls, 400 for body, no italics.
+
+// DISPLAY: heroes only, fluid so it fills the hero at any width.
+.marketing-display {
+  font: var(--mat-sys-headline-large);
+  font-size: clamp(2.4rem, 1.1rem + 5vw, 3.75rem);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+// Fluid steps: hero statement > section heading > feature title.
+.marketing-heading {
+  font: var(--mat-sys-headline-large);
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.marketing-subheading {
+  font: var(--mat-sys-headline-medium);
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.marketing-small-heading {
+  font: var(--mat-sys-headline-small);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+// Card / list-row heading.
+.marketing-title {
+  font: var(--mat-sys-title-large);
+  font-weight: 500;
+}
+
+.marketing-title-sm {
+  font: var(--mat-sys-title-medium);
+  font-weight: 500;
+}
+
+.marketing-body {
+  font: var(--mat-sys-body-large);
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
+.marketing-body-strong {
+  font: var(--mat-sys-body-large);
+  letter-spacing: normal;
+  font-weight: 500;
+}
+
+.marketing-caption {
+  font: var(--mat-sys-body-small);
+  letter-spacing: normal;
+}
+
+// EYEBROW: the small uppercase kicker above a section title.
+.marketing-eyebrow {
+  font: var(--mat-sys-label-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+// Second tone of a two-tone statement, as on the auth brand pane.
+.mkt-muted {
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 60%, transparent);
+}

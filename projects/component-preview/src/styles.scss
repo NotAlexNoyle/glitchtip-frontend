@@ -1,3 +1,8 @@
+// The real marketing tokens, type scale and cards, so brand examples match the site.
+@use "../../marketing/src/app/styles/tokens";
+@use "../../marketing/src/app/styles/type-scale";
+@use "../../marketing/src/app/styles/cards";
+
 // Layout-only styles for the component-preview shell. The real app theme
 // (Material 3 system variables, typography, fonts) is pulled in by also
 // building `src/styles.scss`, so previewed components look exactly as they
@@ -271,171 +276,39 @@ body {
   margin: 0 0 var(--gt-space-4);
 }
 
-// ---------------------------------------------------------------------------
-// Brand section styles. The marketing site's typography classes, accent
-// tokens and the .fancy display style, mirrored here so the Brand pages can
-// render them without loading marketing's whole global stylesheet (its
-// @font-face paths and body rules would fight the product theme).
-// KEEP IN SYNC with projects/marketing/src/styles.scss and
-// projects/marketing/src/app/styles/_font-files.scss; extracting these into a
-// shared brand-tokens partial is a roadmap ticket (see DESIGN.md).
-:root {
-  --mkt-accent-blue: #4a7fd9;
-  --mkt-accent-yellow: #d9b44a;
+// Marketing's icon subset, for Brand demos only; the preview chrome keeps the product font.
+@font-face {
+  font-family: "Material Symbols Marketing";
+  font-style: normal;
+  font-weight: 100 700;
+  // Same file name as the product font; angular.json hashes media so they don't collide.
+  src: url("../../marketing/public/assets/fonts/material-symbols.woff2")
+    format("woff2");
+}
 
-  // Brand monospace stack. Mirrors --mkt-font-mono in
-  // projects/marketing/src/styles.scss so the real mkt-code-card (and any other
-  // component that pins it with no fallback) renders in Plex Mono instead of
-  // falling back to the browser serif here. --gt-font-mono aliases it so the
-  // preview's own inline code samples use the brand mono too. Plex Mono is
-  // already loaded via the product @font-face (src/styles.scss).
+.preview--brand .preview-section .material-symbols {
+  font-family: "Material Symbols Marketing";
+}
+
+// Plex Mono for mkt-code-card and the code samples; marketing's own stack needs its fallback faces.
+:root {
   --mkt-font-mono: "Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --gt-font-mono: var(--mkt-font-mono);
-
-  // Marketing layout tokens, mirrored so the Brand > Layout page can resolve
-  // them live. KEEP IN SYNC with the :root block in
-  // projects/marketing/src/styles.scss.
-  --mkt-space-1: 4px;
-  --mkt-space-2: 8px;
-  --mkt-space-3: 12px;
-  --mkt-space-4: 16px;
-  --mkt-space-5: 24px;
-  --mkt-space-6: 32px;
-  --mkt-space-7: 48px;
-  --mkt-space-8: 64px;
-  --mkt-space-9: 96px;
-  --mkt-container-wide: 1800px;
-  --mkt-container-docs: 1500px;
-  --mkt-container-home: 1320px;
-  --mkt-container-table: 1280px;
-  --mkt-container-content: 1040px;
-  --mkt-container-reading: 760px;
-  --mkt-container-narrow: 600px;
-  --mkt-gutter: 48px;
-  --mkt-section: clamp(40px, 5vw, 64px);
 }
 
-.marketing-display {
-  font: var(--mat-sys-headline-large);
-  font-size: clamp(2.4rem, 1.1rem + 5vw, 3.75rem);
-  line-height: 1.05;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-}
-
-.marketing-heading {
-  font: var(--mat-sys-headline-large);
-  font-size: 45px;
-  line-height: 50px;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-}
-
-.marketing-subheading {
-  font: var(--mat-sys-headline-medium);
-  font-size: 34px;
-  line-height: 37px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.marketing-small-heading {
-  font: var(--mat-sys-headline-small);
-  font-size: 24px;
-  line-height: 30px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.marketing-title {
-  font-family: var(--mat-sys-body-large-font);
-  font-size: 20px;
-  line-height: 26px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.marketing-title-sm {
-  font-family: var(--mat-sys-body-large-font);
-  font-size: 17px;
-  line-height: 24px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.marketing-body {
-  font: var(--mat-sys-body-large);
-  line-height: 1.6;
-  letter-spacing: normal;
-}
-
-.marketing-body-strong {
-  font: var(--mat-sys-body-large);
-  letter-spacing: normal;
-  font-weight: 500;
-}
-
-.marketing-caption {
-  font: var(--mat-sys-body-small);
-  letter-spacing: normal;
-}
-
-.marketing-eyebrow {
-  font-family: var(--mat-sys-body-large-font);
-  font-size: 13px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--mat-sys-primary);
-}
-
+// Page titles: block margins only; ink like every heading.
 .fancy {
-  color: var(--mat-sys-primary);
-  font-style: italic;
   margin: 0.75em 0 0.5em;
   padding-right: 0.1em;
   padding-bottom: 0.05em;
   display: inline-block;
 }
 
-// The marketing card primitives, mirrored so brand examples render the real ones.
-.mkt-surface {
-  background: var(--mat-sys-surface);
-  border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: var(--mat-sys-corner-large, 16px);
-}
-
-.mkt-card {
-  @extend .mkt-surface;
-  transition: border-color 0.15s ease;
-
-  &:hover {
-    border-color: var(--mat-sys-primary);
-  }
-}
-
-.mkt-card__title {
-  transition: color 0.15s ease;
-}
-
-.mkt-card:hover .mkt-card__title {
-  color: var(--mat-sys-primary);
-}
-
-.mkt-row__title {
-  transition: color 0.15s ease;
-}
-
-.mkt-row:hover .mkt-row__title {
-  color: var(--mat-sys-primary);
-}
-
 .cta-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--mkt-space-3);
+  gap: var(--gt-space-3);
 }
 
 // Helpers reused by individual previews. Spacing uses the --gt-space-* scale.

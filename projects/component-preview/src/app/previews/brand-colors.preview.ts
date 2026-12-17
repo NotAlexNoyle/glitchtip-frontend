@@ -11,9 +11,16 @@ import { ThemeStore } from "../theme-store";
 import { DocBulletsComponent } from "../docs/doc-bullets.component";
 
 const BRAND_COLOR_TOKENS: { name: string; usage: string }[] = [
-  { name: "--mat-sys-primary", usage: "Brand red; CTAs and the fancy accent" },
-  { name: "--mkt-accent-blue", usage: "Marketing accent (illustrations, highlights)" },
-  { name: "--mkt-accent-yellow", usage: "Marketing accent (illustrations, highlights)" },
+  {
+    name: "--mat-sys-primary",
+    usage: "Brand red: CTAs, links, one band",
+  },
+  { name: "--mat-sys-on-surface", usage: "Charcoal: text and the dark band" },
+  { name: "--mat-sys-outline", usage: "Grey: dots and mid bands" },
+  {
+    name: "--mat-sys-outline-variant",
+    usage: "Light grey: hairlines and light bands",
+  },
 ];
 
 interface ResolvedSwatch {
@@ -22,10 +29,7 @@ interface ResolvedSwatch {
   value: string;
 }
 
-/**
- * The marketing palette: the shared brand primary plus the two
- * marketing-only accent tokens. Values resolve live, like the product pages.
- */
+/** The marketing palette: the product's brand red and neutrals, resolved live. */
 @Component({
   selector: "preview-brand-colors",
   imports: [DocBulletsComponent],
@@ -71,9 +75,9 @@ interface ResolvedSwatch {
     <header class="preview-page-header">
       <h1 class="preview-page-title">Brand colors</h1>
       <p class="preview-lead">
-        Marketing shares the product's Material theme and adds two accent
-        tokens. The brand primary is the same token in both worlds, so a theme
-        change propagates everywhere.
+        Marketing uses the product's Material theme and adds no colours of its
+        own: brand red is the only hue, and everything else is charcoal and
+        grey. The tokens are shared, so a theme change propagates everywhere.
       </p>
     </header>
 
@@ -110,12 +114,12 @@ interface ResolvedSwatch {
         <strong>The marketing site is intentionally light-only.</strong> Unlike
         the product app (fully dark-ready), marketing pins
         <code>color-scheme: light</code> in
-        <code>projects/marketing/src/styles.scss</code>. The brand's dot-grid
-        background, grid-textured banners, and hero block art are tuned for a
-        single light canvas. This is a deliberate product-vs-marketing
-        difference; don't add per-page dark overrides. (This preview's dark
-        toggle flips the shared Material tokens so you can inspect them, but the
-        shipped marketing site never renders dark.)
+        <code>projects/marketing/src/styles.scss</code>. The grid-textured
+        banners and hero block art are tuned for a single light canvas. This is
+        a deliberate product-vs-marketing difference; don't add per-page dark
+        overrides. (This preview's dark toggle flips the shared Material tokens
+        so you can inspect them, but the shipped marketing site never renders
+        dark.)
       </p>
     </div>
   `,
@@ -127,12 +131,12 @@ export class BrandColorsPreview {
   readonly swatches = signal<ResolvedSwatch[]>([]);
 
   readonly dos = [
-    "Reserve primary red for brand identity: primary CTAs, links, and the .fancy accent",
+    "Reserve primary red for brand identity: primary CTAs, links, and one band",
     "Pull surfaces from Material surface roles, text from on-* roles, hairlines from outline-variant",
-    "Use the blue and yellow accents only in illustrations, diagrams, and data marks",
+    "Draw bands, illustrations and diagrams in red plus charcoal and greys",
   ];
   readonly donts = [
-    "Use the accents for text, CTAs, borders, or backgrounds",
+    "Add other hues (blue, green, yellow), even for illustrations",
     "Hardcode hex or rgb; derive from a token instead (a color-mix() off a token is fine)",
   ];
 
