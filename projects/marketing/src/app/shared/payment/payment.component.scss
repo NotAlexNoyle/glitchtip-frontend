@@ -1,104 +1,288 @@
-@import "variables";
+@use "../../../../../../src/assets/styles/variables" as vars;
+@use "@angular/material" as mat;
+@use "../../../../../../src/assets/styles/controls" as controls;
+@use "../../styles/touch" as touch;
 
+// Panel widths where the plans drop to two across, then one.
+$two-up: 840px;
+$one-up: 520px;
+
+// Plans, as the product's plan picker (settings/subscription/payment).
+
+// Start-aligned wherever it's embedded (home centres its section heading).
+:host {
+  display: block;
+  text-align: start;
+}
+
+.pricing-tabs {
+  margin-bottom: var(--gt-space-4);
+}
+
+.plans-panel {
+  margin-top: var(--gt-space-4);
+}
+
+// Narrow panels drop the lead rather than truncate it, as hideSubtitleNarrow.
+@container gt-panel (max-width: 480px) {
+  .plans-panel [slot="lead"] {
+    display: none;
+  }
+}
+
+// Plans sit edge to edge; the list clips outer hairlines so they show only between plans.
+// Four, two or one across, never three over an orphan.
 .plans {
-  margin: 20px 2px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+
+  @container gt-panel (max-width: #{$two-up}) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container gt-panel (max-width: #{$one-up}) {
+    grid-template-columns: 1fr;
+  }
 }
 
-.tab-label {
-  opacity: 1;
+.gt-segmented {
+  @include touch.coarse {
+    // The toggle's 1px border makes up the rest of the target.
+    @include mat.button-toggle-overrides(
+      (
+        height: touch.$target - 2px,
+      )
+    );
+  }
 }
 
-.tab-label-header {
-  margin-bottom: 0;
+.plan {
+  // Subgrid rows line up names, prices, lists and buttons across plans.
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  justify-items: start;
+  padding: var(--gt-space-5);
+  box-shadow:
+    -1px 0 0 var(--mat-sys-outline-variant),
+    0 -1px 0 var(--mat-sys-outline-variant);
+}
+
+.plan__heading {
+  margin-bottom: var(--gt-space-4);
+}
+
+.plan__name {
+  margin: 0;
+  font: var(--mat-sys-title-medium);
   font-weight: 500;
 }
-.mat-tab-label-content {
-  flex-direction: column;
+
+.plan__tagline {
+  margin: var(--gt-space-1) 0 0;
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
 }
 
-.spaced-card-content {
-  height: 100%;
+// Reserves the savings line, so switching the period doesn't shift rows.
+.plan__price {
+  min-height: 3.5rem;
+  margin-bottom: var(--gt-space-4);
+
+  p {
+    margin: 0;
+  }
+}
+
+// Price: the amount, then a muted per-period suffix.
+.plan__figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--gt-space-2);
+  font: var(--mat-sys-headline-small);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--mat-sys-on-surface);
+}
+
+.plan__per {
+  font: var(--mat-sys-title-medium);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.plan__savings {
+  font: var(--mat-sys-body-small);
+  font-weight: 500;
+}
+
+.plan__features,
+.plan__more {
+  justify-self: stretch;
+  margin-bottom: var(--gt-space-5);
+  font: var(--mat-sys-body-medium);
+}
+
+.plan__cta {
+  align-self: end;
+}
+
+// Phone-only parts; display: none also keeps them out of the accessibility tree.
+.plan__lead,
+.plan__more {
+  display: none;
+}
+
+// One column: price beside the name, volume line, list behind a disclosure.
+@container gt-panel (max-width: #{$one-up}) {
+  .plan {
+    grid-row: auto;
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--gt-space-4);
+    align-items: baseline;
+    padding: var(--gt-space-4) var(--gt-space-5);
+  }
+
+  .plan__heading {
+    margin-bottom: var(--gt-space-3);
+  }
+
+  .plan__price {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    margin: 0;
+    text-align: end;
+
+    .plan__figure {
+      justify-content: flex-end;
+    }
+  }
+
+  .plan__lead {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 0;
+    font: var(--mat-sys-body-medium);
+    font-weight: 500;
+  }
+
+  .plan__features {
+    display: none;
+  }
+
+  .plan__more {
+    display: block;
+    grid-column: 1 / -1;
+    margin-bottom: var(--gt-space-3);
+
+    summary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--gt-space-1);
+      min-height: touch.$target;
+      cursor: pointer;
+      list-style: none;
+      color: var(--mat-sys-primary);
+      font-weight: 500;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+
+    summary mat-icon {
+      @include controls.icon-size(20px);
+      transition: transform 0.2s ease;
+    }
+
+    &[open] summary mat-icon {
+      transform: rotate(180deg);
+    }
+
+    .plan__includes {
+      margin-top: var(--gt-space-2);
+    }
+  }
+
+  .plan__cta {
+    grid-column: 1 / -1;
+  }
+}
+
+.plan__includes {
+  margin: 0 0 var(--gt-space-2);
+  font-weight: 500;
+}
+
+.plan__list {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-top: 16px;
-}
-
-.product-subtitle {
-  margin-top: 0;
-  color: var(--mat-sys-on-surface-variant);
-  font-size: 0.9em;
-}
-
-.includes-from {
-  margin: 0 0 8px;
-  font-size: 0.9em;
-}
-
-.value-props {
-  flex: 1;
-  margin-bottom: 15px;
+  gap: var(--gt-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
   li {
-    margin: 2px 0;
-    line-height: 1.2;
+    display: flex;
+    gap: var(--gt-space-2);
   }
 
-  .check-icon {
+  mat-icon {
+    flex-shrink: 0;
+    @include controls.icon-size(18px);
     color: var(--mat-sys-on-surface-variant);
   }
 
-  .tooltip-icon {
-    float: none;
-    font-size: 0.9em;
-    width: 0.9em;
-    height: 0.9em;
-    margin: 0 0 0 4px;
-    vertical-align: middle;
+  .plan__tip {
+    @include controls.icon-size(16px);
+    vertical-align: text-bottom;
     cursor: help;
+  }
+}
+
+// Add-ons as one group, set apart from the plans by space.
+.pricing-extras {
+  margin-top: calc(var(--mkt-section) * 1.25);
+
+  > h2 {
+    margin: 0 0 var(--gt-space-4);
+  }
+
+  mkt-pricing-addon-card + mkt-pricing-addon-card {
+    border-top: 1px solid var(--mat-sys-outline-variant);
+  }
+}
+
+// Two columns: the heading and a way out on the left, questions on the right.
+.faq-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--gt-space-5) var(--mkt-gutter);
+  align-items: start;
+  margin-top: calc(var(--mkt-section) * 1.5);
+
+  @media screen and (max-width: vars.$medium) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.faq-intro {
+  position: sticky;
+  top: 96px;
+
+  h2 {
+    margin: 0 0 var(--gt-space-2);
+  }
+
+  p {
+    margin: 0;
     color: var(--mat-sys-on-surface-variant);
   }
-}
 
-.price-cta {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-h2.marketing-small-heading {
-  margin: 0px 0 20px;
-}
-
-mat-card {
-  border-color: var(--mat-sys-outline-variant);
-
-  .mat-mdc-card-header {
-    justify-content: space-between;
-    align-items: flex-start;
-    min-height: 48px;
+  @media screen and (max-width: vars.$medium) {
+    position: static;
   }
-
-  // Reserve two lines so wrapping plan names stay aligned with single-line ones.
-  .mat-mdc-card-title {
-    min-height: 2.4em;
-    line-height: 1.2;
-  }
-}
-
-.billing-toggle {
-  transform: scale(0.8);
-  transform-origin: right center;
-  flex-shrink: 0;
-}
-
-.savings {
-  margin: 4px 0 0;
-  font-size: 0.8em;
-  color: var(--mat-sys-primary);
-  font-weight: 500;
-}
-
-mat-divider {
-  margin: 48px 0;
 }

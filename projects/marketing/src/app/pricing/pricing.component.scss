@@ -4,18 +4,17 @@
 :host {
   @include side-pattern-host;
   position: relative;
-  @include side-pattern-bands(var(--mkt-container-table));
+  @include side-pattern-bands(var(--mkt-container));
 }
 
-// .fancy is inline-block by default; the page title reads as a centred block.
+// Left-aligned like the tab row and plans under it.
 h1.fancy {
   display: block;
-  text-align: center;
+  margin-bottom: var(--gt-space-2);
 }
 
 .pricing-subhead {
   max-width: 60ch;
-  margin: 0 auto 2rem;
-  text-align: center;
+  margin: 0 0 var(--gt-space-6);
   color: var(--mat-sys-on-surface-variant);
 }

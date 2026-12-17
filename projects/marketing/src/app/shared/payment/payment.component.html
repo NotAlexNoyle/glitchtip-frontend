@@ -1,204 +1,191 @@
-<mat-tab-group [selectedIndex]="selectedTab()" (selectedIndexChange)="setSelectedTab($event)">
-  <mat-tab>
-    <ng-template mat-tab-label>
-      <div class="tab-label">
-        <div class="tab-label-header marketing-body">Hosted version</div>
-        <div class="tab-label-description marketing-caption">
-          Sign up at app.glitchtip.com
-        </div>
-      </div>
-    </ng-template>
-    <div class="plans mat-elevation-z1">
-      @for (product of planOptions; track product; let i = $index) {
-        <mat-card appearance="outlined">
-          <mat-card-header>
-            <mat-card-title>{{ product.name }}</mat-card-title>
-            @if (product.annualPrice) {
-              <mat-button-toggle-group
-                [value]="billingPeriod()"
-                (change)="billingPeriod.set($event.value)"
-                class="billing-toggle"
-              >
-                <mat-button-toggle value="monthly">Monthly</mat-button-toggle>
-                <mat-button-toggle value="annual">Annual</mat-button-toggle>
-              </mat-button-toggle-group>
-            }
-          </mat-card-header>
-          <mat-card-content class="spaced-card-content">
-            <p class="product-subtitle">{{ product.subtitle }}</p>
-            @if (product.includesFrom) {
-              <p class="includes-from">
-                <strong>Everything from {{ product.includesFrom }} +</strong>
-              </p>
-            }
-            <ul class="value-props">
-              @for (feature of product.features; track feature.text) {
-                <li>
-                  <mat-icon class="check-icon">check_circle</mat-icon>
-                  {{ feature.text }}
-                  @if (feature.tooltip) {
-                    <mat-icon
-                      class="tooltip-icon"
-                      [matTooltip]="feature.tooltip"
-                      matTooltipPosition="above"
-                    >info</mat-icon>
-                  }
-                </li>
-              }
-            </ul>
-            <div class="price-cta">
-              @if (product.monthlyPrice === 'Free') {
-                <p>
-                  <span class="marketing-small-heading">Free ($0)</span>
-                </p>
-              } @else if (billingPeriod() === 'annual' && product.annualPrice) {
-                <p>
-                  <span class="marketing-small-heading">
-                    ${{ product.annualPrice | number }}
-                  </span>
-                  / year
-                </p>
-                <p class="savings">
-                  <!-- "Free"/"Custom" strings excluded by @else if condition above -->
-                  Save ${{ $any(product.monthlyPrice) * 12 - $any(product.annualPrice) | number }} / year
-                </p>
-              } @else {
-                <p>
-                  <span class="marketing-small-heading">
-                    ${{ product.monthlyPrice | number }}
-                  </span>
-                  / month
-                </p>
-              }
-              <a
-                mat-flat-button
-                color="primary"
-                target="_blank"
-                [href]="registerLink"
-              >
-                Get started
-              </a>
-            </div>
-          </mat-card-content>
-        </mat-card>
-      }
-    </div>
+<mat-tab-group
+  class="pricing-tabs"
+  mat-stretch-tabs="false"
+  mat-align-tabs="start"
+  disablePagination
+  [selectedIndex]="selectedTab()"
+  (selectedIndexChange)="setSelectedTab($event)"
+>
+  <mat-tab label="Hosted">
+    <ng-container
+      *ngTemplateOutlet="
+        planPanel;
+        context: {
+          plans: planOptions,
+          hosted: true,
+          lead: 'Sign up at app.glitchtip.com',
+          hasAnnual: hostedHasAnnual,
+        }
+      "
+    />
     @if (pricingPage()) {
-      <mkt-pricing-addon-card
-        icon="medical_information"
-        title="US Healthcare: HIPAA-compliant hosting available"
-        subtitle="Add on to Large plans"
-        buttonText="About HIPAA hosting"
-        buttonUrl="/hipaa"
-      />
-      <mkt-pricing-addon-card
-        icon="passport"
-        title="EU Hosting: Data sovereignty in Germany"
-        subtitle="All plans available on our EU instance"
-        buttonText="About EU hosting"
-        buttonUrl="/documentation/hosted-architecture#eu-hosting-data-sovereignty"
-      />
+      <section class="pricing-extras">
+        <h2 class="marketing-subheading">Add-ons</h2>
+        <gt-panel flush>
+          <mkt-pricing-addon-card
+            icon="medical_information"
+            title="US Healthcare: HIPAA-compliant hosting available"
+            subtitle="Add on to Large plans"
+            buttonText="About HIPAA hosting"
+            buttonUrl="/hipaa"
+          />
+          <mkt-pricing-addon-card
+            icon="passport"
+            title="EU Hosting: Data sovereignty in Germany"
+            subtitle="All plans available on our EU instance"
+            buttonText="About EU hosting"
+            buttonUrl="/documentation/hosted-architecture#eu-hosting-data-sovereignty"
+          />
+        </gt-panel>
+      </section>
     }
   </mat-tab>
-  <mat-tab>
-    <ng-template mat-tab-label>
-      <div class="tab-label">
-        <div class="tab-label-header marketing-body">Self-hosted version</div>
-        <div class="tab-label-description marketing-caption">
-          Run on your own server
-        </div>
-      </div>
-    </ng-template>
-    <div class="plans mat-elevation-z1">
-      @for (product of selfHostedPlanOptions; track product; let i = $index) {
-        <mat-card appearance="outlined">
-          <mat-card-header>
-            <mat-card-title>{{ product.name }}</mat-card-title>
-            @if (product.annualPrice && product.annualPrice !== 'Custom') {
-              <mat-button-toggle-group
-                [value]="billingPeriod()"
-                (change)="billingPeriod.set($event.value)"
-                class="billing-toggle"
-              >
-                <mat-button-toggle value="monthly">Monthly</mat-button-toggle>
-                <mat-button-toggle value="annual">Annual</mat-button-toggle>
-              </mat-button-toggle-group>
-            }
-          </mat-card-header>
-          <mat-card-content class="spaced-card-content">
-            <p class="product-subtitle">{{ product.subtitle }}</p>
-            @if (product.includesFrom) {
-              <p class="includes-from">
-                <strong>Everything from {{ product.includesFrom }} +</strong>
-              </p>
-            }
-            <ul class="value-props">
-              @for (feature of product.features; track feature.text) {
-                <li>
-                  <mat-icon class="check-icon">check_circle</mat-icon>
-                  {{ feature.text }}
-                  @if (feature.tooltip) {
-                    <mat-icon
-                      class="tooltip-icon"
-                      [matTooltip]="feature.tooltip"
-                      matTooltipPosition="above"
-                    >info</mat-icon>
-                  }
-                </li>
-              }
-            </ul>
-            <div class="price-cta">
-              @if (product.monthlyPrice === 'Free') {
-                <p>
-                  <span class="marketing-small-heading">Free ($0)</span>
-                </p>
-              } @else if (product.monthlyPrice === 'Custom') {
-                <p>
-                  <span class="marketing-small-heading">Custom</span>
-                </p>
-              } @else if (billingPeriod() === 'annual' && product.annualPrice && product.annualPrice !== 'Custom') {
-                <p>
-                  <span class="marketing-small-heading">
-                    ${{ product.annualPrice | number }}
-                  </span>
-                  {{ product.priceSuffix ? '/user/year' : '/ year' }}
-                </p>
-                <p class="savings">
-                  <!-- "Free"/"Custom" strings excluded by @else if condition above -->
-                  Save ${{ $any(product.monthlyPrice) * 12 - $any(product.annualPrice) }}{{ product.priceSuffix ? '/user' : '' }} / year
-                </p>
-              } @else {
-                <p>
-                  <span class="marketing-small-heading">
-                    ${{ product.monthlyPrice | number }}
-                  </span>
-                  {{ product.priceSuffix || '/ month' }}
-                </p>
-              }
-              <a
-                mat-flat-button
-                color="primary"
-                [href]="product.paymentLinks ? product.paymentLinks[billingPeriod()] : product.ctaUrl"
-              >
-                {{ product.ctaText }}
-              </a>
-            </div>
-          </mat-card-content>
-        </mat-card>
-      }
-    </div>
+  <mat-tab label="Self-hosted">
+    <ng-container
+      *ngTemplateOutlet="
+        planPanel;
+        context: {
+          plans: selfHostedPlanOptions,
+          hosted: false,
+          lead: 'Run on your own server',
+          hasAnnual: selfHostedHasAnnual,
+        }
+      "
+    />
   </mat-tab>
 </mat-tab-group>
-@if (pricingPage()) {
-  <mat-divider></mat-divider>
-}
+
+<ng-template #featureList let-product>
+  @if (product.includesFrom) {
+    <p class="plan__includes">
+      Everything in {{ product.includesFrom }}, plus
+    </p>
+  }
+  <ul class="plan__list">
+    @for (feature of product.features; track feature.text) {
+      <li>
+        <mat-icon aria-hidden="true">check</mat-icon>
+        <span>
+          {{ feature.text }}
+          @if (feature.tooltip) {
+            <mat-icon
+              class="plan__tip"
+              [matTooltip]="feature.tooltip"
+              matTooltipPosition="above"
+              >info</mat-icon
+            >
+          }
+        </span>
+      </li>
+    }
+  </ul>
+</ng-template>
+
+<ng-template
+  #planPanel
+  let-plans="plans"
+  let-hosted="hosted"
+  let-lead="lead"
+  let-hasAnnual="hasAnnual"
+>
+  <gt-panel flush class="plans-panel">
+    <span slot="lead">{{ lead }}</span>
+    @if (hasAnnual) {
+      <mat-button-toggle-group
+        slot="actions"
+        class="gt-segmented"
+        hideSingleSelectionIndicator
+        [value]="billingPeriod()"
+        (change)="billingPeriod.set($event.value)"
+        aria-label="Billing period"
+      >
+        <mat-button-toggle value="monthly">Monthly</mat-button-toggle>
+        <mat-button-toggle value="annual">Annual</mat-button-toggle>
+      </mat-button-toggle-group>
+    }
+    <div class="plans">
+      @for (product of $any(plans); track product.name) {
+        <section class="plan">
+          <div class="plan__heading">
+            <!-- Plans sit right under the h1 on /pricing, under the Pricing h2 on home. -->
+            @if (pricingPage()) {
+              <h2 class="plan__name">{{ product.name }}</h2>
+            } @else {
+              <h3 class="plan__name">{{ product.name }}</h3>
+            }
+            <p class="plan__tagline">{{ product.subtitle }}</p>
+          </div>
+          <div class="plan__price">
+            @if (product.monthlyPrice === "Free") {
+              <p class="plan__figure">Free</p>
+            } @else if (product.monthlyPrice === "Custom") {
+              <p class="plan__figure">Custom</p>
+            } @else if (billingPeriod() === "annual" && product.annualPrice) {
+              <p class="plan__figure">
+                <span>${{ product.annualPrice | number }}</span>
+                <span class="plan__per">{{
+                  product.priceSuffix ? "/user/year" : "/ year"
+                }}</span>
+              </p>
+              <p class="plan__savings">
+                Save ${{
+                  product.monthlyPrice * 12 - product.annualPrice | number
+                }}{{ product.priceSuffix ? "/user" : "" }} / year
+              </p>
+            } @else {
+              <p class="plan__figure">
+                <span>${{ product.monthlyPrice | number }}</span>
+                <span class="plan__per">{{
+                  product.priceSuffix || "/ month"
+                }}</span>
+              </p>
+            }
+          </div>
+          @if (product.features[0]; as lead) {
+            <p class="plan__lead">{{ lead.text }}</p>
+          }
+          <div class="plan__features">
+            <ng-container
+              *ngTemplateOutlet="featureList; context: { $implicit: product }"
+            />
+          </div>
+          <details class="plan__more">
+            <summary>
+              What's included
+              <mat-icon aria-hidden="true">expand_more</mat-icon>
+            </summary>
+            <ng-container
+              *ngTemplateOutlet="featureList; context: { $implicit: product }"
+            />
+          </details>
+          <a
+            class="plan__cta"
+            matButton="outlined"
+            [href]="ctaHref(product, hosted)"
+            [attr.target]="hosted ? '_blank' : null"
+          >
+            {{ hosted ? "Get started" : product.ctaText }}
+          </a>
+        </section>
+      }
+    </div>
+  </gt-panel>
+</ng-template>
 @if (pricingPage()) {
   <section class="faq-section">
-    <h2 class="marketing-body-strong">
-      Questions &amp; answers about {{ selectedTab() === 0 ? 'hosted pricing' : 'self-hosted support' }}
-    </h2>
+    <div class="faq-intro">
+      <h2 class="marketing-subheading">Questions &amp; answers</h2>
+      <p class="marketing-body">
+        About
+        {{ selectedTab() === 0 ? "hosted pricing" : "self-hosted support" }}.
+        Still stuck? <a routerLink="/support">Contact support</a>.
+      </p>
+    </div>
     <mat-accordion>
-      @for (faq of selectedTab() === 0 ? hostedFaqs : selfHostedFaqs; track faq.question) {
+      @for (
+        faq of selectedTab() === 0 ? hostedFaqs : selfHostedFaqs;
+        track faq.question
+      ) {
         <mat-expansion-panel>
           <mat-expansion-panel-header>
             <mat-panel-title>{{ faq.question }}</mat-panel-title>
