@@ -53,16 +53,25 @@ export class BrandQaPreview {
     "Keep answers short; link out for the detail",
     "Wrap a set of them in a dl",
   ];
-  readonly donts = [
-    "Put a whole article in one answer",
-  ];
+  readonly donts = ["Put a whole article in one answer"];
   readonly content = [
     "The question is a real question, ending in a question mark",
     "Answer in plain sentences (sentence case), not marketing headline case",
   ];
   readonly api: ApiRow[] = [
-    { name: "question", type: "string", default: "", description: "The question, shown as the dt" },
-    { name: "answer", type: "string", default: "", description: "Plain-text answer; omit to project HTML into the dd instead" },
+    {
+      name: "question",
+      type: "string",
+      default: "",
+      description: "The question, shown as the dt",
+    },
+    {
+      name: "answer",
+      type: "string",
+      default: "",
+      description:
+        "Plain-text answer; omit to project HTML into the dd instead",
+    },
   ];
   readonly code = `<dl>
   <mkt-question-and-answer

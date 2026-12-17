@@ -23,8 +23,6 @@
 @use "../../../src/assets/styles/code";
 @use "app/styles/expansion";
 @use "app/styles/cards";
-// The pricing tabs still read this; it goes with the pricing redesign.
-@import "./app/shared/payment/_payment.component.scss";
 
 // The product theme (shared partial), light only on marketing.
 html {
@@ -53,7 +51,6 @@ html {
   --mkt-font-mono: #{marketing-font-files.$mono};
   // Old page widths, until the pages that use them move to the shared frame.
   --mkt-container-docs: 1500px;
-  --mkt-container-table: 1280px;
 }
 
 body {
@@ -136,7 +133,8 @@ th {
   width: min(100%, var(--mkt-container-content));
   margin-inline: auto;
   padding: 0 0 var(--mkt-section);
-  overflow: hidden;
+  // clip, not hidden: hidden makes a scroll container and breaks sticky children.
+  overflow: clip;
 
   .content {
     max-width: 600px;

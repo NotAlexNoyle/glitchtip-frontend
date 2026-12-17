@@ -59,15 +59,34 @@ export class BrandPricingCardPreview {
     "Keep the subtitle to one line",
     "Label the CTA with a verb: Contact us, See plans",
   ];
-  readonly donts = [
-    "Put more than one call to action in a card",
-  ];
+  readonly donts = ["Put more than one call to action in a card"];
   readonly api: ApiRow[] = [
-    { name: "icon", type: "string", default: "", description: "Material symbol name (must be in the app's subset)" },
+    {
+      name: "icon",
+      type: "string",
+      default: "",
+      description: "Material symbol name (must be in the app's subset)",
+    },
     { name: "title", type: "string", default: "", description: "Card heading" },
-    { name: "subtitle", type: "string", default: "", description: "One line of supporting copy" },
-    { name: "buttonText", type: "string", default: "", description: "CTA label" },
-    { name: "buttonUrl", type: "string", default: "", description: "Router path, #fragment, mailto:, or https:; external is detected automatically" },
+    {
+      name: "subtitle",
+      type: "string",
+      default: "",
+      description: "One line of supporting copy",
+    },
+    {
+      name: "buttonText",
+      type: "string",
+      default: "",
+      description: "CTA label",
+    },
+    {
+      name: "buttonUrl",
+      type: "string",
+      default: "",
+      description:
+        "Router path, #fragment, mailto:, or https:; external is detected automatically",
+    },
   ];
   readonly code = `<mkt-pricing-addon-card
   icon="avg_pace"
