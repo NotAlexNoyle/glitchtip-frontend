@@ -85,7 +85,7 @@ Database migrations will automatically happen.
 ## PikaPods
 
 <a href="https://www.pikapods.com/pods?run=glitchtip">
-<img src="https://www.pikapods.com/static/run-button.svg" alt="Run on PikaPods" style="width:200px;"/>
+<img src="https://www.pikapods.com/static/run-button.svg" alt="Run on PikaPods" width="147" height="32" style="width:200px;"/>
 </a>
 
 PikaPods is an affordable and managed hosting provider aimed at running open source applications.
@@ -95,7 +95,7 @@ Sign up and run GlitchTip on PikaPods [here](https://www.pikapods.com/pods?run=g
 ## Elestio
 
 <a href="https://elest.io/open-source/glitchtip">
-<img src="https://elest.io/images/logos/deploy-to-elestio-btn.png" alt="Run on Elestio" style="width:200px;"/>
+<img src="https://elest.io/images/logos/deploy-to-elestio-btn.png" alt="Run on Elestio" width="194" height="40" style="width:200px;"/>
 </a>
 
 Elestio is a managed hosting provider that supports multiple cloud providers, many worldwide regions, and on-premise. Elestio comes with email server support out of box, making it easier to configure.
@@ -109,7 +109,7 @@ See configuration [docs](https://glitchtip.com/documentation/install#configurati
 ## Nodion
 
 <a href="https://www.nodion.com/en/deploy/glitchtip/">
-<img src="https://nodion-static.nodioncdn.com/nodion-button-m.svg" alt="Run on Nodion" style="width:200px;"/>
+<img src="https://nodion-static.nodioncdn.com/nodion-button-m.svg" alt="Run on Nodion" width="200" height="38" style="width:200px;"/>
 </a>
 
 Nodion is a managed hosting provider that offers easy deployment and management of open source applications with automated backups and monitoring.
@@ -121,7 +121,7 @@ Nodion allows adjusting many environment variables for configuration. See config
 ## Railway
 
 <a href="https://railway.com/new/template/glitchtip?utm_medium=integration&utm_source=button&utm_campaign=glitchtip">
-<img src="https://railway.com/button.svg" alt="Deploy on Railway" style="width:200px;"/>
+<img src="https://railway.com/button.svg" alt="Deploy on Railway" width="183" height="40" style="width:200px;"/>
 </a>
 
 Railway is a modern app hosting platform that makes it easy to deploy GlitchTip. The template deploys GlitchTip in all-in-one mode with PostgreSQL and Redis, and is ready to use immediately — no manual environment variable setup required.
@@ -139,7 +139,7 @@ To update, click the update button in Railway for each service (GlitchTip, Postg
 ## RepoCloud
 
 <a href="https://repocloud.io/?ref=ek83qs8">
-<img src="/assets/repocloud.png" alt="Deploy on RepoCloud" style="width:200px;"/>
+<img src="/assets/repocloud.png" alt="Deploy on RepoCloud" width="580" height="120" style="width:200px;"/>
 </a>
 
 RepoCloud provides a one-click deployment for open source applications, including GlitchTip.
