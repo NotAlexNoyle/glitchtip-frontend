@@ -1,3 +1,5 @@
+@use "../../../../../../src/assets/styles/variables" as vars;
+@use "../../../../../../src/assets/styles/controls" as controls;
 :host {
   display: block;
 }
@@ -8,14 +10,15 @@
   background: var(--mat-sys-surface);
   border: 1px solid var(--mat-sys-outline-variant);
   // Code/terminal radius: matches buttons (8px), tighter than large media.
-  border-radius: var(--mat-sys-corner-small, 8px);
+  border-radius: vars.$surface-radius;
 }
 
 .code-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 6px 6px 18px;
+  padding: var(--gt-space-2) var(--gt-space-2) var(--gt-space-2)
+    var(--gt-space-4);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 
   .name {
@@ -32,15 +35,13 @@
     color: var(--mat-sys-on-surface-variant);
 
     mat-icon {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
+      @include controls.icon-size(18px);
     }
   }
 }
 
 .code-card-body {
-  padding: 16px 20px;
+  padding: var(--gt-space-4) var(--gt-space-5);
   overflow-x: auto;
   font-family: var(--mkt-font-mono);
   font-size: 13.5px;

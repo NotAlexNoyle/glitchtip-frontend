@@ -1,127 +1,71 @@
 @use "@angular/material" as mat;
-@use "./app/styles/_theme-colors" as custom-theme;
+@use "app/styles/font-files" as marketing-font-files;
+@use "../../../src/assets/styles/theme" with (
+  $font-family: marketing-font-files.$sans
+);
 @use "../../../src/assets/styles/variables" as vars;
 @use "../../../src/assets/styles/font-files" as main-font-files with (
   $icon-font: false,
-  $font-path: "/assets/fonts",
-  $font-display: swap
+  $heavy-faces: false,
+  $font-display: swap,
+  $font-path: "/assets/fonts"
 );
 @use "../../../src/assets/styles/resets";
-@use "app/styles/font-files" as marketing-font-files;
-@use "app/styles/material-overrides";
-@import "prismjs/themes/prism.css";
+@use "app/styles/type-scale";
+@use "app/styles/tokens";
+// Only the overrides for the Material components marketing uses.
+@use "../../../src/assets/styles/material-overrides/button";
+@use "../../../src/assets/styles/material-overrides/button-toggle";
+@use "../../../src/assets/styles/material-overrides/form-field";
+@use "../../../src/assets/styles/material-overrides/nav-list";
+@use "../../../src/assets/styles/material-overrides/tabs";
+@use "../../../src/assets/styles/material-overrides/toolbar";
+@use "../../../src/assets/styles/code";
+@use "app/styles/expansion";
+@use "app/styles/cards";
+// The pricing tabs still read this; it goes with the pricing redesign.
 @import "./app/shared/payment/_payment.component.scss";
 
+// The product theme (shared partial), light only on marketing.
 html {
   color-scheme: light;
-  // Land #fragment targets below the sticky app bar. Keep in sync with
-  // the setOffset in app.component.ts and
-  // ANCHOR_OFFSET in documentation-page.component.ts.
+  // Lands #fragment targets below the sticky bar; matches setOffset and ANCHOR_OFFSET.
   scroll-padding-top: 88px;
-  @include mat.theme(
+  // Marketing exception: full-size (40px) buttons for calls to action.
+  @include mat.button-overrides(
     (
-      color: custom-theme.$primary-palette,
-      typography: (
-        plain-family: marketing-font-files.$sans,
-        brand-family: marketing-font-files.$sans,
-      ),
+      filled-container-height: 40px,
+      outlined-container-height: 40px,
+      protected-container-height: 40px,
+      text-container-height: 40px,
+      tonal-container-height: 40px,
+      // One width per label across variants; outlined drops 1px for its border.
+      filled-horizontal-padding: 16px,
+      protected-horizontal-padding: 16px,
+      tonal-horizontal-padding: 16px,
+      text-horizontal-padding: 16px,
+      outlined-horizontal-padding: 15px,
     )
   );
 }
 
-// Brand color override
 :root {
-  // Control height and radii, for the app styles marketing reuses.
-  @include vars.root-tokens;
-  --mat-sys-primary: #d94a5f;
-  --mkt-accent-blue: #4a7fd9;
-  --mkt-accent-yellow: #d9b44a;
-  --mkt-success: #1f9d6b;
   --mkt-font-mono: #{marketing-font-files.$mono};
-  --mat-sys-corner-full: 8px;
-
-  // Shared motion feel, so reveals/floats/hovers stay consistent.
-  --mkt-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --mkt-duration: 0.6s;
-
-  // Spacing scale (4px base).
-  --mkt-space-1: 4px;
-  --mkt-space-2: 8px;
-  --mkt-space-3: 12px;
-  --mkt-space-4: 16px;
-  --mkt-space-5: 24px;
-  --mkt-space-6: 32px;
-  --mkt-space-7: 48px;
-  --mkt-space-8: 64px;
-  --mkt-space-9: 96px;
-
-  // Layout containers: every page/band picks ONE of these max-widths.
-  --mkt-container-wide: 1800px; // heroes, full-width bands, page chrome
-  --mkt-container-docs: 1500px; // wide structured layouts: docs shell
-  // Home column: holds 1320 on laptops (up to ~1750px viewport), then grows to
-  // 1500 on large monitors so the content fills the width instead of leaving
-  // wide empty margins. Hero card + body sections both read this, so they grow
-  // together and stay aligned.
+  // Old page widths, until the pages that use them move to the shared frame.
+  --mkt-container-wide: 1800px;
+  --mkt-container-docs: 1500px;
   --mkt-container-home: min(1500px, max(1320px, 100vw - 430px));
-  --mkt-container-table: 1280px; // pricing plan table
-  --mkt-container-content: 1040px; // standard content pages (support, etc.)
-  --mkt-container-reading: 760px; // prose / blog reading column
-  --mkt-container-narrow: 600px; // forms, centered copy
-  --mkt-gutter: 48px; // used as: width: min(95%, 100% - var(--mkt-gutter))
-
-  // Section rhythm — vertical space between major sections (drives .divider).
-  --mkt-section: clamp(40px, 5vw, 64px);
+  --mkt-container-table: 1280px;
 }
 
 body {
-  --bg: var(--mat-sys-surface-container-highest);
-
-  // Elements without a Material typography class fall back to the browser
-  // serif without this.
+  --bg: var(--mat-sys-surface-container-low);
+  // Metric-matched fallbacks, so the swap to Plex moves nothing.
   font-family: marketing-font-files.$sans;
-
   background-color: var(--bg);
-  // A soft central wash over the dot grid keeps text readable above it.
-  background-image:
-    radial-gradient(
-      ellipse 82% 135% at 50% 50%,
-      color-mix(in srgb, var(--bg) 80%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 80%, transparent) 40%,
-      transparent 82%
-    ),
-    radial-gradient(circle, var(--mat-sys-outline) 1.3px, transparent 1.3px);
-  background-size:
-    100% 100%,
-    22px 22px;
-  background-position:
-    center center,
-    center center;
-  background-attachment: fixed, fixed;
-
-  &::before,
-  &::after {
-    content: "";
-    position: fixed;
-    left: 0;
-    right: 0;
-    height: 700px;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  &::before {
-    top: 0;
-    background: linear-gradient(to bottom, var(--bg) 0%, transparent 100%);
-  }
-
-  &::after {
-    bottom: 0;
-    background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
-  }
+  color: var(--mat-sys-on-surface);
 }
 
-app-root,
-app-root-scully,
 mkt-root {
   display: flex;
   flex-direction: column;
@@ -147,22 +91,42 @@ img.mkt-fade-in {
   }
 }
 
-mat-card-content {
-  font-family: marketing-font-files.$sans;
-}
-
-body.loaded app-root {
-  display: flex !important;
-}
-
+// Standalone links are medium ink; links in a sentence are brand red so they stand out.
 a {
-  color: var(--mat-sys-primary);
+  color: var(--mat-sys-on-surface);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+p a,
+li a {
+  font-weight: inherit;
+  text-decoration: underline;
+}
+
+// Only prose links go red; list rows, menus and the docs TOC stay ink.
+p a,
+mkt-markdown li a {
+  color: var(--mkt-link);
+}
+
+// Only 400 and 500 load, so bold uses Medium instead of a synthesized bold.
+:root {
+  --gt-panel-title-weight: 500;
+}
+
+strong,
+b,
+th {
   font-weight: 500;
 }
 
+// Page titles: block margins only; ink like every heading.
 .fancy {
-  color: var(--mat-sys-primary);
-  font-style: italic;
   margin: 0.75em 0 0.5em;
   padding-right: 0.1em;
   padding-bottom: 0.05em;
@@ -173,12 +137,8 @@ a {
   // Shared content column; page-shell owns the side margin.
   width: min(100%, var(--mkt-container-content));
   margin-inline: auto;
-  padding: 0 0 80px;
+  padding: 0 0 var(--mkt-section);
   overflow: hidden;
-
-  @media screen and (max-width: vars.$tablet) {
-    padding: 5px 0 60px;
-  }
 
   .content {
     max-width: 600px;
@@ -193,15 +153,11 @@ a {
 
 // Override `width`, not max-width: the base sets width via min().
 .centered-block.wide-content {
-  width: min(100%, var(--mkt-container-table));
+  width: min(100%, var(--mkt-container));
 }
 
 .markdown-container {
   @extend .marketing-body;
-
-  .anchor {
-    scroll-margin-top: 80px;
-  }
 
   h1 {
     @extend .marketing-heading;
@@ -242,17 +198,23 @@ a {
   }
 
   li {
-    margin: 7px 0;
+    margin: var(--gt-space-2) 0;
     line-height: 1.4em;
   }
 
   img {
-    width: 100%;
+    max-width: 100%;
     // Width and height attributes only give the ratio, so space is kept before load.
     height: auto;
-    margin: 20px 0;
-    border-radius: var(--mat-sys-corner-large, 16px);
+    margin: var(--gt-space-5) 0;
+    border-radius: vars.$surface-radius;
     border: 1px solid var(--mat-sys-outline-variant);
+
+    // Screenshots fill the column; small crops (a lone form) keep the width
+    // attribute, which also reserves their space before they load.
+    &:not(.is-natural) {
+      width: 100%;
+    }
 
     // Opt out of the default screenshot frame for decorative/inline images.
     &.no-frame {
@@ -261,42 +223,57 @@ a {
     }
   }
 
+  // Tables as the product's: one bordered box, a tinted 32px header row.
   table {
-    border-collapse: collapse;
-    margin: 1.5rem 0;
     width: 100%;
+    margin: var(--gt-space-5) 0;
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: vars.$surface-radius;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
 
     th,
     td {
-      padding: 8px 16px;
+      padding: var(--gt-space-2) var(--gt-space-4);
       text-align: left;
-      border-bottom: 1px solid var(--mat-sys-outline-variant);
+    }
+
+    td {
+      font: var(--mat-sys-body-medium);
     }
 
     th {
-      font-weight: 600;
-      border-bottom: 2px solid var(--mat-sys-outline-variant);
+      height: vars.$table-header-height;
+      padding-block: 0;
+      background: var(--mat-sys-surface-container-high);
+      border-bottom: 1px solid var(--mat-sys-outline-variant);
+      font: var(--mat-sys-label-medium);
+      color: var(--mat-sys-on-surface-variant);
+    }
+
+    tr + tr td {
+      border-top: 1px solid var(--mat-sys-outline-variant);
     }
   }
 
+  // Inline code: long identifiers and URLs wrap instead of widening the page.
+  :not(pre) > code {
+    overflow-wrap: anywhere;
+  }
+
   code {
-    padding: 2px 6px;
-    border-radius: var(--mat-sys-corner-small, 8px);
+    padding: calc(var(--gt-space-1) / 2) var(--gt-space-2);
+    border-radius: vars.$shape-radius;
     background-color: var(--mat-sys-surface-container-high);
     font-family: var(--mkt-font-mono);
     font-size: 0.88em;
   }
 
+  // Look and tokens come from the product's code theme (_code.scss).
   pre {
     position: relative;
-    margin: 20px 0;
-    padding: 16px 18px;
-    background-color: var(--mat-sys-surface-container);
-    border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: var(--mat-sys-corner-medium, 12px);
-    overflow-x: auto;
-    font-size: 0.85em;
-    line-height: 1.6;
+    margin: var(--gt-space-5) 0;
 
     code {
       padding: 0;
@@ -317,7 +294,7 @@ a {
     width: 30px;
     height: 30px;
     border: 1px solid var(--mat-sys-outline-variant);
-    border-radius: var(--mat-sys-corner-small, 8px);
+    border-radius: vars.$shape-radius;
     background: var(--mat-sys-surface);
     color: var(--mat-sys-on-surface-variant);
     cursor: pointer;
@@ -331,9 +308,9 @@ a {
     font-size: 18px;
     font-feature-settings: "liga";
     font-variation-settings:
-      "FILL" 1,
+      "FILL" 0,
       "wght" 300,
-      "GRAD" 200,
+      "GRAD" 0,
       "opsz" 24;
 
     &:hover,
@@ -352,12 +329,11 @@ a {
 
   // Callout / admonition: a styled blockquote for notes and warnings.
   blockquote {
-    margin: 20px 0;
-    padding: 14px 18px;
-    border-left: 4px solid var(--mat-sys-primary);
-    border-radius: 0 var(--mat-sys-corner-medium, 12px)
-      var(--mat-sys-corner-medium, 12px) 0;
-    background: color-mix(in srgb, var(--mat-sys-primary) 6%, var(--bg));
+    margin: var(--gt-space-5) 0;
+    padding: var(--gt-space-3) var(--gt-space-4);
+    border-left: 2px solid var(--mat-sys-outline);
+    border-radius: 0 vars.$surface-radius vars.$surface-radius 0;
+    background: var(--mat-sys-surface-container-high);
 
     > :first-child {
       margin-top: 0;
@@ -369,10 +345,10 @@ a {
 }
 
 .faq-section {
-  margin-top: 32px;
+  margin-top: var(--gt-space-6);
 
   h2 {
-    margin: 0 0 24px;
+    margin: 0 0 var(--gt-space-5);
   }
 
   mat-expansion-panel {
@@ -388,10 +364,10 @@ a {
   }
 
   .mat-expansion-panel-header {
-    padding-inline: 0 8px;
+    padding-inline: 0 var(--gt-space-2);
 
     &:hover .mat-expansion-panel-header-title {
-      color: var(--mat-sys-primary);
+      text-decoration: underline;
     }
   }
 
@@ -438,57 +414,27 @@ a {
   padding-top: var(--mkt-section);
 }
 
-// Shared CTA row; centered contexts opt in with justify-content: center.
+// Shared CTA row: buttons as wide as the widest; phones stack them full width.
 .cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--mkt-space-3);
-}
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  width: fit-content;
+  gap: var(--gt-space-3);
 
-// The one marketing card primitive: flat, border-only, no drop shadow.
-// Marquee cards (hero, feature switcher, newsletter) override the 16px corner
-// to the extra-large 28px; code blocks use the small corner instead.
-.mkt-surface {
-  background: var(--mat-sys-surface);
-  border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: var(--mat-sys-corner-large, 16px);
-}
-
-// Interactive card: border and __title lift to primary on hover.
-.mkt-card {
-  @extend .mkt-surface;
-  transition: border-color 0.15s ease;
-
-  &:hover {
-    border-color: var(--mat-sys-primary);
+  @media screen and (max-width: vars.$small) {
+    grid-auto-flow: row;
+    width: auto;
   }
-}
-
-.mkt-card__title {
-  transition: color 0.15s ease;
-}
-
-.mkt-card:hover .mkt-card__title {
-  color: var(--mat-sys-primary);
-}
-
-// Divider-row title: lifts to primary when its .mkt-row link is hovered.
-.mkt-row__title {
-  transition: color 0.15s ease;
-}
-
-.mkt-row:hover .mkt-row__title {
-  color: var(--mat-sys-primary);
 }
 
 // Prev/next pager (blog posts, docs pages).
 .mkt-pager {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  margin-top: 56px;
-  padding-top: 28px;
+  gap: var(--gt-space-4);
+  margin-top: var(--mkt-section);
+  padding-top: var(--gt-space-6);
   border-top: 1px solid var(--mat-sys-outline-variant);
 
   @media screen and (max-width: vars.$small) {
@@ -499,7 +445,7 @@ a {
 .mkt-pager__link {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--gt-space-1);
   max-width: 48%;
   text-decoration: none;
 
@@ -509,7 +455,7 @@ a {
   }
 
   &:hover .mkt-pager__title {
-    color: var(--mat-sys-primary);
+    text-decoration: underline;
   }
 
   @media screen and (max-width: vars.$small) {
@@ -517,12 +463,12 @@ a {
   }
 
   .mkt-pager__dir {
-    font-size: 12px;
+    font: var(--mat-sys-body-small);
     color: var(--mat-sys-on-surface-variant);
   }
 
   .mkt-pager__title {
-    font-weight: 600;
+    font-weight: 500;
     color: var(--mat-sys-on-surface);
     transition: color 0.15s ease;
   }

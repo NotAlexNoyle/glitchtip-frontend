@@ -18,10 +18,7 @@ import { ApiRow, PreviewDocComponent } from "../docs/preview-doc.component";
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
-      // These two mirror --mkt-ease / --mkt-duration from
-      // projects/marketing/src/styles.scss. The preview app mirrors the
-      // --mkt-space-* / layout tokens but not the motion pair, so we restate
-      // them here to reproduce the exact reveal feel. KEEP IN SYNC.
+      // Mirrors --mkt-ease and --mkt-duration from marketing styles.scss; keep in sync.
       :host {
         --demo-ease: cubic-bezier(0.22, 1, 0.36, 1);
         --demo-duration: 0.6s;
@@ -127,18 +124,10 @@ import { ApiRow, PreviewDocComponent } from "../docs/preview-doc.component";
           because it sits above the fold.
         </p>
         <div class="bm-stage">
-          <button
-            type="button"
-            class="bm-replay"
-            (click)="replay()"
-          >
+          <button type="button" class="bm-replay" (click)="replay()">
             Replay
           </button>
-          <div
-            mktReveal
-            class="bm-card"
-            [class.bm-card--in]="shown()"
-          >
+          <div mktReveal class="bm-card" [class.bm-card--in]="shown()">
             <p class="bm-card__title">Ship faster, break less</p>
             <p class="bm-card__body">
               A section like this fades and rises the first time it enters the
@@ -195,9 +184,25 @@ export class BrandMotionPreview {
     "Reveal is a pace cue, not a message; copy must read the same whether or not it animated",
   ];
   readonly api: ApiRow[] = [
-    { name: "mktReveal", type: "attribute directive", default: "", description: "Add to a section element to fade + rise it on first scroll-in; no bindings" },
-    { name: "--mkt-ease", type: "cubic-bezier", default: "cubic-bezier(0.22, 1, 0.36, 1)", description: "Shared easing for every reveal, float, and hover" },
-    { name: "--mkt-duration", type: "time", default: "0.6s", description: "Shared reveal length" },
+    {
+      name: "mktReveal",
+      type: "attribute directive",
+      default: "",
+      description:
+        "Add to a section element to fade + rise it on first scroll-in; no bindings",
+    },
+    {
+      name: "--mkt-ease",
+      type: "cubic-bezier",
+      default: "cubic-bezier(0.22, 1, 0.36, 1)",
+      description: "Shared easing for every reveal, float, and hover",
+    },
+    {
+      name: "--mkt-duration",
+      type: "time",
+      default: "0.6s",
+      description: "Shared reveal length",
+    },
   ];
   readonly code = `import { RevealDirective } from "../shared/reveal.directive";
 

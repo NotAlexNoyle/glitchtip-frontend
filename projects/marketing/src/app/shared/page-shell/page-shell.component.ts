@@ -4,12 +4,7 @@ import {
   ViewEncapsulation,
 } from "@angular/core";
 
-/**
- * Card-less page container: content sits directly on the page's dot-grid
- * background in one centered, width-capped column, matching the home page.
- * Pages compose their own inner blocks (`.centered-block`,
- * `mkt-section-header`, `.divider`, markdown, etc.).
- */
+/** Card-less page container: one centered, width-capped column, matching the home page. */
 @Component({
   selector: "mkt-page-shell",
   template: `<div class="page-shell"><ng-content /></div>`,

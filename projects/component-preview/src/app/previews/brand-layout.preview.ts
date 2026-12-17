@@ -17,19 +17,13 @@ interface ResolvedContainer {
   pct: number;
 }
 
-interface ResolvedSpace {
+interface ResolvedRhythm {
   name: string;
   value: string;
-  px: number;
+  usage: string;
 }
 
-/**
- * The marketing layout system: container widths, the single shared gutter
- * formula, the 4px spacing scale, and section rhythm. Values are read live
- * from the mirrored --mkt-* tokens so the reference stays honest. This is the
- * marketing counterpart of the product's Spacing/Layout foundations page; the
- * deliberate differences are a wider canvas and a larger vertical rhythm.
- */
+/** The marketing page frame, padding and section rhythm, read live from the mirrored --mkt-* tokens. */
 @Component({
   selector: "preview-brand-layout",
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,9 +46,10 @@ interface ResolvedSpace {
         min-width: 0;
       }
       .bl-cont-bar {
+        display: block;
         height: 20px;
         border-radius: 3px;
-        background-color: var(--mkt-accent-blue);
+        background-color: var(--mat-sys-primary);
         opacity: 0.85;
       }
       .bl-cont-meta {
@@ -79,14 +74,17 @@ interface ResolvedSpace {
         border: 1px dashed var(--mat-sys-outline-variant);
         border-radius: 6px;
         padding: var(--gt-space-3) 0;
-        background-color: var(--mat-sys-surface-container-lowest, var(--mat-sys-background));
+        background-color: var(
+          --mat-sys-surface-container-lowest,
+          var(--mat-sys-background)
+        );
       }
       .bl-gutter-col {
-        width: min(95%, 100% - var(--mkt-gutter));
+        width: min(100% - 2 * var(--mkt-pad), var(--mkt-container));
         margin-inline: auto;
         height: 44px;
         border-radius: 4px;
-        background-color: var(--mkt-accent-blue);
+        background-color: var(--mat-sys-primary);
         opacity: 0.85;
         display: flex;
         align-items: center;
@@ -94,28 +92,6 @@ interface ResolvedSpace {
         color: #fff;
         font-family: var(--gt-font-mono, monospace);
         font-size: 0.72rem;
-      }
-
-      .bl-space-row {
-        display: flex;
-        align-items: center;
-        gap: var(--gt-space-4);
-        margin-bottom: 10px;
-      }
-      .bl-space-name {
-        font-family: var(--gt-font-mono, monospace);
-        font-size: 0.78rem;
-        min-width: 130px;
-      }
-      .bl-space-bar {
-        height: 16px;
-        border-radius: 2px;
-        background-color: var(--mkt-accent-blue);
-        opacity: 0.85;
-      }
-      .bl-space-value {
-        font-size: 0.75rem;
-        color: var(--mat-sys-on-surface-variant);
       }
 
       .bl-rhythm {
@@ -173,7 +149,11 @@ interface ResolvedSpace {
         width: 96px;
         background-image: url("/static/assets/patterns/side-pattern.webp");
         background-size: 140px auto;
-        -webkit-mask-image: linear-gradient(to right, #000 20%, transparent 100%);
+        -webkit-mask-image: linear-gradient(
+          to right,
+          #000 20%,
+          transparent 100%
+        );
         mask-image: linear-gradient(to right, #000 20%, transparent 100%);
         opacity: 0.6;
       }
@@ -196,19 +176,19 @@ interface ResolvedSpace {
     <header class="preview-page-header">
       <h1 class="preview-page-title">Layout</h1>
       <p class="preview-lead">
-        How marketing pages size and space themselves: five container widths,
-        one shared gutter, a 4px spacing scale, and a section rhythm. Every
-        band picks one width and inherits the same edge, so pages line up down
-        the whole site. This mirrors the product's spacing foundations on a
-        deliberately wider canvas with a larger vertical rhythm.
+        How marketing pages size and space themselves: one page frame with two
+        narrower columns inside it, one page padding, the product's spacing
+        scale, and a section rhythm. Header, footer, bands and page shells all
+        sit on the frame, so their edges line up down the whole site.
       </p>
     </header>
 
     <div class="preview-section">
       <div class="preview-section__title">Container widths</div>
       <p class="preview-section__note">
-        Every page and band picks exactly one of these max-widths
-        (<code>--mkt-container-*</code>). Bars are scaled to the widest.
+        The frame (<code>--mkt-container</code>) holds header, footer, bands and
+        page shells; content and reading columns centre inside it. Bars are
+        scaled to the frame.
       </p>
       @for (c of containers(); track c.name) {
         <div>
@@ -227,15 +207,14 @@ interface ResolvedSpace {
     </div>
 
     <div class="preview-section">
-      <div class="preview-section__title">The shared gutter</div>
+      <div class="preview-section__title">The page padding</div>
       <p class="preview-section__note">
-        Whichever width a band picks, it centers with one formula:
-        <code>width: min(95%, 100% - var(--mkt-gutter)); margin-inline: auto</code>.
-        The gutter is <code>--mkt-gutter</code> (48px), split symmetrically. On
-        narrow viewports the <code>95%</code> arm wins (a percentage gutter);
-        on wide ones the fixed <code>48px</code> arm caps it. Because every band
-        shares this rule, their left and right edges align down the page
-        regardless of which max-width each one uses.
+        Every frame centres with the <code>container()</code> mixin:
+        <code
+          >width: min(100% - 2 * var(--mkt-pad), max); margin-inline: auto</code
+        >. <code>--mkt-pad</code> is the page on each side: 24px on phones,
+        growing with the viewport to 48px. Breakpoints are the product's
+        <code>$small</code>, <code>$medium</code> and <code>$large</code> only.
       </p>
       <div class="bl-gutter">
         <div class="bl-gutter-col">content column</div>
@@ -245,30 +224,19 @@ interface ResolvedSpace {
     <div class="preview-section">
       <div class="preview-section__title">Spacing scale</div>
       <p class="preview-section__note">
-        4px base grid, exposed as <code>--mkt-space-1</code> through
-        <code>--mkt-space-9</code>. Use these for gaps and padding instead of
-        ad-hoc pixels so rhythm stays on one grid. Note the base step is 4px,
-        half the product's 8px grid, giving marketing finer control at small
-        sizes while the large steps stay generous.
+        Marketing uses the product scale as is:
+        <code>--gt-space-1</code> through
+        <code>--gt-space-7</code> (Foundations, Layout). The only marketing
+        additions are the section tokens below.
       </p>
-      @for (s of spaces(); track s.name) {
-        <div class="bl-space-row">
-          <span class="bl-space-name">{{ s.name }}</span>
-          <span class="bl-space-bar" [style.width.px]="s.px"></span>
-          <span class="bl-space-value">{{ s.value }}</span>
-        </div>
-      }
     </div>
 
     <div class="preview-section">
       <div class="preview-section__title">Section rhythm</div>
       <p class="preview-section__note">
-        Vertical space between major sections is a fluid clamp, not a fixed
-        value, so bands breathe more on wide screens and tighten on phones. It
-        drives band padding and the <code>.divider</code> spacing, so vertical
-        rhythm is never re-invented per page. One token, one rhythm: pages that
-        need tighter spacing don't get a smaller token, they get fewer
-        sections.
+        Vertical space between sections is a fluid clamp, so bands breathe more
+        on wide screens and tighten on phones. Three tokens cover every page:
+        between sections, between full bands, and above a page's first heading.
       </p>
       <table class="bl-token-table">
         <thead>
@@ -279,11 +247,17 @@ interface ResolvedSpace {
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><code>--mkt-section</code></td>
-            <td><code>{{ section() }}</code></td>
-            <td>Band padding, gap between major sections, .divider spacing</td>
-          </tr>
+          @for (t of rhythm(); track t.name) {
+            <tr>
+              <td
+                ><code>{{ t.name }}</code></td
+              >
+              <td
+                ><code>{{ t.value }}</code></td
+              >
+              <td>{{ t.usage }}</td>
+            </tr>
+          }
         </tbody>
       </table>
       <div class="bl-rhythm" style="margin-top: var(--gt-space-4)">
@@ -302,8 +276,7 @@ interface ResolvedSpace {
         the band math: each band's width tracks the free margin beside the
         centred column (capped at 330px), fades inward along an organic edge,
         and disappears below the small breakpoint. Pages pair it with
-        <code>side-pattern-host</code> on the :host to clip horizontal
-        overflow.
+        <code>side-pattern-host</code> on the :host to clip horizontal overflow.
       </p>
       <div class="bl-sidepattern-demo">
         <div class="bl-sidepattern-band"></div>
@@ -318,29 +291,37 @@ export class BrandLayoutPreview {
   private readonly themeStore = inject(ThemeStore);
 
   readonly containers = signal<ResolvedContainer[]>([]);
-  readonly spaces = signal<ResolvedSpace[]>([]);
-  readonly section = signal<string>("");
+  readonly rhythm = signal<ResolvedRhythm[]>([]);
 
   private readonly containerDefs = [
-    { name: "--mkt-container-wide", usage: "Heroes, full-width bands, page chrome" },
-    { name: "--mkt-container-docs", usage: "The docs shell (sidebar + content)" },
-    { name: "--mkt-container-home", usage: "Home body column + hero card (1320, grows to 1500 on large screens)" },
-    { name: "--mkt-container-table", usage: "The pricing plan table" },
-    { name: "--mkt-container-content", usage: "Standard content pages (support, etc.)" },
+    {
+      name: "--mkt-container",
+      usage: "The page frame: header, footer, bands, home, pricing, docs",
+    },
+    {
+      name: "--mkt-container-content",
+      usage: "Standard content pages (support, etc.)",
+    },
     { name: "--mkt-container-reading", usage: "Prose / blog reading column" },
-    { name: "--mkt-container-narrow", usage: "Forms, centered copy" },
   ];
 
-  private readonly spaceNames = [
-    "--mkt-space-1",
-    "--mkt-space-2",
-    "--mkt-space-3",
-    "--mkt-space-4",
-    "--mkt-space-5",
-    "--mkt-space-6",
-    "--mkt-space-7",
-    "--mkt-space-8",
-    "--mkt-space-9",
+  private readonly rhythmDefs = [
+    {
+      name: "--mkt-section",
+      usage: "Between sections inside a band, .divider, page bottoms",
+    },
+    {
+      name: "--mkt-section-lg",
+      usage: "Padding of full-width bands (hero copy, newsletter, banners)",
+    },
+    {
+      name: "--mkt-page-top",
+      usage: "Above a page's first heading (page shell, docs)",
+    },
+    {
+      name: "--mkt-tap",
+      usage: "Minimum touch target for icon buttons on phones",
+    },
   ];
 
   constructor() {
@@ -363,14 +344,12 @@ export class BrandLayoutPreview {
         })),
       );
 
-      this.spaces.set(
-        this.spaceNames.map((name) => {
-          const value = resolveCssVar(name, el);
-          return { name, value, px: parseFloat(value) || 0 };
-        }),
+      this.rhythm.set(
+        this.rhythmDefs.map((t) => ({
+          ...t,
+          value: resolveCssVar(t.name, el),
+        })),
       );
-
-      this.section.set(resolveCssVar("--mkt-section", el));
     });
   }
 }
