@@ -1,6 +1,10 @@
 <mkt-page-shell>
-  <div class="centered-block markdown-container mat-typography">
-    <h1>Connect your {{ title }} project to GlitchTip</h1>
-    <mkt-markdown [src]="slug"></mkt-markdown>
-  </div>
+  @if (notFound) {
+    <mkt-not-found back="/sdkdocs" backLabel="All SDKs" />
+  } @else {
+    <div class="centered-block markdown-container mat-typography">
+      <h1>Connect your {{ title }} project to GlitchTip</h1>
+      <mkt-markdown [src]="slug"></mkt-markdown>
+    </div>
+  }
 </mkt-page-shell>

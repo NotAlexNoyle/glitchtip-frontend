@@ -65,4 +65,13 @@ export const routes: Routes = [
     loadChildren: () => import("./sdkdocs/routes"),
     title: "Sentry SDK Documentation",
   },
+  {
+    path: "**",
+    loadComponent: () =>
+      import("./shared/not-found/not-found.component").then(
+        (m) => m.NotFoundPageComponent,
+      ),
+    title: "Page not found",
+    data: { seo: { robots: "noindex" } },
+  },
 ];

@@ -1,26 +1,38 @@
+@use "@angular/material" as mat;
 @use "../../../src/assets/styles/variables" as vars;
+@use "./styles/layout" as *;
+@use "../../../src/assets/styles/controls" as controls;
+@use "./styles/touch" as touch;
 
-$narrow-desktop: vars.$medium;
+// Marketing exception: a taller bar than the app's.
+$bar-height: 64px;
 
 .mat-toolbar {
   position: sticky;
   top: 0;
   left: 0;
   right: 0;
-  background-color: var(--mat-sys-surface-container-highest);
+  // The page grey, slightly see-through so content fades under it.
+  background-color: color-mix(
+    in srgb,
+    var(--mat-sys-surface-container-low) 85%,
+    transparent
+  );
+  backdrop-filter: blur(8px);
   z-index: 10;
-  font-size: 16px;
-  min-height: 64px;
+  font: var(--mat-sys-label-large);
+  height: $bar-height;
+  min-height: $bar-height;
+  padding-inline: 0;
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 
   .toolbar-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: min(95%, 100% - var(--mkt-gutter));
-    max-width: var(--mkt-container-wide);
-    margin: 0 auto;
-    padding: 8px 24px;
+    // The page frame, so the logo and buttons line up with content.
+    @include container;
+    padding-block: var(--gt-space-2);
   }
 
   .logo-link {
@@ -33,7 +45,7 @@ $narrow-desktop: vars.$medium;
     width: 140px;
     height: auto;
 
-    @media screen and (max-width: vars.$tablet) {
+    @media screen and (max-width: vars.$small) {
       width: 100px;
     }
   }
@@ -41,30 +53,23 @@ $narrow-desktop: vars.$medium;
   .nav-center {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: var(--gt-space-4);
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-
-    @media screen and (max-width: $narrow-desktop) {
-      position: static;
-      transform: none;
-      margin-left: auto;
-      margin-right: 15px;
-    }
   }
 
   .nav-divider {
     width: 1px;
     height: 24px;
     background-color: var(--mat-sys-outline-variant);
-    margin: 0 8px;
+    margin: 0 var(--gt-space-2);
     flex-shrink: 0;
   }
 
   .nav-center,
   .nav-divider {
-    @media screen and (max-width: vars.$tablet) {
+    @media screen and (max-width: vars.$medium) {
       display: none;
     }
   }
@@ -72,27 +77,35 @@ $narrow-desktop: vars.$medium;
   .nav-right {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: var(--gt-space-4);
 
-    @media screen and (max-width: vars.$tablet) {
+    @media screen and (max-width: vars.$medium) {
       display: none;
     }
   }
 
-  a:not([mat-flat-button]) {
-    color: var(--mat-sys-on-surface);
+  // Bar and footer links are controls: label-large, as the product's nav.
+  .nav-center a {
+    font: var(--mat-sys-label-large);
+    color: var(--mat-sys-on-surface-variant);
     text-decoration: none;
 
     &:hover {
-      opacity: 0.8;
+      color: var(--mat-sys-on-surface);
     }
   }
 
   .mobile-menu-btn {
     display: none;
     margin-left: auto;
+    // A full touch target; the product's dense icon buttons are 24px.
+    @include mat.icon-button-overrides(
+      (
+        state-layer-size: var(--mkt-tap),
+      )
+    );
 
-    @media screen and (max-width: vars.$tablet) {
+    @media screen and (max-width: vars.$medium) {
       display: inline-flex;
     }
   }
@@ -106,23 +119,22 @@ $narrow-desktop: vars.$medium;
 
 .mobile-menu-card {
   position: fixed;
-  top: 70px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
-  max-width: 400px;
+  top: calc(#{$bar-height} + 6px);
+  // Under the menu button, on the frame's right edge; full frame on phones.
+  right: var(--mkt-pad);
+  width: min(100% - 2 * var(--mkt-pad), 400px);
   z-index: 11;
   background-color: var(--mat-sys-surface-container);
   border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: var(--mat-sys-corner-large);
-  padding: 8px 0;
+  border-radius: vars.$shape-radius;
+  padding: var(--gt-space-2) 0;
   box-shadow: var(--mat-sys-shadow-3);
 
   > a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 20px;
+    padding: var(--gt-space-3) var(--gt-space-5);
     color: var(--mat-sys-on-surface);
     text-decoration: none;
     font: var(--mat-sys-body-large);
@@ -141,10 +153,10 @@ $narrow-desktop: vars.$medium;
 
   .mobile-menu-actions {
     display: flex;
-    gap: 12px;
-    padding: 12px 20px;
+    gap: var(--gt-space-3);
+    padding: var(--gt-space-3) var(--gt-space-5);
     border-top: 1px solid var(--mat-sys-outline-variant);
-    margin-top: 8px;
+    margin-top: var(--gt-space-2);
   }
 }
 
@@ -152,9 +164,8 @@ footer {
   width: 100%;
   border-top: 1px solid var(--mat-sys-outline-variant);
   margin-top: auto;
-  padding: 40px 0;
-  background-color: var(--mat-sys-surface-container-highest);
-  font: var(--mat-sys-body-large);
+  padding: var(--mkt-section) 0;
+  font: var(--mat-sys-body-medium);
   color: var(--mat-sys-on-surface-variant);
 
   a {
@@ -167,16 +178,14 @@ footer {
   }
 
   .footer-content {
-    width: min(95%, 100% - var(--mkt-gutter));
-    max-width: var(--mkt-container-wide);
-    margin: 0 auto;
+    @include container;
   }
 
   .footer-top {
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
+    gap: var(--gt-space-4);
+    margin-bottom: var(--gt-space-5);
 
     @media screen and (max-width: vars.$small) {
       flex-direction: column;
@@ -196,7 +205,7 @@ footer {
 
   .legal {
     display: flex;
-    gap: 16px;
+    gap: var(--gt-space-4);
 
     @media screen and (max-width: vars.$small) {
       justify-content: center;
@@ -206,7 +215,7 @@ footer {
   .footer-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: var(--gt-space-5);
 
     @media screen and (max-width: vars.$small) {
       justify-content: center;
@@ -215,13 +224,13 @@ footer {
     a {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--gt-space-2);
+      font: var(--mat-sys-label-large);
+      @include touch.target;
     }
 
     mat-icon {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
+      @include controls.icon-size(18px);
     }
   }
 }
@@ -229,7 +238,7 @@ footer {
 .u-visible-mobile {
   display: none;
 
-  @media screen and (max-width: $narrow-desktop) {
+  @media screen and (max-width: vars.$medium) {
     display: inline;
   }
 }
@@ -237,7 +246,7 @@ footer {
 .u-hidden-mobile {
   display: inline;
 
-  @media screen and (max-width: $narrow-desktop) {
+  @media screen and (max-width: vars.$medium) {
     display: none;
   }
 }
