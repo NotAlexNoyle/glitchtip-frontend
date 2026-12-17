@@ -1,25 +1,33 @@
+@use "../../../../../../src/assets/styles/variables" as vars;
+@use "../../../../../../src/assets/styles/controls" as controls;
+
+$icon: 28px;
+// Wrapped rows line up with the text: the icon plus the row gap.
+$indent: calc(#{$icon} + var(--gt-space-4));
+
+:host {
+  display: block;
+}
+
 .addon-card {
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 20px 24px;
-  margin-top: 16px;
-  gap: 16px;
+  padding: var(--gt-space-4) var(--gt-space-5);
+  gap: var(--gt-space-4);
 }
 
 .addon-icon {
-  font-size: 40px;
-  width: 40px;
-  height: 40px;
+  @include controls.icon-size($icon);
   flex-shrink: 0;
-  color: var(--mat-sys-primary);
+  color: var(--mat-sys-on-surface-variant);
 }
 
 .addon-text {
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 4px;
+  gap: var(--gt-space-1);
 }
 
 .addon-subtitle {
@@ -31,9 +39,17 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 599px) {
+// Phones: the button drops under the text, lined up with it.
+@media screen and (max-width: vars.$small) {
   .addon-card {
-    flex-direction: column;
-    text-align: center;
+    flex-wrap: wrap;
+  }
+
+  .addon-text {
+    flex-basis: calc(100% - #{$indent});
+  }
+
+  .addon-button {
+    margin-left: $indent;
   }
 }

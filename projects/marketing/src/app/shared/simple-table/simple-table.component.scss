@@ -1,14 +1,14 @@
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 16px 0;
+  margin: var(--gt-space-4) 0;
   font: var(--mat-sys-body-large);
   letter-spacing: normal;
 }
 
 th,
 td {
-  padding: 14px 20px;
+  padding: var(--gt-space-3) var(--gt-space-5);
   text-align: left;
   border: 1px solid var(--mat-sys-outline-variant);
 }

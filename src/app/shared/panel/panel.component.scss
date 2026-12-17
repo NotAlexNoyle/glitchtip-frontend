@@ -2,7 +2,9 @@
 @use "variables" as vars;
 
 :host {
-  display: block;
+  // A growing body keeps footers of side-by-side panels on one line.
+  display: flex;
+  flex-direction: column;
   // Panel content queries the panel's width; gt-bar is for header controls.
   container: gt-panel gt-bar / inline-size;
   border: 1px solid var(--mat-sys-outline-variant);
@@ -43,7 +45,8 @@
   min-width: 0;
   font: var(--mat-sys-title-small);
   letter-spacing: var(--mat-sys-title-small-tracking);
-  font-weight: 600;
+  // Marketing loads no 600 face; it sets this to 500.
+  font-weight: var(--gt-panel-title-weight, 600);
   color: var(--mat-sys-on-surface);
 }
 
@@ -106,6 +109,7 @@
 }
 
 .gt-panel__body {
+  flex: 1;
   padding: var(--gt-panel-padding, var(--gt-space-4, 16px));
 
   &--flush {
