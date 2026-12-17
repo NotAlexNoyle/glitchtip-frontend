@@ -21,7 +21,7 @@ Contact for any privacy question or request: [support@glitchtip.com](mailto:supp
 
 ## Data in your error events belongs to our customers
 
-Customers of Hosted GlitchTip send us error events, logs, and performance data from their own applications. That data can contain personal data about the people who use those applications. For that data, the customer is the controller and we only process it on their behalf, under our [Data Processing Agreement](/legal/data-processing-agreement). This policy does not cover it.
+Customers of Hosted GlitchTip send us error events, logs, and performance data from their own applications. That data can contain personal data about the people who use those applications. For that data, the customer is the controller and we only process it on their behalf, under our [Data Processing Agreement](/legal/data-processing-agreement/). This policy does not cover it.
 
 If you use an application that reports to GlitchTip and want to access or delete data about you, please contact the company that runs that application. We cannot tell who you are within a customer’s data, and we act only on that customer’s instructions.
 
@@ -59,7 +59,7 @@ We do not sell personal data, use it for advertising, or make decisions about yo
 
 We share personal data only with service providers that help us, and only as needed for that purpose:
 
-- **Hosted GlitchTip**: our hosting, DNS/CDN, email, payment, and customer-support (Chatwoot) providers. The current list, and the region each one serves, is published on our [Architecture & Security page](/documentation/hosted-architecture#core-infrastructure-third-party-processors).
+- **Hosted GlitchTip**: our hosting, DNS/CDN, email, payment, and customer-support (Chatwoot) providers. The current list, and the region each one serves, is published on our [Architecture & Security page](/documentation/hosted-architecture/#core-infrastructure-third-party-processors).
 - **glitchtip.com website**: Plausible (analytics) and Mailchimp (newsletter).
 
 We may also disclose personal data when the law requires it, or when we believe in good faith that it is necessary to protect the rights, property, or safety of Burke Software, our users, or the public.
@@ -75,7 +75,7 @@ Where personal data is transferred out of the EEA, UK, or Switzerland to a count
 ## How long we keep it
 
 - **Account data**: until you delete your account.
-- **Error events, logs, and other monitoring data in your organizations**: this belongs to the organization, not to you personally (see above). How long it is kept is described in our [Data Processing Agreement](/legal/data-processing-agreement).
+- **Error events, logs, and other monitoring data in your organizations**: this belongs to the organization, not to you personally (see above). How long it is kept is described in our [Data Processing Agreement](/legal/data-processing-agreement/).
 - **Our own service logs and error reports** (which can include IP addresses and request details): 90 days.
 - **Email**: our email provider keeps copies of messages and delivery logs for a few days.
 - **Support conversations**: deleted 60 days after the conversation’s last activity, along with contact details that are no longer attached to any conversation.

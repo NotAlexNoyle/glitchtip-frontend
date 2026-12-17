@@ -28,7 +28,7 @@ Sentry.init({
 
 Set `tracesSampleRate` to a value between `0.0` and `1.0`. Use a lower rate in production to reduce overhead and data volume.
 
-See your platform's [SDK documentation](/sdkdocs) for framework-specific tracing setup.
+See your platform's [SDK documentation](/sdkdocs/) for framework-specific tracing setup.
 
 ## Viewing Performance Data
 
@@ -38,11 +38,11 @@ Click a transaction group to see its span breakdown — which child operations (
 
 ## Cold Storage
 
-When [DuckDB cold storage](/documentation/install#cold-storage) is enabled, transaction and span data is archived to Parquet files. This enables advanced queries like span grouping across transactions and N+1 query detection.
+When [DuckDB cold storage](/documentation/install/#cold-storage) is enabled, transaction and span data is archived to Parquet files. This enables advanced queries like span grouping across transactions and N+1 query detection.
 
 ## AI-Assisted Analysis
 
-With the [MCP server](/documentation/mcp) enabled, AI assistants can query your performance data to:
+With the [MCP server](/documentation/mcp/) enabled, AI assistants can query your performance data to:
 
 - Find slow endpoints and database queries
 - Detect N+1 query patterns

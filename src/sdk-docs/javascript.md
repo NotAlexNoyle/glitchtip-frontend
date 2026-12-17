@@ -24,7 +24,7 @@ myUndefinedFunction();
 
 ## Source Maps
 
-Upload source maps for readable stack traces in production. Use the [GlitchTip CLI](/documentation/cli):
+Upload source maps for readable stack traces in production. Use the [GlitchTip CLI](/documentation/cli/):
 
 ```bash
 glitchtip-cli sourcemaps inject ./dist
@@ -33,5 +33,5 @@ glitchtip-cli sourcemaps upload ./dist --org my-org --project my-project
 
 ## Tips
 
-- Set `tracesSampleRate` to a low value in production to save disk space. Most teams find 1–10% sufficient for useful [performance data](/documentation/performance).
+- Set `tracesSampleRate` to a low value in production to save disk space. Most teams find 1–10% sufficient for useful [performance data](/documentation/performance/).
 - Use `release` and `environment` options to track which deployments introduce errors.

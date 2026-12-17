@@ -10,7 +10,7 @@ GlitchTip 5.1 implements strict CSP settings. "unsafe-inline" is removed from ou
 
 ## Hardening Database Roles
 
-We now offer Helm chart support and documentation for setting less privileged database user roles. Interested users should review our [install documentation](https://glitchtip.com/documentation/install#configuration) for details.
+We now offer Helm chart support and documentation for setting less privileged database user roles. Interested users should review our [install documentation](https://glitchtip.com/documentation/install/#configuration) for details.
 
 ## Other Improvements
 

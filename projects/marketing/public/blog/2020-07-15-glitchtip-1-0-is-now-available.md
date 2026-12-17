@@ -58,7 +58,7 @@ GlitchTip is an open source reimplementation of Sentry’s proprietary backend s
 
 Looking for a open source, hosted, and affordable error tracking platform? Sign up for [Hosted GlitchTip](app.glitchtip.com) by Burke Software. Paid plans start at \$15/month, but you can give it a try with 1000 events/month for free. Your support allows us to develop the only 100% free and open source error monitoring platform that's compatible with the Sentry SDK. Our hosted platform is the same exact Docker image you get with self-hosting and we are committed to never creating proprietary bits or restricting how you can use GlitchTip.
 
-Would you prefer to run GlitchTip on your own? Read our [installation guide](https://glitchtip.com/documentation/install) to learn more.
+Would you prefer to run GlitchTip on your own? Read our [installation guide](https://glitchtip.com/documentation/install/) to learn more.
 
 ## What’s next?
 

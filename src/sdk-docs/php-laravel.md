@@ -25,5 +25,5 @@ Route::get('/debug-glitchtip', function () {
 
 ## Tips
 
-- Keep `SENTRY_TRACES_SAMPLE_RATE` low in production. Each HTTP request is a transaction — even 1% gives useful [performance data](/documentation/performance) without excessive storage.
+- Keep `SENTRY_TRACES_SAMPLE_RATE` low in production. Each HTTP request is a transaction — even 1% gives useful [performance data](/documentation/performance/) without excessive storage.
 - Additional configuration is in `config/sentry.php`.

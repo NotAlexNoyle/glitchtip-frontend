@@ -27,4 +27,4 @@ division_by_zero = 1 / 0
 
 - Set `traces_sample_rate` to a low value in production to save disk space. Most teams find 1–10% sufficient.
 - Use the `release` and `environment` options to track which deployments introduce errors.
-- Upload source maps or debug symbols with the [GlitchTip CLI](/documentation/cli) for readable stack traces.
+- Upload source maps or debug symbols with the [GlitchTip CLI](/documentation/cli/) for readable stack traces.

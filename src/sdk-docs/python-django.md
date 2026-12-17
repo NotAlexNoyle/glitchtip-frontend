@@ -34,7 +34,7 @@ urlpatterns = [
 
 ## Tips
 
-- Set `traces_sample_rate` to a low value in production. Django transactions cover each HTTP request — even 1% gives you useful [performance data](/documentation/performance) without excessive storage.
+- Set `traces_sample_rate` to a low value in production. Django transactions cover each HTTP request — even 1% gives you useful [performance data](/documentation/performance/) without excessive storage.
 - The SDK automatically adds breadcrumbs for database queries, template rendering, and middleware.
 - Use `release` and `environment` options to track which deployments introduce errors.
 
