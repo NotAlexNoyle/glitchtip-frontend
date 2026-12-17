@@ -1,6 +1,10 @@
 <div class="doc-page">
   <article class="doc-page__body markdown-container mat-typography">
-    <markdown [src]="src()" (ready)="onMarkdownReady()"></markdown>
+    <mkt-markdown
+      [src]="src()"
+      [renderer]="renderer"
+      (ready)="onMarkdownReady()"
+    ></mkt-markdown>
 
     <nav class="mkt-pager" aria-label="Documentation pages">
       @if (prevDoc(); as prev) {

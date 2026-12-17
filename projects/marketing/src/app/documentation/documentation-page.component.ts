@@ -11,7 +11,8 @@ import {
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { isPlatformBrowser } from "@angular/common";
 import { ActivatedRoute, RouterLink } from "@angular/router";
-import { MarkdownComponent, MarkdownService } from "ngx-markdown";
+import { RendererObject } from "marked";
+import { MarkdownComponent } from "../shared/markdown/markdown.component";
 import { SeoService } from "../shared/seo.service";
 import { HighlightService } from "../shared/highlight.service";
 import { addCodeCopyButtons } from "../shared/code-copy";
@@ -64,7 +65,6 @@ interface DocRef {
 })
 export class DocumentationPageComponent implements OnInit {
   private route = inject(ActivatedRoute);
-  private markdownService = inject(MarkdownService);
   private seo = inject(SeoService);
   private highlight = inject(HighlightService);
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -78,15 +78,9 @@ export class DocumentationPageComponent implements OnInit {
   protected readonly nextDoc = signal<DocRef | null>(null);
   protected readonly pageSlug = signal("");
 
-  /** Current page's heading anchors, in document order (refreshed per slug). */
-  private headings: HTMLElement[] = [];
-  private scrollListenerBound = false;
-
-  ngOnInit(): void {
-    // Add stable anchor ids + self-links to every heading (used by the TOC and
-    // for #fragment deep links). References currentSlug so it stays correct as
-    // the reader navigates between docs (the component is reused across slugs).
-    this.markdownService.renderer.heading = ({ text, depth }) => {
+  // Anchor ids and self-links on every heading, for the TOC and #fragment links.
+  protected readonly renderer: RendererObject = {
+    heading: ({ text, depth }) => {
       const id = this.slugify(text);
       return (
         `<h${depth} class="anchor">` +
@@ -96,8 +90,14 @@ export class DocumentationPageComponent implements OnInit {
         depth +
         ">"
       );
-    };
+    },
+  };
 
+  /** Current page's heading anchors, in document order (refreshed per slug). */
+  private headings: HTMLElement[] = [];
+  private scrollListenerBound = false;
+
+  ngOnInit(): void {
     // Re-render on slug changes (sidebar navigation reuses this component, so a
     // one-shot snapshot read in ngOnInit would leave the content stale).
     this.route.paramMap
@@ -235,7 +235,6 @@ export class DocumentationPageComponent implements OnInit {
     }
     this.activeId.set(active.id);
   }
-
 
   private slugify(text: string): string {
     return text
