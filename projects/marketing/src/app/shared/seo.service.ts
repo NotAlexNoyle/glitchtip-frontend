@@ -15,6 +15,8 @@ export interface PageSeo {
   image?: string;
   type?: "website" | "article";
   publishedTime?: string;
+  // For example "noindex" on pages search engines should skip.
+  robots?: string;
 }
 
 @Injectable({ providedIn: "root" })
@@ -50,6 +52,12 @@ export class SeoService {
       this.upsert("property", "article:published_time", seo.publishedTime);
     } else {
       this.meta.removeTag('property="article:published_time"');
+    }
+
+    if (seo.robots) {
+      this.upsert("name", "robots", seo.robots);
+    } else {
+      this.meta.removeTag('name="robots"');
     }
 
     this.setCanonical(url);
