@@ -128,6 +128,25 @@ mkt-root {
   min-height: 100vh;
 }
 
+// Lazy images fade in as they arrive; see shared/lazy-image-fade.ts.
+img.mkt-fade-in {
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+
+  &.is-loaded {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  // Lazy images aren't loaded for print, so never leave them hidden there.
+  @media print {
+    opacity: 1;
+  }
+}
+
 mat-card-content {
   font-family: marketing-font-files.$sans;
 }
