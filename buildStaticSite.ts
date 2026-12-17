@@ -119,6 +119,8 @@ function generateRoutesIndexAndRSS(): void {
   const legalRoutes = generateRoutesFromDirectory(legalDir, "/legal");
   const sdkRoutes = generateRoutesFromDirectory(sdkDir, "/sdkdocs");
   routes.push(...documentationRoutes, ...legalRoutes, ...sdkRoutes);
+  // The catch-all not-found page, copied to 404.html for GitLab Pages.
+  routes.push("/404");
 
   // Write the routes.txt file
   fs.writeFileSync(routesFile, routes.join("\n"), "utf-8");

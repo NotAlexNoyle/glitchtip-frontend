@@ -7,9 +7,10 @@ import {
 import { PageShellComponent } from "../shared/page-shell/page-shell.component";
 import { ActivatedRoute } from "@angular/router";
 import { MarkdownComponent } from "../shared/markdown/markdown.component";
+import { NotFoundComponent } from "../shared/not-found/not-found.component";
 
 @Component({
-  imports: [PageShellComponent, MarkdownComponent],
+  imports: [PageShellComponent, MarkdownComponent, NotFoundComponent],
   templateUrl: "./legal.component.html",
   preserveWhitespaces: true,
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -21,6 +22,7 @@ export class LegalComponent {
   slug: string | null = null;
 
   ngOnInit(): void {
-    this.slug = `/legal/${this.route.snapshot.params.slug}.md`;
+    const { params, data } = this.route.snapshot;
+    if (!data["seo"]?.notFound) this.slug = `/legal/${params.slug}.md`;
   }
 }

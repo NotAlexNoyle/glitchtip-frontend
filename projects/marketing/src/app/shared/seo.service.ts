@@ -33,9 +33,18 @@ export interface PageSeo {
   breadcrumb?: string;
   // For example "noindex" on pages search engines should skip.
   robots?: string;
+  // The slug names no page; the view shows mkt-not-found.
+  notFound?: boolean;
   // schema.org entities for the page; breadcrumbs are added for nested pages.
   schema?: Record<string, unknown>[];
 }
+
+// Every not-found view: titled, and kept out of search results.
+export const NOT_FOUND_SEO: PageSeo = {
+  title: "Page not found",
+  robots: "noindex",
+  notFound: true,
+};
 
 // Section names for breadcrumbs, keyed by first path segment.
 const SECTIONS: Record<string, string> = {

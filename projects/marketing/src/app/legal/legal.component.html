@@ -1,5 +1,9 @@
 <mkt-page-shell>
-  <div class="centered-block markdown-container mat-typography">
-    <mkt-markdown [src]="slug"></mkt-markdown>
-  </div>
+  @if (slug) {
+    <div class="centered-block markdown-container mat-typography">
+      <mkt-markdown [src]="slug"></mkt-markdown>
+    </div>
+  } @else {
+    <mkt-not-found />
+  }
 </mkt-page-shell>

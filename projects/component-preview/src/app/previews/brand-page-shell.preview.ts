@@ -89,7 +89,13 @@ export class BrandPageShellPreview {
   readonly anatomy = `mkt-page-shell            (width min(95%, 100% - 48px), max 1800px, centered)
   └─ page content         (section-header, dividers, markdown, blocks)`;
   readonly api: ApiRow[] = [
-    { name: "(none)", type: "", default: "", description: "No inputs. The shell is configured entirely by the content projected into it." },
+    {
+      name: "(none)",
+      type: "",
+      default: "",
+      description:
+        "No inputs. The shell is configured entirely by the content projected into it.",
+    },
   ];
   readonly composition = {
     contains: ["Section header", "any marketing content blocks"],
