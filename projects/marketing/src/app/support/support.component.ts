@@ -21,7 +21,6 @@ import { PageShellComponent } from "../shared/page-shell/page-shell.component";
 import { SectionHeaderComponent } from "../shared/section-header/section-header.component";
 import { RevealDirective } from "../shared/reveal.directive";
 import { LinksService } from "../links.service";
-import { SeoService } from "../shared/seo.service";
 import { SupportChatService } from "../shared/support-chat.service";
 
 const SUPPORT_EMAIL = "support@glitchtip.com";
@@ -80,7 +79,6 @@ export class SupportComponent {
   private platformId = inject(PLATFORM_ID);
   private route = inject(ActivatedRoute);
   private links = inject(LinksService);
-  private seo = inject(SeoService);
   protected supportChat = inject(SupportChatService);
   protected chatFailed = signal(false);
   protected readonly supportEmail = SUPPORT_EMAIL;
@@ -99,12 +97,6 @@ export class SupportComponent {
   });
 
   constructor() {
-    this.seo.setPageSeo({
-      title: "Support",
-      description:
-        "Get help with GlitchTip: read the docs, ask the community, or reach our team.",
-    });
-
     if (isPlatformBrowser(this.platformId)) {
       // Deep links from the in-app Support menu pass license code via the
       // URL fragment (fragments stay client-side and aren't logged by servers).
