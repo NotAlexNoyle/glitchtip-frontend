@@ -54,6 +54,10 @@ If your application already emits logs through OpenTelemetry, use the sentry-sdk
 
 In the GlitchTip UI, navigate to your project's **Logs** page to browse and search logs.
 
+<img src="/assets/documentation/logs@1x.webp" srcset="/assets/documentation/logs@2x.webp 2x"
+     width="1000" height="720" loading="lazy"
+     alt="The Logs page with log lines from several services, filterable by level, service, environment and host." />
+
 ### Filtering
 
 - **Level** — Filter by severity: trace, debug, info, warn, error, fatal

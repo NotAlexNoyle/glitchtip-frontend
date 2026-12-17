@@ -34,7 +34,15 @@ See your platform's [SDK documentation](/sdkdocs/) for framework-specific tracin
 
 Navigate to the **Performance** page in GlitchTip to see transaction groups with aggregate stats including average duration, p50, p95, request count, and error count.
 
+<img src="/assets/documentation/performance-list@1x.webp" srcset="/assets/documentation/performance-list@2x.webp 2x"
+     width="1000" height="720" loading="lazy"
+     alt="The Performance page listing transaction groups by average duration." />
+
 Click a transaction group to see its span breakdown — which child operations (database queries, HTTP calls, template rendering) are consuming the most time.
+
+<img src="/assets/documentation/performance-detail@1x.webp" srcset="/assets/documentation/performance-detail@2x.webp 2x"
+     width="1000" height="1000" loading="lazy"
+     alt="The POST /api/checkout transaction group with its span breakdown by operation and by span." />
 
 ## Cold Storage
 
