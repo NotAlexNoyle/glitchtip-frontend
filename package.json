@@ -77,7 +77,7 @@
     "@types/qrcode": "^1.5.5",
     "angular-eslint": "^22.8.0",
     "concurrently": "^6.0.0",
-    "cypress": "^15.16.0",
+    "cypress": "^16.0.0",
     "cypress-localstorage-commands": "^2.3.0",
     "eslint": "^9.0.0",
     "fs-extra": "^11.3.0",
