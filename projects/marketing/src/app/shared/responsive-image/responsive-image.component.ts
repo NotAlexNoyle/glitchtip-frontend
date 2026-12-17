@@ -15,6 +15,9 @@ import {
 export class ResponsiveImageComponent {
   @Input() alt: string | undefined;
   readonly loading = input("lazy");
+  /** Intrinsic size of the @1x image, so the page reserves its space. */
+  readonly width = input<number>();
+  readonly height = input<number>();
 
   _webP: string | undefined;
   _main: string | undefined;

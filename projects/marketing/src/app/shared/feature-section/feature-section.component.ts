@@ -13,6 +13,8 @@ export class FeatureSectionComponent {
   readonly icon = input<string>();
   readonly heading = input<string>();
   readonly imageSrc = input.required<string>();
+  readonly imageWidth = input<number>();
+  readonly imageHeight = input<number>();
   readonly imageAlt = input.required<string>();
   readonly direction = input.required<"left" | "right">();
   readonly promo = input(false);
