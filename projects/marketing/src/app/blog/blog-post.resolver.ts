@@ -33,6 +33,7 @@ function toPost(slug: string, raw: string): BlogPost {
     image: fields.image || undefined,
     type: "article",
     publishedTime: fields.date || slug.match(/^\d{4}-\d{2}-\d{2}/)?.[0],
+    author: fields.author || undefined,
     markdown: match ? raw.slice(match[0].length) : raw,
   };
 }

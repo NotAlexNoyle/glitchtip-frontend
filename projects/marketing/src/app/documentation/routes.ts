@@ -12,6 +12,7 @@ const docSeo: ResolveFn<PageSeo> = (route) => {
   return {
     title: `${name} | Documentation`,
     description: doc?.description,
+    breadcrumb: name,
   };
 };
 

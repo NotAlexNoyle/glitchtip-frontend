@@ -15,6 +15,7 @@ export class SeoTitleStrategy extends TitleStrategy {
       ...seo,
       title: seo.title ?? this.buildTitle(snapshot),
       description: seo.description ?? route.data["description"],
+      schema: route.data["schema"],
     });
   }
 }
