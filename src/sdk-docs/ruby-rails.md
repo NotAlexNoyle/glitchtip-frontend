@@ -27,5 +27,5 @@ get "/debug-glitchtip" => proc { raise "Test GlitchTip error!" }
 
 ## Tips
 
-- Set `traces_sample_rate` to a low value in production. Each HTTP request is a transaction — even 1% gives useful [performance data](/documentation/performance) without excessive storage.
+- Set `traces_sample_rate` to a low value in production. Each HTTP request is a transaction — even 1% gives useful [performance data](/documentation/performance/) without excessive storage.
 - The SDK automatically adds breadcrumbs for Active Support events and HTTP requests.

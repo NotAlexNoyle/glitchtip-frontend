@@ -41,7 +41,7 @@ flutter run --dart-define=SENTRY_DSN='YOUR_DSN'
 
 ## Debug Symbols
 
-Upload Dart symbol maps for readable stack traces using the [GlitchTip CLI](/documentation/cli):
+Upload Dart symbol maps for readable stack traces using the [GlitchTip CLI](/documentation/cli/):
 
 ```bash
 glitchtip-cli dart-symbol-map upload ./build/app.android-arm64.symbols ./build/app.android-arm64 --org my-org --project my-project

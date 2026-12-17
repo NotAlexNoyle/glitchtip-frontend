@@ -116,4 +116,4 @@ When making a project, you will also need to create a team if you have not alrea
     </picture>
 </div>
 
-Once have created your team and clicked the “Create Project” button, you can move on to setting up [error tracking](/documentation/error-tracking) and [uptime monitoring](/documentation/uptime-monitoring).
+Once have created your team and clicked the “Create Project” button, you can move on to setting up [error tracking](/documentation/error-tracking/) and [uptime monitoring](/documentation/uptime-monitoring/).

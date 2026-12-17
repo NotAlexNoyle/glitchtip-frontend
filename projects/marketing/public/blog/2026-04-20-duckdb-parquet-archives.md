@@ -14,7 +14,7 @@ But do you? What if Postgres is good enough. What if we store old data on cheap 
 3. After X days (default of 30 for error events) copy the partition data to a parquet using arro3 (Fast Rust based parquet writer). Drop the postgres partition.
 4. Stitch the data back together during queries. Keep some metadata and small statistic aggregates in Postgres for fast lookups. Even a log call ranging between hot (Postgres) and cold (Parquet) logs stitch together silently in the backend.
 
-Enable this in GlitchTip today by setting `GLITCHTIP_ENABLE_DUCKDB=true` and ensure [S3-compatible storage is enabled](https://glitchtip.com/documentation/install#file-storage).
+Enable this in GlitchTip today by setting `GLITCHTIP_ENABLE_DUCKDB=true` and ensure [S3-compatible storage is enabled](https://glitchtip.com/documentation/install/#file-storage).
 
 The user experience is almost invisible. Most users are looking at fast aggregate statistics or new-ish events. Taking 2 seconds to look up a 3-month old event or slice of log data is acceptable. I also left out a few minor details, like how we store noisy span data only in parquets, using ultra-fast arro3 to write without blowing our memory budget.
 

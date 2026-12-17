@@ -33,7 +33,7 @@ sentry_capture_event(sentry_value_new_message_event(
 
 ## Debug Symbols
 
-Upload debug symbols (dSYM, PDB, ELF) for readable stack traces using the [GlitchTip CLI](/documentation/cli):
+Upload debug symbols (dSYM, PDB, ELF) for readable stack traces using the [GlitchTip CLI](/documentation/cli/):
 
 ```bash
 glitchtip-cli debug-files upload ./build --org my-org --project my-project

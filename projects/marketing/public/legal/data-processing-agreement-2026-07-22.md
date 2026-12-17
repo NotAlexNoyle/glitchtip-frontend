@@ -1,10 +1,10 @@
 # Data Processing Agreement
 
-_This Data Processing Agreement (“DPA”) forms part of GlitchTip’s [Terms of Service](/legal/tos-2026-07-22) and applies automatically in the circumstances described in the Data Processing section of those Terms. No signature or separate acceptance is required._
+_This Data Processing Agreement (“DPA”) forms part of GlitchTip’s [Terms of Service](/legal/tos-2026-07-22/) and applies automatically in the circumstances described in the Data Processing section of those Terms. No signature or separate acceptance is required._
 
 Version 1.0 — Last Updated July 22, 2026
 
-_Superseded by the [current version](/legal/data-processing-agreement): immediately for new accounts, and for existing accounts on November 21, 2026._
+_Superseded by the [current version](/legal/data-processing-agreement/): immediately for new accounts, and for existing accounts on November 21, 2026._
 
 This DPA has 2 parts: (1) the Key Terms on this page and (2) the Common Paper DPA Standard Terms Version 1.1 posted at <a href="https://commonpaper.com/standards/data-processing-agreement/1.1" target="_blank" rel="noopener noreferrer">commonpaper.com/standards/data-processing-agreement/1.1</a> (“DPA Standard Terms”), which is incorporated by reference. If there is any inconsistency between the parts of the DPA, the Key Terms on this page will control over the DPA Standard Terms. The Key Terms below have the meanings given on this page. However, if this page omits or does not define a Key Term, the default meaning will be “none” or “not applicable” and the correlating clause, sentence, or section does not apply to this DPA. All other capitalized words have the meanings given in the DPA Standard Terms or the Agreement.
 
@@ -14,11 +14,11 @@ This page is the Cover Page for purposes of the DPA Standard Terms. Every refere
 
 ### Agreement
 
-The GlitchTip [Terms of Service](/legal/tos-2026-07-22), as accepted by Customer.
+The GlitchTip [Terms of Service](/legal/tos-2026-07-22/), as accepted by Customer.
 
 ### Approved Subprocessors
 
-[https://glitchtip.com/documentation/hosted-architecture#core-infrastructure-third-party-processors](/documentation/hosted-architecture#core-infrastructure-third-party-processors)
+[https://glitchtip.com/documentation/hosted-architecture#core-infrastructure-third-party-processors](/documentation/hosted-architecture/#core-infrastructure-third-party-processors)
 
 ### Provider Security Contact
 
@@ -26,7 +26,7 @@ support@glitchtip.com
 
 ### Security Policy
 
-The technical and organizational security measures described in Annex II below, together with the controls published at [Hosted GlitchTip: Architecture & Security Compliance](/documentation/hosted-architecture).
+The technical and organizational security measures described in Annex II below, together with the controls published at [Hosted GlitchTip: Architecture & Security Compliance](/documentation/hosted-architecture/).
 
 ### Notices
 
@@ -125,7 +125,7 @@ The supervisory authority will be the supervisory authority of the data exporter
 
 ## Annex II Technical and Organizational Security Measures
 
-The measures below, together with the controls published at [Hosted GlitchTip: Architecture & Security Compliance](/documentation/hosted-architecture), are the Security Policy.
+The measures below, together with the controls published at [Hosted GlitchTip: Architecture & Security Compliance](/documentation/hosted-architecture/), are the Security Policy.
 
 **User identification and authorization process and protection:**
 

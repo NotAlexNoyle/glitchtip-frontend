@@ -26,4 +26,4 @@ Test this in both your `main` and `renderer` processes to verify the SDK is oper
 ## Tips
 
 - The SDK captures crashes from both the main process and renderer processes.
-- Upload debug symbols with the [GlitchTip CLI](/documentation/cli) for readable native crash stack traces.
+- Upload debug symbols with the [GlitchTip CLI](/documentation/cli/) for readable native crash stack traces.

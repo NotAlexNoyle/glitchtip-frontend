@@ -47,7 +47,7 @@ Wrap components with `Sentry.ErrorBoundary` to catch rendering errors:
 
 ## Source Maps
 
-Upload source maps for readable stack traces. Use the [GlitchTip CLI](/documentation/cli):
+Upload source maps for readable stack traces. Use the [GlitchTip CLI](/documentation/cli/):
 
 ```bash
 glitchtip-cli sourcemaps inject ./dist

@@ -29,7 +29,7 @@ Verify your setup by throwing an error in any component method.
 
 ## Source Maps
 
-Upload source maps for readable stack traces. Use the [GlitchTip CLI](/documentation/cli):
+Upload source maps for readable stack traces. Use the [GlitchTip CLI](/documentation/cli/):
 
 ```bash
 glitchtip-cli sourcemaps inject ./dist
