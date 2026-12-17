@@ -1,5 +1,5 @@
 import { ResolveFn, Route } from "@angular/router";
-import { PageSeo } from "../shared/seo.service";
+import { NOT_FOUND_SEO, PageSeo } from "../shared/seo.service";
 import { DocumentationLayoutComponent } from "./documentation-layout.component";
 import { DocumentationIndexComponent } from "./documentation-index.component";
 import { DocumentationPageComponent } from "./documentation-page.component";
@@ -8,20 +8,14 @@ import { findDoc } from "./docs-nav";
 const docSeo: ResolveFn<PageSeo> = (route) => {
   const slug = route.paramMap.get("slug") ?? "";
   const doc = findDoc(slug);
-  const name = doc?.title ?? titleFromSlug(slug);
+  if (!doc) return NOT_FOUND_SEO;
+  const name = doc.title;
   return {
     title: `${name} | Documentation`,
-    description: doc?.description,
+    description: doc.description,
     breadcrumb: name,
   };
 };
-
-function titleFromSlug(slug: string): string {
-  return slug
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}
 
 export default [
   {

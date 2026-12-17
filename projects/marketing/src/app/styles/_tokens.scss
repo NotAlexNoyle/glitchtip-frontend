@@ -1,3 +1,5 @@
+@use "touch";
+
 // Marketing tokens, shared by the site and the brand preview pages.
 :root {
   --mkt-success: #1f9d6b;
@@ -20,5 +22,5 @@
   // Between the two columns of a wide split (copy beside art, list beside notes).
   --mkt-gutter: clamp(var(--gt-space-6), 5vw, 96px);
   // Minimum touch target for icon buttons and other small controls.
-  --mkt-tap: 44px;
+  --mkt-tap: #{touch.$target};
 }

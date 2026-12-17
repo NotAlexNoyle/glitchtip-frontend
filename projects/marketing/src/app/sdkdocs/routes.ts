@@ -1,6 +1,6 @@
 import { ResolveFn, Route } from "@angular/router";
 import { flattenedPlatforms } from "src/app/settings/projects/new-project/platform-picker/platforms-for-picker";
-import { PageSeo } from "../shared/seo.service";
+import { NOT_FOUND_SEO, PageSeo } from "../shared/seo.service";
 import { SDKDocsIndexComponent } from "./sdkdocs-index.component";
 import { SDKDocsComponent } from "./sdkdocs.component";
 
@@ -20,7 +20,7 @@ const sdkSeo: ResolveFn<PageSeo> = (route) => {
         title: `${name} SDK`,
         description: `Set up the ${name} SDK to send errors and performance data to GlitchTip.`,
       }
-    : { title: "SDK not found", robots: "noindex" };
+    : NOT_FOUND_SEO;
 };
 
 export default [
