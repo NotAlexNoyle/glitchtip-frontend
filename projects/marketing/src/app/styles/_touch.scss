@@ -1,0 +1,14 @@
+// Touch screens get 44px targets; mouse layouts keep their density.
+$target: 44px;
+
+@mixin coarse {
+  @media (pointer: coarse) {
+    @content;
+  }
+}
+
+@mixin target {
+  @include coarse {
+    min-height: $target;
+  }
+}

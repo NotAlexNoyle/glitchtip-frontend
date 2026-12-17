@@ -31,6 +31,7 @@ import { BrandPageShellPreview } from "./previews/brand-page-shell.preview";
 import { BrandBannerPreview } from "./previews/brand-banner.preview";
 import { BrandMotionPreview } from "./previews/brand-motion.preview";
 import { BrandMarkdownPreview } from "./previews/brand-markdown.preview";
+import { BrandNotFoundPreview } from "./previews/brand-not-found.preview";
 import { BannersPreview } from "./previews/banners.preview";
 import { IconsPreview } from "./previews/icons.preview";
 import { SymbolsPreview } from "./previews/symbols.preview";
@@ -458,6 +459,14 @@ export const PREVIEWS: PreviewEntry[] = [
     group: "Components",
     section: "brand",
     component: BrandMarkdownPreview,
+    status: "stable",
+  },
+  {
+    id: "brand-not-found",
+    label: "Not found",
+    group: "Components",
+    section: "brand",
+    component: BrandNotFoundPreview,
     status: "stable",
   },
   {

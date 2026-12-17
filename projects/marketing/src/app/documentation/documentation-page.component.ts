@@ -16,6 +16,7 @@ import { MarkdownComponent } from "../shared/markdown/markdown.component";
 import { HighlightService } from "../shared/highlight.service";
 import { addCodeCopyButtons } from "../shared/code-copy";
 import { DOC_ORDER } from "./docs-nav";
+import { NotFoundComponent } from "../shared/not-found/not-found.component";
 
 /**
  * Placeholder host used throughout the docs' example snippets. When a reader
@@ -57,7 +58,7 @@ interface DocRef {
 }
 
 @Component({
-  imports: [RouterLink, MarkdownComponent],
+  imports: [RouterLink, MarkdownComponent, NotFoundComponent],
   templateUrl: "./documentation-page.component.html",
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ["./documentation-page.component.scss"],
@@ -71,6 +72,7 @@ export class DocumentationPageComponent implements OnInit {
   private location = inject(Location);
 
   protected readonly src = signal<string | null>(null);
+  protected readonly notFound = signal(false);
   protected readonly toc = signal<TocItem[]>([]);
   protected readonly activeId = signal<string | null>(null);
   protected readonly prevDoc = signal<DocRef | null>(null);
@@ -108,7 +110,10 @@ export class DocumentationPageComponent implements OnInit {
         this.activeId.set(null);
         this.headings = [];
         this.setPager(slug);
-        this.src.set(`/documentation/${slug}.md`);
+        // The resolver flags a slug with no doc, so no missing file is fetched.
+        const notFound = !!this.route.snapshot.data["seo"]?.notFound;
+        this.notFound.set(notFound);
+        this.src.set(notFound ? null : `/documentation/${slug}.md`);
       });
   }
 
