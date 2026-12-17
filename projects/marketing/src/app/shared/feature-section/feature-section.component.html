@@ -5,6 +5,9 @@
 >
   <mkt-responsive-image
     [src1x]="imageSrc()"
+    [width]="imageWidth()"
+    [height]="imageHeight()"
+    [loading]="promo() ? 'eager' : 'lazy'"
     [alt]="imageAlt()"
     class="screenshot"
     [class.main-promo]="promo()"
