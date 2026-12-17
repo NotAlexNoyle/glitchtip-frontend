@@ -13,7 +13,7 @@ GlitchTip's source code is hosted on [GitLab](https://gitlab.com/glitchtip/). Th
 
 ## Best practices
 
-GlitchTip has guidelines for both [backend](https://gitlab.com/glitchtip/glitchtip-backend/-/blob/master/CONTRIBUTING.md) and [frontend](https://gitlab.com/glitchtip/glitchtip-frontend/-/blob/master/CONTRIBUTING.md) contributions. Keeping these in mind can help in deciding how to structure your code and make the code review process quicker. Our documentation style guide can be found [here](https://gitlab.com/glitchtip/glitchtip/-/wikis/Documentation-Style-Guide).
+GlitchTip has guidelines for both [backend](https://gitlab.com/glitchtip/glitchtip-backend/-/blob/master/CONTRIBUTING.md) and [frontend](https://gitlab.com/glitchtip/glitchtip-frontend/-/blob/master/CONTRIBUTING.md) contributions. Keeping these in mind can help in deciding how to structure your code and make the code review process quicker. See the [documentation style guide](https://gitlab.com/glitchtip/glitchtip/-/wikis/Documentation-Style-Guide).
 
 ## Submitting a client SDK test case for the backend
 
