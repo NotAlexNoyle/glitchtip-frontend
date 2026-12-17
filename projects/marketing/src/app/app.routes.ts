@@ -1,4 +1,5 @@
 import { Routes } from "@angular/router";
+import { ORGANIZATION, WEBSITE } from "./shared/seo.service";
 import { legalSeo } from "./legal/legal-seo";
 
 export const routes: Routes = [
@@ -10,6 +11,7 @@ export const routes: Routes = [
     data: {
       description:
         "GlitchTip is open source error tracking that is Sentry API compatible. Track errors, performance and uptime, self-hosted or on our hosted service.",
+      schema: [ORGANIZATION, WEBSITE],
     },
   },
   {
