@@ -16,7 +16,10 @@
     </header>
 
     <div class="markdown-container mat-typography">
-      <markdown [data]="cleanedMarkdown()" (ready)="onReady()"></markdown>
+      <mkt-markdown
+        [data]="cleanedMarkdown()"
+        (ready)="onReady()"
+      ></mkt-markdown>
     </div>
 
     <nav class="mkt-pager" aria-label="More posts">

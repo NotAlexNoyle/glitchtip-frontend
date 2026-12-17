@@ -15,7 +15,7 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { PageShellComponent } from "../shared/page-shell/page-shell.component";
 import { addCodeCopyButtons } from "../shared/code-copy";
 import { ActivatedRoute, RouterLink } from "@angular/router";
-import { MarkdownComponent } from "ngx-markdown";
+import { MarkdownComponent } from "../shared/markdown/markdown.component";
 import { SeoService } from "../shared/seo.service";
 import { HighlightService } from "../shared/highlight.service";
 

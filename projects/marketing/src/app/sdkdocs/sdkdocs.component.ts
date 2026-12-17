@@ -9,7 +9,7 @@ import {
 
 import { HighlightService } from "../shared/highlight.service";
 import { SeoService } from "../shared/seo.service";
-import { MarkdownComponent } from "ngx-markdown";
+import { MarkdownComponent } from "../shared/markdown/markdown.component";
 import { ActivatedRoute } from "@angular/router";
 import { PageShellComponent } from "../shared/page-shell/page-shell.component";
 import { flattenedPlatforms } from "src/app/settings/projects/new-project/platform-picker/platforms-for-picker";
