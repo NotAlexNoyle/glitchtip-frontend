@@ -272,17 +272,32 @@ body {
 }
 
 // ---------------------------------------------------------------------------
+// Marketing's own icon subset for Brand demos (it has icons the product font
+// lacks, like arrow_forward). Demos only: the preview chrome keeps the product
+// font for icons marketing doesn't ship, like file_copy.
+@font-face {
+  font-family: "Material Symbols Marketing";
+  font-style: normal;
+  font-weight: 100 700;
+  // Same file name as the product font: angular.json hashes media in
+  // development too, so the two don't collide.
+  src: url("../../marketing/public/assets/fonts/material-symbols.woff2")
+    format("woff2");
+}
+
+.preview--brand .preview-section .material-symbols {
+  font-family: "Material Symbols Marketing";
+}
+
+// ---------------------------------------------------------------------------
 // Brand section styles. The marketing site's typography classes, accent
-// tokens and the .fancy display style, mirrored here so the Brand pages can
+// tokens and the .fancy page-title margins, mirrored here so the Brand pages can
 // render them without loading marketing's whole global stylesheet (its
 // @font-face paths and body rules would fight the product theme).
 // KEEP IN SYNC with projects/marketing/src/styles.scss and
 // projects/marketing/src/app/styles/_font-files.scss; extracting these into a
 // shared brand-tokens partial is a roadmap ticket (see DESIGN.md).
 :root {
-  --mkt-accent-blue: #4a7fd9;
-  --mkt-accent-yellow: #d9b44a;
-
   // Brand monospace stack. Mirrors --mkt-font-mono in
   // projects/marketing/src/styles.scss so the real mkt-code-card (and any other
   // component that pins it with no fallback) renders in Plex Mono instead of
@@ -295,72 +310,60 @@ body {
   // Marketing layout tokens, mirrored so the Brand > Layout page can resolve
   // them live. KEEP IN SYNC with the :root block in
   // projects/marketing/src/styles.scss.
-  --mkt-space-1: 4px;
-  --mkt-space-2: 8px;
-  --mkt-space-3: 12px;
-  --mkt-space-4: 16px;
-  --mkt-space-5: 24px;
-  --mkt-space-6: 32px;
-  --mkt-space-7: 48px;
-  --mkt-space-8: 64px;
-  --mkt-space-9: 96px;
-  --mkt-container-wide: 1800px;
-  --mkt-container-docs: 1500px;
-  --mkt-container-home: 1320px;
-  --mkt-container-table: 1280px;
+  --mkt-container: 1280px;
   --mkt-container-content: 1040px;
   --mkt-container-reading: 760px;
-  --mkt-container-narrow: 600px;
-  --mkt-gutter: 48px;
+  --mkt-pad: clamp(24px, 5vw, 48px);
   --mkt-section: clamp(40px, 5vw, 64px);
+  --mkt-section-lg: clamp(56px, 7vw, 104px);
+  --mkt-rule-short: 48px;
+  --mkt-page-top: clamp(24px, 4vw, 48px);
+  --mkt-tap: 44px;
 }
 
+// DISPLAY: heroes only. Fluid so the headline fills the hero at any width
+// without a per-page font-size override.
 .marketing-display {
   font: var(--mat-sys-headline-large);
   font-size: clamp(2.4rem, 1.1rem + 5vw, 3.75rem);
-  line-height: 1.05;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
+// Fluid steps: hero statement > section heading > feature title.
 .marketing-heading {
   font: var(--mat-sys-headline-large);
-  font-size: 45px;
-  line-height: 50px;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .marketing-subheading {
   font: var(--mat-sys-headline-medium);
-  font-size: 34px;
-  line-height: 37px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 
 .marketing-small-heading {
   font: var(--mat-sys-headline-small);
-  font-size: 24px;
-  line-height: 30px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
+// Card / list-row heading. font-family pins the brand type so it holds outside
+// the body cascade (e.g. the style guide).
 .marketing-title {
-  font-family: var(--mat-sys-body-large-font);
-  font-size: 20px;
-  line-height: 26px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font: var(--mat-sys-title-large);
+  font-weight: 500;
 }
 
 .marketing-title-sm {
-  font-family: var(--mat-sys-body-large-font);
-  font-size: 17px;
-  line-height: 24px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font: var(--mat-sys-title-medium);
+  font-weight: 500;
 }
 
 .marketing-body {
@@ -380,23 +383,26 @@ body {
   letter-spacing: normal;
 }
 
+// EYEBROW: the small uppercase kicker above a section title (mkt-section-header
+// and every hand-rolled equivalent should use this one token).
 .marketing-eyebrow {
-  font-family: var(--mat-sys-body-large-font);
-  font-size: 13px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font: var(--mat-sys-label-medium);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--mat-sys-primary);
+  color: var(--mat-sys-on-surface-variant);
 }
 
+// Page titles: block margins only; ink like every heading (no accent).
 .fancy {
-  color: var(--mat-sys-primary);
-  font-style: italic;
   margin: 0.75em 0 0.5em;
   padding-right: 0.1em;
   padding-bottom: 0.05em;
   display: inline-block;
+}
+
+// Second tone of a two-tone statement, as on the auth brand pane.
+.mkt-muted {
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 60%, transparent);
 }
 
 // The marketing card primitives, mirrored so brand examples render the real ones.
@@ -435,7 +441,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--mkt-space-3);
+  gap: var(--gt-space-3);
 }
 
 // Helpers reused by individual previews. Spacing uses the --gt-space-* scale.

@@ -1,0 +1,20 @@
+// The page frame: one centred column, capped at $max, with --mkt-pad of page
+// on each side. Header, footer, bands and page shells all use this, so their
+// edges line up; narrower columns (content, reading) centre inside it.
+@mixin container($max: var(--mkt-container)) {
+  width: min(100% - 2 * var(--mkt-pad), #{$max});
+  margin-inline: auto;
+}
+
+// A short charcoal rule above a heading: a line sized to the heading, not
+// the page. Full-width hairlines stay for real breaks.
+@mixin short-rule {
+  &::before {
+    content: "";
+    display: block;
+    width: var(--mkt-rule-short);
+    height: 2px;
+    margin-bottom: var(--gt-space-5);
+    background: var(--mat-sys-on-surface);
+  }
+}

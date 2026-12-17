@@ -81,21 +81,27 @@ import { PreviewDocComponent } from "../docs/preview-doc.component";
         <div class="bcard-grid">
           <a class="mkt-card bcard" href="#" (click)="$event.preventDefault()">
             <mat-icon class="bcard__icon">breaking_news</mat-icon>
-            <h3 class="mkt-card__title marketing-title-sm bcard__title">Error tracking</h3>
+            <h3 class="mkt-card__title marketing-title-sm bcard__title"
+              >Error tracking</h3
+            >
             <p class="marketing-caption bcard__desc">
               Capture and group every exception.
             </p>
           </a>
           <a class="mkt-card bcard" href="#" (click)="$event.preventDefault()">
             <mat-icon class="bcard__icon">code</mat-icon>
-            <h3 class="mkt-card__title marketing-title-sm bcard__title">Issue tracker</h3>
+            <h3 class="mkt-card__title marketing-title-sm bcard__title"
+              >Issue tracker</h3
+            >
             <p class="marketing-caption bcard__desc">
               Report a bug or request a feature.
             </p>
           </a>
           <a class="mkt-card bcard" href="#" (click)="$event.preventDefault()">
             <mat-icon class="bcard__icon">cloud</mat-icon>
-            <h3 class="mkt-card__title marketing-title-sm bcard__title">Your data, your infra</h3>
+            <h3 class="mkt-card__title marketing-title-sm bcard__title"
+              >Your data, your infra</h3
+            >
             <p class="marketing-caption bcard__desc">
               Self-host and keep data in your region.
             </p>

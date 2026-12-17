@@ -70,7 +70,7 @@ const BRAND_TYPE_CLASSES: TypeTier[] = [
 /**
  * The marketing site's type scale. Same IBM Plex family and Material tokens as
  * the product; the deliberate marketing differences are the larger sizes, the
- * tight negative tracking, and the `.fancy` italic accent. Mirror of the
+ * tight negative tracking, and two weights only (500 and 400, no italics). Mirror of the
  * classes in projects/marketing/src/app/styles/_font-files.scss.
  */
 @Component({
@@ -130,8 +130,7 @@ const BRAND_TYPE_CLASSES: TypeTier[] = [
       <p class="preview-lead">
         The marketing type scale uses the same IBM Plex family and Material
         tokens as the product, sized up for marketing surfaces. Use a class;
-        never set a
-        raw <code>font-size</code> on a heading or title. Defined in
+        never set a raw <code>font-size</code> on a heading or title. Defined in
         <code>projects/marketing/src/app/styles/_font-files.scss</code>.
       </p>
     </header>
@@ -155,8 +154,8 @@ const BRAND_TYPE_CLASSES: TypeTier[] = [
       <p class="preview-section__note">
         The <code>.marketing-eyebrow</code> kicker labels a section above its
         title. The <code>mkt-section-header</code> component pairs it with a
-        <code>.fancy</code> title and an optional subtitle. Reuse it instead of
-        re-declaring an eyebrow per page.
+        heading and an optional subtitle. Reuse it instead of re-declaring an
+        eyebrow per page.
       </p>
       <div class="bt-eyebrow-demo">
         <p class="marketing-eyebrow">Get support</p>
@@ -168,14 +167,14 @@ const BRAND_TYPE_CLASSES: TypeTier[] = [
     </div>
 
     <div class="preview-section">
-      <div class="preview-section__title">The fancy accent</div>
+      <div class="preview-section__title">Two-tone statement</div>
       <p class="preview-section__note">
-        The brand accent: italic in the primary color, for a single
-        highlighted word or short title. Inline accent only; block spacing
-        comes from the heading class, not <code>.fancy</code>.
+        Emphasis comes from tone, not weight or italics: the second clause of a
+        statement takes <code>.mkt-muted</code>. Used by the hero.
       </p>
       <h2 class="marketing-subheading" style="margin: 0">
-        Ship with <span class="fancy">confidence</span>
+        Every error, grouped.
+        <span class="mkt-muted">Fix the ones that matter.</span>
       </h2>
     </div>
 
@@ -192,11 +191,11 @@ export class BrandTypographyPreview {
   readonly classes = BRAND_TYPE_CLASSES;
 
   readonly dos = [
-    "Keep one weight per tier: display and headings 700, titles 600, body 400, strong 500",
+    "Use two weights: 500 for headings, titles, strong text and controls, 400 for body",
     "Pick the tier by role (hero to display, section to subheading, card to title), not by eyeballing a pixel size",
   ];
   readonly donts = [
     "Set a raw font-size on a heading or card title in a component; add or reuse a tier instead",
-    "Give .fancy its own block margins, or use it for long runs of text",
+    "Request 600 or more, or italics: marketing loads no such face, so the browser fakes it",
   ];
 }

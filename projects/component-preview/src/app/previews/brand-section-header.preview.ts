@@ -4,7 +4,7 @@ import { ApiRow, PreviewDocComponent } from "../docs/preview-doc.component";
 
 /**
  * The reusable centered section header for marketing pages: an eyebrow label, a
- * `.fancy` title, and an optional muted subtitle. It exists so every section
+ * title, and an optional muted subtitle. It exists so every section
  * opens with the same rhythm instead of each page hand-rolling its own eyebrow
  * and heading pairing.
  */
@@ -25,13 +25,13 @@ import { ApiRow, PreviewDocComponent } from "../docs/preview-doc.component";
     <preview-doc
       title="Section header"
       status="stable"
-      description="A centered eyebrow + title + optional subtitle that opens a marketing section. Reuse it so every section opens with the same rhythm. The title uses .fancy on the marketing-subheading scale, capped at ~46ch and centered."
+      description="A centered eyebrow + title + optional subtitle that opens a marketing section. Reuse it so every section opens with the same rhythm. The title uses the marketing-subheading scale, capped at ~46ch and centered."
       [whenToUse]="whenToUse"
       [dos]="dos"
       [donts]="donts"
       [content]="content"
       anatomy="eyebrow:   uppercase primary label (optional)
-title:     .fancy marketing-subheading, always present
+title:     marketing-subheading, always present
 subtitle:  muted marketing-body, one or two lines (optional)"
       a11y="The title renders as a real <h2>, so it must be the section's heading in document order. Do not nest two section headers under one section, and keep the page's single <h1> in the hero above it."
       [api]="api"
@@ -98,9 +98,27 @@ export class BrandSectionHeaderPreview {
     "Subtitle: the supporting line. Add context the title does not already state",
   ];
   readonly api: ApiRow[] = [
-    { name: "eyebrow", type: "string", default: "\"\"", description: "Uppercase primary label above the title; omitted when empty" },
-    { name: "title", type: "string", default: "\"\"", description: "The section heading (.fancy marketing-subheading); rendered as an <h2>" },
-    { name: "subtitle", type: "string", default: "\"\"", description: "One muted supporting line below the title; omitted when empty" },
+    {
+      name: "eyebrow",
+      type: "string",
+      default: '""',
+      description:
+        "Uppercase primary label above the title; omitted when empty",
+    },
+    {
+      name: "title",
+      type: "string",
+      default: '""',
+      description:
+        "The section heading (marketing-subheading); rendered as an <h2>",
+    },
+    {
+      name: "subtitle",
+      type: "string",
+      default: '""',
+      description:
+        "One muted supporting line below the title; omitted when empty",
+    },
   ];
   readonly code = `<mkt-section-header
   eyebrow="Cost calculator"

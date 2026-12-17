@@ -60,7 +60,7 @@ export class AppComponent implements OnInit {
   ngOnInit() {
     // Router anchor scrolling ignores scroll-padding-top; match it in styles.scss.
     this.viewportScroller.setOffset([0, 88]);
-    this.matIconRegistry.setDefaultFontSetClass("material-symbols-filled");
+    this.matIconRegistry.setDefaultFontSetClass("material-symbols");
     this.supportChat.resumeExistingConversation();
   }
 }
