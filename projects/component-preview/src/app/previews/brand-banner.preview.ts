@@ -46,7 +46,7 @@ import { ApiRow, PreviewDocComponent } from "../docs/preview-doc.component";
       [code]="code"
     >
       <div class="preview-section">
-        <div class="preview-section__title">Switch band (default)</div>
+        <div class="preview-section__title">Closing band (default)</div>
         <p class="preview-section__note">
           The compact band: a centered header, one supporting line, and a CTA
           row. Full-width in the app; constrained here inside the example card,
@@ -54,16 +54,17 @@ import { ApiRow, PreviewDocComponent } from "../docs/preview-doc.component";
         </p>
         <mkt-banner>
           <mkt-section-header
-            eyebrow="Already using Sentry?"
-            title="Switch in one line"
-            subtitle="Keep every SDK, your instrumentation, and your data."
+            eyebrow="Ready when you are"
+            title="Start in a few minutes"
+            subtitle="Use the hosted service or run it on your own server."
           />
           <p class="marketing-body bb-line">
-            Point your existing DSN at GlitchTip and keep shipping. No re-instrumentation, no lock-in.
+            Free for small projects. Open source and MIT licensed, so you can
+            always take your data with you.
           </p>
           <div class="cta-row bb-cta-row">
             <a mat-flat-button color="primary" href="#">Start free</a>
-            <a mat-stroked-button href="#">Compare &amp; calculate savings</a>
+            <a mat-stroked-button href="#">Self-host</a>
           </div>
         </mkt-banner>
       </div>
@@ -94,7 +95,7 @@ import { ApiRow, PreviewDocComponent } from "../docs/preview-doc.component";
 export class BrandBannerPreview {
   readonly whenToUse = [
     "The top-of-page hero (with the hero-banner variant)",
-    "A highlighted full-width zone that breaks the flat card-less rhythm: the 'already using Sentry?' switch, a closing call to action",
+    "A highlighted full-width zone that breaks the flat card-less rhythm: a closing call to action",
   ];
   readonly dos = [
     "Project a centered mkt-section-header so the heading and rhythm match the rest of the page",
@@ -104,14 +105,32 @@ export class BrandBannerPreview {
   ];
   readonly donts = [
     "Stack two banners back to back; the texture stops reading as a standout",
-    "Use the hero-banner variant for an ordinary switch band (its card chrome and block cells are hero-only)",
+    "Use the hero-banner variant for an ordinary band (its card chrome and block cells are hero-only)",
     "Add your own background, border, or card chrome. The faded grid and surface fill are the band's own treatment.",
     "Rely on the grid or filled cells in a dark context; both are tuned light-only",
   ];
   readonly api: ApiRow[] = [
-    { name: "mkt-banner", type: "element", default: "", description: "The full-width band; projects content into a centered, capped column" },
-    { name: "class=\"hero-banner\"", type: "host class", default: "", description: "Hero variant: a fuller grid spread plus the block-art layer and drift animation" },
-    { name: "(content)", type: "ng-content", default: "", description: "Projected content; typically an mkt-section-header, a line of copy, and a CTA row" },
+    {
+      name: "mkt-banner",
+      type: "element",
+      default: "",
+      description:
+        "The full-width band; projects content into a centered, capped column",
+    },
+    {
+      name: 'class="hero-banner"',
+      type: "host class",
+      default: "",
+      description:
+        "Hero variant: a fuller grid spread plus the block-art layer and drift animation",
+    },
+    {
+      name: "(content)",
+      type: "ng-content",
+      default: "",
+      description:
+        "Projected content; typically an mkt-section-header, a line of copy, and a CTA row",
+    },
   ];
   readonly anatomy = `mkt-banner
 ├─ ::before   surface fill, masked to fade top & bottom
@@ -119,15 +138,15 @@ export class BrandBannerPreview {
 ├─ .banner__art   block art (hero-banner only, desktop only)
 └─ .banner__inner   centered, width-capped content column
      └─ <ng-content>  mkt-section-header + copy + CTA row`;
-  readonly code = `<!-- switch / closing band -->
+  readonly code = `<!-- closing band -->
 <mkt-banner>
   <mkt-section-header
-    eyebrow="Already using Sentry?"
-    title="Switch in one line"
-    subtitle="Keep every SDK, your instrumentation, and your data." />
+    eyebrow="Ready when you are"
+    title="Start in a few minutes"
+    subtitle="Use the hosted service or run it on your own server." />
   <div class="cta-row">
     <a mat-flat-button color="primary" [href]="registerLink">Start free</a>
-    <a mat-stroked-button routerLink="/sentry-alternative">Compare</a>
+    <a mat-stroked-button routerLink="/documentation/install">Self-host</a>
   </div>
 </mkt-banner>
 
