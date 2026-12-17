@@ -13,7 +13,7 @@ import { ApiRow, PreviewDocComponent } from "../docs/preview-doc.component";
     <preview-doc
       title="Markdown"
       status="stable"
-      description="Renders a markdown file (src) or a string (data) into its own element. On a prerendered page it keeps the server's HTML instead of rendering again. Images load lazily and keep their size."
+      description="Renders a markdown file (src) or a string (data) into its own element. On a prerendered page it keeps the server's HTML instead of rendering again. Images load lazily and keep their size, and a code fence with no language still gets the code block style."
       [whenToUse]="whenToUse"
       [dos]="dos"
       [donts]="donts"

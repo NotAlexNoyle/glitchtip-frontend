@@ -1,17 +1,20 @@
 @use "../../../../../src/assets/styles/variables" as vars;
 @use "../styles/hidden-scrollbar" as *;
+@use "../styles/layout" as *;
+@use "../../../../../src/assets/styles/controls" as controls;
+
+// Between the nav and the page.
+$docs-gutter: clamp(var(--gt-space-5), 4vw, var(--gt-space-7));
 
 .docs {
-  width: min(95%, 100% - var(--mkt-gutter));
-  max-width: var(--mkt-container-docs);
+  @include container;
   min-height: 60vh;
-  margin: 0 auto;
-  padding: clamp(24px, 4vw, 48px) 0 72px;
+  padding: var(--mkt-page-top) 0 var(--mkt-section);
   display: grid;
   grid-template-columns: 244px minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 60px);
+  gap: $docs-gutter;
 
-  @media screen and (max-width: vars.$large) {
+  @media screen and (max-width: vars.$medium) {
     display: block;
   }
 }
@@ -20,16 +23,16 @@
 .docs__subbar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--gt-space-3);
+  margin-bottom: var(--gt-space-4);
 
-  @media screen and (max-width: vars.$large) {
+  @media screen and (max-width: vars.$medium) {
     position: sticky;
     top: 64px; // just below the sticky main toolbar
     z-index: 8;
-    margin: 0 0 20px;
-    padding: 10px 0;
-    background: var(--mat-sys-surface-container-highest);
+    margin: 0 0 var(--gt-space-5);
+    padding: var(--gt-space-3) 0;
+    background: var(--mat-sys-surface-container-low);
     border-bottom: 1px solid var(--mat-sys-outline-variant);
   }
 }
@@ -37,10 +40,10 @@
 .docs__menu-btn {
   display: none; // desktop: the sidebar is always visible
 
-  @media screen and (max-width: vars.$large) {
+  @media screen and (max-width: vars.$medium) {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--gt-space-1);
     flex-shrink: 0;
   }
 }
@@ -50,9 +53,9 @@
 .doc-crumbs {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gt-space-2);
   min-width: 0;
-  font-size: 13px;
+  font: var(--mat-sys-body-medium);
   color: var(--mat-sys-on-surface-variant);
   white-space: nowrap;
   overflow-x: auto;
@@ -63,7 +66,8 @@
     text-decoration: none;
 
     &:hover {
-      color: var(--mat-sys-primary);
+      color: var(--mat-sys-on-surface);
+      text-decoration: underline;
     }
   }
 
@@ -77,7 +81,7 @@
 }
 
 .docs__sidebar {
-  @media screen and (min-width: vars.$large) {
+  @media screen and (min-width: vars.$medium + 1px) {
     position: sticky;
     top: 84px;
     align-self: start;
@@ -88,12 +92,12 @@
     @include hidden-scrollbar;
   }
 
-  @media screen and (max-width: vars.$large) {
+  @media screen and (max-width: vars.$medium) {
     position: fixed;
     inset: 0 auto 0 0;
     width: min(300px, 84vw);
     z-index: 30;
-    padding: 20px 8px;
+    padding: var(--gt-space-5) var(--gt-space-2);
     background: var(--mat-sys-surface);
     border-right: 1px solid var(--mat-sys-outline-variant);
     overflow-y: auto;
@@ -109,7 +113,7 @@
 .docs__backdrop {
   display: none;
 
-  @media screen and (max-width: vars.$large) {
+  @media screen and (max-width: vars.$medium) {
     display: block;
     position: fixed;
     inset: 0;
@@ -126,55 +130,29 @@
   }
 }
 
-// The docs landing page as a first-class top-level nav item (not a floating
-// heading): a label that carries the same active red-fill pill as the other
-// nav entries, so it's clear it's the docs home / where you are.
-.docs-nav__home {
-  display: block;
-  margin-bottom: 2px;
-  padding: 9px 12px;
-  border-radius: 6px;
-  font: var(--mat-sys-label-large);
-  font-weight: 600;
-  color: var(--mat-sys-on-surface);
-  text-decoration: none;
-  transition:
-    color 0.15s ease,
-    background-color 0.15s ease;
-
-  &:hover {
-    background: var(--mat-sys-surface-container-high);
-  }
-
-  &.is-active {
-    background: var(--mat-sys-primary);
-    color: var(--mat-sys-on-primary);
-  }
-}
-
 .docs-nav__group {
-  margin-bottom: 4px;
+  margin-bottom: var(--gt-space-1);
 }
 
 // Hairline between sections, matching the component-preview sidenav, so the
 // groups read as distinct blocks rather than one continuous list.
 .docs-nav mat-divider.docs-nav__divider {
   border-color: var(--mat-sys-outline-variant);
-  margin: 14px 8px;
+  margin: var(--gt-space-4) var(--gt-space-2);
 }
 
 .docs-nav__group-title {
   display: flex;
   align-items: center;
   width: 100%;
-  margin: 6px 0 2px;
-  padding: 7px 12px;
+  margin: var(--gt-space-2) 0 0;
+  padding: var(--gt-space-2) var(--gt-space-3);
   appearance: none;
   border: none;
-  border-radius: 6px;
+  border-radius: vars.$shape-radius;
   background: none;
   font: var(--mat-sys-label-medium);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-align: left;
@@ -197,29 +175,11 @@
 .docs-nav__chevron {
   flex-shrink: 0;
   margin-left: auto;
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
+  @include controls.icon-size(18px);
   transition: transform 0.15s ease;
 
   &.is-collapsed {
     transform: rotate(-90deg);
-  }
-}
-
-.docs-nav {
-  a[mat-list-item] {
-    color: var(--mat-sys-on-surface-variant);
-
-    // Matches the app's active nav item; the label span ignores the anchor's color.
-    &.is-active {
-      background: var(--mat-sys-primary);
-      font-weight: 600;
-
-      ::ng-deep .mdc-list-item__primary-text {
-        color: var(--mat-sys-on-primary);
-      }
-    }
   }
 }
 
@@ -229,9 +189,7 @@
   // as the raw word "open_in_new"). Pin it back to the symbol font; !important
   // is needed to beat Material's higher-specificity meta rule.
   font-family: "Material Symbols Outlined" !important;
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
+  @include controls.icon-size(16px);
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -240,8 +198,8 @@
 
   // Hairline rule separating the nav from the content. Lives on the (tall) main
   // column so it runs the full content height, not just the short sticky aside.
-  @media screen and (min-width: vars.$large) {
+  @media screen and (min-width: vars.$medium + 1px) {
     border-left: 1px solid var(--mat-sys-outline-variant);
-    padding-left: clamp(28px, 4vw, 60px);
+    padding-left: $docs-gutter;
   }
 }
