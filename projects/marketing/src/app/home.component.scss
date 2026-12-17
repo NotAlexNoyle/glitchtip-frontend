@@ -1,122 +1,15 @@
 @use "../../../../src/assets/styles/variables" as vars;
-@use "./styles/grid-texture" as *;
+@use "./styles/split-band" as *;
+@use "./styles/side-pattern" as *;
+@use "./styles/layout" as *;
 
 // Screenshots bleed outward by design; `clip` (unlike `hidden`) swallows the
 // overflow without creating a scroll container.
 :host {
   display: block;
   overflow-x: clip;
-}
-
-.hero-images-container {
-  display: flex;
-  gap: 3rem;
-  align-items: center;
-  overflow: visible;
-
-  @media screen and (max-width: vars.$large) {
-    flex-direction: column;
-    position: relative;
-  }
-}
-
-.hero-content-left {
-  width: 45%;
-  flex-shrink: 0;
-  position: relative;
-
-  @media screen and (max-width: vars.$large) {
-    width: 100%;
-  }
-}
-
-.hero {
-  margin: 0;
-  padding: 0;
-  z-index: 1;
-  position: relative;
-
-  @media screen and (max-width: vars.$small) {
-    padding: 0;
-    font-size: 0.9em;
-  }
-
-  .content {
-    max-width: 550px;
-    margin: 0;
-
-    // Roomier rhythm: a clear gap after the headline and before the CTA.
-    > p,
-    > .cta-row {
-      margin-top: 1.5rem;
-    }
-  }
-
-  // Hero-only headline size; the shared .marketing-heading is untouched.
-  .marketing-heading {
-    font-size: clamp(1.9rem, 1.05rem + 4.2vw, 3.6rem);
-    line-height: 1.08;
-    margin-bottom: 0.35em;
-    overflow-wrap: break-word;
-  }
-
-  .marketing-body {
-    font-size: 1.25em;
-    line-height: 1.6em;
-  }
-}
-
-.bot-hero-image {
-  position: relative;
-  display: block;
-  margin-top: 2rem;
-  padding: 0;
-  z-index: 1;
-
-  @media screen and (max-width: vars.$large) {
-    z-index: 2;
-    margin-top: 0;
-    margin-bottom: 0;
-  }
-
-  @media screen and (min-width: vars.$large) {
-    margin-right: -20%;
-  }
-
-  img {
-    position: relative;
-    display: block;
-    width: 100%;
-    max-width: 900px;
-    height: auto;
-    margin: 0 auto;
-  }
-}
-
-.hero-screenshot {
-  width: 95%;
-  flex-shrink: 0;
-  margin-right: -40%;
-  perspective: 1200px;
-
-  @media screen and (max-width: vars.$large) {
-    display: none;
-  }
-
-  picture {
-    display: block;
-    transform: rotateY(-15deg) rotateX(3deg);
-    border-radius: var(--mat-sys-corner-large, 16px);
-    filter: drop-shadow(0 22px 42px rgba(120, 74, 60, 0.32));
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--mat-sys-corner-large, 16px);
-    border: 1px solid var(--mat-sys-outline-variant);
-  }
+  // One band width for every transit line on the page.
+  --mkt-band: 24px;
 }
 
 .centered-block {
@@ -125,99 +18,256 @@
   width: 100%;
 }
 
-// Centers and caps the shared home body column; every section lines up on it.
-.home-sections {
-  // ~2.5% gutters on desktop, but never less than a 24px gutter on phones.
-  width: min(95%, 100% - var(--mkt-gutter));
-  max-width: var(--mkt-container-home);
-  margin: 0 auto;
+// Home dividers run the full width, like the hero and newsletter bands. The
+// border is pushed out with border-image, which overflow clipping can't cut.
+.home-sections > .divider {
+  border-image: linear-gradient(
+      var(--mat-sys-outline-variant),
+      var(--mat-sys-outline-variant)
+    )
+    1 / 1px 0 0 / 0 100vw;
 }
 
-// Newsletter signup card (composes the global .mkt-surface card primitive).
-.newsletter {
-  position: relative;
-  margin: 8px auto 0;
-  padding: clamp(28px, 4vw, 48px);
-  @include card-clip;
-  // Filled-cell accents on the corners/edges, clear of the centred copy + form.
-  @include grid-texture(
-    $cells:
-      (1 1 $cell-red-soft) (2 0 $cell-grey-soft) (0 3 $cell-grey)
-      (1 5 $cell-grey-soft) (0 6 $cell-red-soft) (33 0 $cell-grey-soft)
-      (34 1 $cell-red-soft) (35 2 $cell-grey) (34 4 $cell-grey-soft)
-      (35 5 $cell-red-soft)
-  );
+// Body sections on the page grey, all on one rhythm: the band owns the space,
+// so headings and blocks inside drop their own outer margins.
+.band {
+  padding-block: var(--mkt-section-lg);
 
-  .marketing-heading {
+  .centered-block {
+    padding-bottom: 0;
+  }
+
+  h2 {
     margin-top: 0;
-    color: var(--mat-sys-primary);
+  }
+
+  p:last-child {
+    margin-bottom: 0;
   }
 }
 
-.newsletter-sub {
-  max-width: 44ch;
-  margin: 8px auto 26px;
+// The last ask before the footer: one line, two ways in.
+
+// Centers and caps the shared home body column; every section lines up on it.
+.home-sections {
+  @include container;
+}
+
+// About copy keeps a reading measure; left-aligned on phones.
+.content.about {
+  max-width: 65ch;
+  margin-inline: auto;
+}
+
+.about {
+  @media screen and (max-width: vars.$small) {
+    text-align: left;
+  }
+}
+
+// Hero: copy left, product window cropped by the pane on the right.
+// One surface: the pane's bands run left under the copy and the hero clips them.
+.hero3 {
+  @include split-band-columns;
+  overflow: clip;
+  min-height: clamp(640px, calc(100vh - 65px), 960px);
+  // The sheet grey of the dotted bands, across copy and product alike.
+  background: var(--mat-sys-surface-container);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+
+  @media screen and (max-width: vars.$medium) {
+    min-height: 0;
+  }
+}
+
+.hero3__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  // Line the copy up with the centred page column used below.
+  padding-block: var(--mkt-section-lg) var(--mkt-section);
+  @include split-band-copy-inline;
+
+  @media screen and (min-width: vars.$medium + 1px) {
+    padding-right: var(--mkt-gutter);
+  }
+
+  .hero3__text {
+    margin-block: auto;
+  }
+}
+
+// Sheet grey on the whole hero, so the bands tie copy and product into one surface.
+.hero3__copy {
+  @include split-band-margin-dots;
+}
+
+.hero3__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gt-space-6);
+  max-width: 760px;
+}
+
+// Same voice as the auth brand pane: lead in full ink, the rest muted.
+.hero3__statement {
+  margin: 0;
+  font: var(--mat-sys-headline-medium);
+  font-size: clamp(2rem, 1rem + 2.6vw, 3.75rem);
+  text-wrap: balance;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 60%, transparent);
+
+  strong {
+    display: block;
+    font-weight: 500;
+    color: var(--mat-sys-on-surface);
+  }
+}
+
+// "error" gets flagged like a linter error: one red squiggle with round ends
+// draws in under it once and stays.
+.lint {
+  position: relative;
+  display: inline-block;
+}
+
+.lint__line {
+  position: absolute;
+  left: 0;
+  bottom: -0.1em;
+  width: 100%;
+  height: 0.2em;
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: var(--mat-sys-primary);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-dasharray: 1 2;
+    animation: lint 0.8s cubic-bezier(0.3, 0, 0.2, 1) 0.6s backwards;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes lint {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+}
+
+.hero3__sub {
+  margin: 0;
+  max-width: 46ch;
+  font: var(--mat-sys-body-large);
+  line-height: 1.6;
   color: var(--mat-sys-on-surface-variant);
 }
 
-.subscribe-wrapper {
-  display: flex;
-  gap: 0 20px;
-  max-width: 500px;
-  margin: 0 auto;
+.hero3__pane {
+  position: relative;
+  isolation: isolate;
+  // Spots sit on the band corners and crossings (see heroBands in the ts).
+  @include dot-spots(
+    (
+      (92px 100px 150px),
+      (430px 160px 170px),
+      (60px 520px 160px),
+      (680px 76px 150px)
+    )
+  );
 
-  @media screen and (max-width: vars.$small) {
-    flex-direction: column;
+  @media screen and (max-width: vars.$medium) {
+    min-height: clamp(300px, 70vw, 460px);
+  }
+}
 
-    button {
-      width: 100%;
+// Inset from the top and left, cropped by the pane on the right and bottom.
+// Side by side, the corner leaves room for the bands (see heroBands in the ts).
+.hero3__window {
+  position: absolute;
+  top: 12%;
+  left: 9%;
+  right: -14%;
+  bottom: -8%;
+
+  @media screen and (min-width: vars.$medium + 1px) {
+    top: 184px;
+    left: 168px;
+  }
+}
+
+// The maps' x=0 is the pane's left edge (see heroBands in the ts).
+.hero3__bands {
+  position: absolute;
+  top: 0;
+  left: -2400px;
+
+  @media screen and (max-width: vars.$medium) {
+    display: none;
+  }
+}
+
+.hero3__bands--foot {
+  top: auto;
+  bottom: 0;
+}
+
+// ── Bugs: one playful scene on the left, the story on the right ─────────────
+// Poster: the field hangs from the copy's edge and bleeds off the left of the
+// band; stacked, it sits under the copy. Tiles keep one size range throughout.
+.band--bugs {
+  --bugs-tile: clamp(72px, 7vw, 104px);
+  --bugs-gap: 8px;
+  --bugs-pitch: calc(var(--bugs-tile) + var(--bugs-gap));
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+// Fills the band's left half with whole tiles, flush to both hairlines.
+.bugs__field {
+  position: absolute;
+  inset: 0 calc(50% + var(--mkt-gutter)) 0 0;
+  z-index: -1;
+  --glyph-rows: 6;
+
+  @media screen and (max-width: vars.$medium) {
+    inset: auto 0 0;
+    height: calc(var(--bugs-pitch) * 3 - var(--bugs-gap));
+    --glyph-rows: 3;
+  }
+}
+
+.bugs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--mkt-gutter);
+
+  .bugs__copy {
+    grid-column: 2;
+  }
+
+  @media screen and (max-width: vars.$medium) {
+    grid-template-columns: 1fr;
+    padding-bottom: calc(var(--bugs-pitch) * 3 - var(--bugs-gap));
+
+    .bugs__copy {
+      grid-column: 1;
     }
   }
-
-  .mc-field-group {
-    flex: 1;
-
-    mat-form-field {
-      width: 100%;
-    }
-  }
-
-  .clear:last-child {
-    align-self: flex-start;
-    margin-top: 9px;
-
-    @media screen and (max-width: vars.$small) {
-      align-self: stretch;
-      margin-top: 0;
-    }
-  }
 }
 
-.squiggle {
-  // `text-decoration: wavy` can't animate, so the wave is an inline-SVG
-  // background drifting one wavelength on a loop; reduced-motion pins it.
-  font-size: inherit;
-  padding-bottom: 6px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'><path d='M0 3 Q6 0 12 3 T24 3' fill='none' stroke='%23b3261e' stroke-width='2' stroke-linecap='round'/></svg>");
-  background-repeat: repeat-x;
-  background-position: 0 100%;
-  background-size: 24px 6px;
-  animation: squiggle-drift 1.8s linear infinite;
-}
+.bugs__copy {
+  max-width: 58ch;
 
-@keyframes squiggle-drift {
-  to {
-    background-position: 24px 100%;
+  h2 {
+    margin-top: 0;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .squiggle {
-    animation: none;
-  }
-}
-
-.main-promo-section {
-  // Top spacing comes from the shared .divider rhythm.
-  padding-bottom: 40px;
 }
