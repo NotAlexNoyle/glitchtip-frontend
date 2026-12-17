@@ -20,7 +20,7 @@ const sdkSeo: ResolveFn<PageSeo> = (route) => {
         title: `${name} SDK`,
         description: `Set up the ${name} SDK to send errors and performance data to GlitchTip.`,
       }
-    : {};
+    : { title: "SDK not found", robots: "noindex" };
 };
 
 export default [
