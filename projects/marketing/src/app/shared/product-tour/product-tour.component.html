@@ -1,0 +1,58 @@
+<div class="tour__frame tour__frame--list">
+  <picture>
+    <source
+      [srcset]="srcset(list(), 'avif')"
+      [sizes]="sizes()"
+      type="image/avif"
+    />
+    <img
+      [src]="src(list())"
+      [srcset]="srcset(list(), 'webp')"
+      [sizes]="sizes()"
+      [alt]="alt()"
+      width="2600"
+      height="2203"
+      [attr.loading]="priority() ? null : 'lazy'"
+      [attr.fetchpriority]="priority() ? 'high' : null"
+      decoding="async"
+    />
+  </picture>
+  @if (detail()) {
+    <span class="tour__hover"></span>
+  }
+</div>
+@if (detail(); as detail) {
+  <div class="tour__frame tour__frame--detail">
+    @for (part of ["pan", "chrome"]; track part) {
+      <!-- The page pans; a clipped copy keeps the app chrome pinned. -->
+      <picture class="tour__{{ part }}">
+        <source
+          [srcset]="srcset(detail, 'avif')"
+          [sizes]="sizes()"
+          type="image/avif"
+        />
+        <img
+          [src]="src(detail)"
+          [srcset]="srcset(detail, 'webp')"
+          [sizes]="sizes()"
+          alt=""
+          width="2600"
+          height="2732"
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
+        />
+      </picture>
+    }
+    <span class="tour__back"></span>
+  </div>
+}
+@if (detail()) {
+  <div class="tour__track" aria-hidden="true">
+    <!-- Brand pointer: charcoal arrowhead, white ring, rounded corners. -->
+    <svg class="tour__cursor" viewBox="1 1 22 22" aria-hidden="true">
+      <path class="tour__cursor-ring" d="M4 4l16 6.4-6.6 3-3 6.6z" />
+      <path class="tour__cursor-head" d="M4 4l16 6.4-6.6 3-3 6.6z" />
+    </svg>
+  </div>
+}

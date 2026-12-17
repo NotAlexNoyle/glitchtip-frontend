@@ -1,208 +1,207 @@
 @use "../../../../../../src/assets/styles/variables" as vars;
-@use "../../styles/grid-texture" as *;
+@use "../../styles/split-band" as *;
+@use "../../../../../../src/assets/styles/controls" as controls;
+@use "../../styles/touch" as touch;
 
+// A full-width band like the hero, mirrored: product pane left, feature copy right.
 :host {
+  --tour-time: 10s;
   display: block;
+  border-block: 1px solid var(--mat-sys-outline-variant);
 }
 
-// Flat pills; the active one fills with the brand colour.
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 22px;
+.panel {
+  @include split-band-columns($copy: right);
+}
 
-  @media screen and (max-width: vars.$large) {
+.panel-copy {
+  // A grid item: without this the scrolling tab row's width stretches it.
+  min-width: 0;
+  align-self: center;
+  padding-block: var(--mkt-section-lg);
+  @include split-band-copy-inline($copy: right);
+  @include split-band-sheet($copy: right);
+
+  // Copy stays first in the DOM (and when stacked); side by side it goes right.
+  @media screen and (min-width: vars.$medium + 1px) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
   }
 }
 
-.tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  cursor: pointer;
-  border: 1px solid var(--mat-sys-outline-variant);
-  border-radius: var(--mat-sys-corner-full, 8px);
-  background: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
+// Tabs
+// One row of equal tabs on a hairline, so the underlines read as four steps.
+.tabs {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--gt-space-2);
+  // Material's tab divider colour, so these match the mat-tab rows.
+  border-bottom: 1px solid var(--mat-sys-surface-variant);
+}
 
-  &:hover {
-    border-color: color-mix(
-      in srgb,
-      var(--mat-sys-primary) 45%,
-      var(--mat-sys-outline-variant)
-    );
+.tab {
+  position: relative;
+  padding: 0 0 var(--gt-space-3);
+  @include touch.target;
+  text-align: start;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: var(--mat-sys-title-medium);
+  font-weight: 500;
+  color: var(--mat-sys-on-surface-variant);
+  transition: color 0.2s ease;
+
+  &:hover,
+  &[aria-selected="true"] {
+    color: var(--mat-sys-on-surface);
   }
 
   &:focus-visible {
     outline: 2px solid var(--mat-sys-primary);
-    outline-offset: 2px;
-  }
-
-  &.is-active {
-    background: var(--mat-sys-primary);
-    border-color: var(--mat-sys-primary);
-    color: var(--mat-sys-on-primary);
-  }
-
-  @media screen and (max-width: vars.$large) {
-    padding: 8px 14px;
-    gap: 6px;
+    outline-offset: 4px;
+    border-radius: vars.$shape-radius;
   }
 }
 
-.tab-icon {
-  color: var(--mat-sys-primary);
-  width: 20px;
-  height: 20px;
-  font-size: 20px;
-
-  .tab.is-active & {
-    color: var(--mat-sys-on-primary);
-  }
-}
-
-.tab-title {
-  font-weight: 600;
-  font-size: 0.98rem;
-  line-height: 1.1;
-  white-space: nowrap;
-
-  @media screen and (max-width: vars.$large) {
-    font-size: 0.9rem;
-  }
-}
-
-// Card (composes the global .mkt-surface); grid areas reorder head/media/body
-// when it stacks on mobile.
-.panel {
-  position: relative;
+// Active copy
+.copies {
   display: grid;
-  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
-  grid-template-areas:
-    "head  media"
-    "body  media";
-  align-items: start;
-  gap: 8px clamp(48px, 6vw, 88px);
-  padding: clamp(28px, 3.5vw, 52px);
-  @include card-clip;
-  // Filled-cell accents, clear of the copy.
-  @include grid-texture(
-    $cells:
-      (1 0 $cell-grey-soft) (4 0 $cell-red-soft) (17 0 $cell-grey-soft)
-      (18 1 $cell-red-soft) (33 0 $cell-grey-soft) (34 1 $cell-red-soft)
-      (35 0 $cell-grey) (35 3 $cell-red-soft) (34 5 $cell-grey-soft)
-      (0 2 $cell-grey-soft) (0 5 $cell-red-soft) (0 8 $cell-grey-soft)
-  );
-
-  @media screen and (max-width: vars.$large) {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "head"
-      "media"
-      "body";
-    gap: 20px;
-  }
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: var(--gt-space-5);
 }
 
-.panel-head {
-  grid-area: head;
-
-  .marketing-eyebrow {
-    margin: 0;
-  }
-
-  .marketing-subheading {
-    margin: 6px 0 0;
-    font-size: clamp(1.7rem, 1.1rem + 1.8vw, 2.4rem);
-    line-height: 1.1;
-  }
-}
-
-.panel-body {
-  grid-area: body;
-  align-self: start;
+.copy {
+  grid-area: 1 / 1;
   max-width: 46ch;
+  visibility: hidden;
+  opacity: 0;
+
+  &--active {
+    visibility: visible;
+    opacity: 1;
+    animation: feature-fade-in 0.25s ease both;
+  }
+
+  .heading {
+    margin: 0;
+    text-wrap: balance;
+  }
 
   .marketing-body {
-    margin: 0;
+    margin: var(--gt-space-3) 0 0;
     color: var(--mat-sys-on-surface-variant);
   }
 }
 
-.panel-media {
-  grid-area: media;
-  align-self: center;
-  perspective: 1200px;
+// The active tab's underline, over the row's hairline.
+.underline {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--mat-sys-on-surface);
+}
 
-  .screenshot {
-    display: block;
-    // Slight lean for depth, echoing the hero screenshot.
-    transform: rotateY(-7deg) rotateX(2deg);
+.points {
+  display: grid;
+  gap: var(--gt-space-3);
+  margin: var(--gt-space-5) 0 0;
+  padding: 0;
+  list-style: none;
 
-    ::ng-deep img {
-      display: block;
-      // Oversized on purpose; the panel clips the right edge.
-      width: calc(100% + clamp(56px, 9vw, 168px));
-      max-width: none;
-      height: auto;
-      // All feature screenshots share this ratio; reserving it prevents the
-      // panel collapsing while a newly selected tab's image loads.
-      aspect-ratio: 1067 / 757;
-      border-radius: var(--mat-sys-corner-large, 16px);
-      border: 1px solid var(--mat-sys-outline-variant);
-      // box-shadow, not drop-shadow: the rounded-rect shadow path is far
-      // cheaper to re-rasterize when tab switches recreate the panel.
-      box-shadow: 0 18px 32px
-        color-mix(in srgb, var(--mat-sys-shadow) 18%, transparent);
-    }
-  }
-
-  @media screen and (max-width: vars.$large) {
-    .screenshot {
-      transform: none;
-    }
-
-    .screenshot ::ng-deep img {
-      width: 100%;
-      box-shadow: none;
-    }
+  li {
+    display: flex;
+    gap: var(--gt-space-3);
+    align-items: flex-start;
+    font: var(--mat-sys-body-large);
+    line-height: 1.45;
   }
 }
 
-// The @for is keyed on the active index, so switching tabs recreates the panel
-// content and re-runs this fade-up. Small stagger gives copy → media motion.
-.panel-head,
-.panel-body,
-.panel-media {
-  animation: feature-panel-in 0.4s ease both;
+.point-icon {
+  flex: none;
+  @include controls.icon-size(20px);
+  // Centred on the first line of the point.
+  margin-top: calc((var(--mat-sys-body-large-line-height) - 20px) / 2);
+  color: var(--mat-sys-on-surface-variant);
 }
 
+// Media
 .panel-media {
-  animation-delay: 0.05s;
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(520px, 46vw, 760px);
+  border-right: 1px solid var(--mat-sys-outline-variant);
+
+  @media screen and (min-width: vars.$medium + 1px) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  // Stacked: the pane follows the copy under a top hairline.
+  @media screen and (max-width: vars.$medium) {
+    min-height: clamp(300px, 72vw, 480px);
+    border-right: 0;
+    border-top: 1px solid var(--mat-sys-outline-variant);
+  }
 }
 
-@keyframes feature-panel-in {
+// Like the hero window, with the bottom fading into the pane.
+.panel-media > .window {
+  --tour-loop: var(--tour-time);
+  position: absolute;
+  top: 10%;
+  left: 9%;
+  right: -12%;
+  bottom: -4%;
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  animation: feature-fade-in 0.25s ease both;
+
+  @media screen and (max-width: vars.$medium) {
+    top: var(--gt-space-5);
+    left: var(--mkt-pad);
+    right: -40%;
+  }
+}
+
+// Phones: all four fit; a tab only grows past equal when its word needs it.
+@media screen and (max-width: vars.$medium) {
+  .tabs {
+    grid-auto-columns: minmax(max-content, 1fr);
+    gap: var(--gt-space-2);
+  }
+
+  // Centred, so a tab that fills its cell still has air on both sides.
+  .tab {
+    text-align: center;
+    font: var(--mat-sys-title-small);
+    font-weight: 500;
+    // Steps down to 13px on the narrowest phones so all four fit.
+    font-size: clamp(0.8125rem, 3.75vw, var(--mat-sys-title-small-size));
+  }
+
+  .copies {
+    margin-top: var(--gt-space-4);
+  }
+}
+
+// Switching only crossfades: nothing slides.
+@keyframes feature-fade-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel-head,
-  .panel-body,
-  .panel-media {
+  .copy--active,
+  .window {
     animation: none;
   }
 }

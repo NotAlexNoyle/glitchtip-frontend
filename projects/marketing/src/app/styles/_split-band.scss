@@ -1,0 +1,89 @@
+@use "../../../../../src/assets/styles/variables" as vars;
+@use "./side-pattern" as *;
+
+$-margin: calc((100vw - var(--mkt-container)) / 2);
+// Where the left copy column starts taking the extra width.
+$-grow-from: 1440px;
+
+// Split bands share one column rule so their pane edges line up.
+@mixin split-band-columns($copy: left) {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  @if $copy == right {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+
+  @media screen and (max-width: vars.$medium) {
+    grid-template-columns: 1fr;
+  }
+
+  // Wide screens: past $-grow-from the left copy takes the extra width, up to 55%.
+  @media screen and (min-width: vars.$large + 1px) {
+    grid-template-columns:
+      minmax(
+        0,
+        min(
+          55%,
+          max(100% * 5 / 11, 100% * 5 / 11 + (100vw - #{$-grow-from}) / 2)
+        )
+      )
+      minmax(0, 1fr);
+    @if $copy == right {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+}
+
+// Inline padding that lines band copy up with the centred page column.
+@mixin split-band-copy-inline($copy: left) {
+  $outer: max(var(--mkt-pad), #{$-margin});
+  padding-inline: $outer var(--mkt-gutter);
+  // Right-hand copy starts at the hairline, so it needs more room there.
+  @if $copy == right {
+    padding-inline: calc(var(--mkt-gutter) + var(--gt-space-4)) $outer;
+  }
+
+  // Stacked, there is no inner side: the page gutter on both.
+  @media screen and (max-width: vars.$medium) {
+    padding-inline: var(--mkt-pad);
+  }
+}
+
+// Dots in the copy half's free outer margin, fading toward the text and as it shrinks.
+@mixin split-band-margin-dots($copy: left) {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: min(330px, max(0px, #{$-margin} - 16px));
+    opacity: clamp(0, calc((#{$-margin} - 60px) / 140px), 1);
+    z-index: -1;
+    pointer-events: none;
+    @include dots;
+    $toward: if($copy == right, left, right);
+    $fade:
+      linear-gradient(to #{$toward}, #000, transparent),
+      linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+    mask-image: $fade;
+    mask-composite: intersect;
+    @if $copy == right {
+      right: 0;
+    } @else {
+      left: 0;
+    }
+
+    @media screen and (max-width: vars.$medium) {
+      display: none;
+    }
+  }
+}
+
+// The copy half's lighter sheet, with the margin dots.
+@mixin split-band-sheet($copy: left) {
+  @include split-band-margin-dots($copy);
+  background: var(--mat-sys-surface-container);
+}
