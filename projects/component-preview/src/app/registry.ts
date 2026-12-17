@@ -28,8 +28,12 @@ import { BrandLayoutPreview } from "./previews/brand-layout.preview";
 import { BrandSectionHeaderPreview } from "./previews/brand-section-header.preview";
 import { BrandCodeCardPreview } from "./previews/brand-code-card.preview";
 import { BrandPageShellPreview } from "./previews/brand-page-shell.preview";
-import { BrandBannerPreview } from "./previews/brand-banner.preview";
 import { BrandMotionPreview } from "./previews/brand-motion.preview";
+import { BrandBandsPreview } from "./previews/brand-bands.preview";
+import { BrandGlyphFieldPreview } from "./previews/brand-glyph-field.preview";
+import { BrandProductTourPreview } from "./previews/brand-product-tour.preview";
+import { BrandNewsletterPreview } from "./previews/brand-newsletter.preview";
+import { BrandFeatureSwitcherPreview } from "./previews/brand-feature-switcher.preview";
 import { BrandMarkdownPreview } from "./previews/brand-markdown.preview";
 import { BrandNotFoundPreview } from "./previews/brand-not-found.preview";
 import { BannersPreview } from "./previews/banners.preview";
@@ -446,11 +450,43 @@ export const PREVIEWS: PreviewEntry[] = [
     status: "stable",
   },
   {
-    id: "brand-banner",
-    label: "Banner",
+    id: "brand-bands",
+    label: "Bands",
     group: "Components",
     section: "brand",
-    component: BrandBannerPreview,
+    component: BrandBandsPreview,
+    status: "stable",
+  },
+  {
+    id: "brand-glyph-field",
+    label: "Glyph field",
+    group: "Components",
+    section: "brand",
+    component: BrandGlyphFieldPreview,
+    status: "stable",
+  },
+  {
+    id: "brand-product-tour",
+    label: "Product tour",
+    group: "Components",
+    section: "brand",
+    component: BrandProductTourPreview,
+    status: "stable",
+  },
+  {
+    id: "brand-feature-switcher",
+    label: "Feature switcher",
+    group: "Components",
+    section: "brand",
+    component: BrandFeatureSwitcherPreview,
+    status: "stable",
+  },
+  {
+    id: "brand-newsletter",
+    label: "Newsletter",
+    group: "Components",
+    section: "brand",
+    component: BrandNewsletterPreview,
     status: "stable",
   },
   {
