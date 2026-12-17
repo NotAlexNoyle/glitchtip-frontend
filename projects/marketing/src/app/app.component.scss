@@ -31,6 +31,7 @@ $narrow-desktop: vars.$medium;
 
   .logo {
     width: 140px;
+    height: auto;
 
     @media screen and (max-width: vars.$tablet) {
       width: 100px;
@@ -183,9 +184,10 @@ footer {
     }
   }
 
+  // Keeps the mark's own 200:232 shape; a square box squashed it.
   img {
     width: 48px;
-    height: 48px;
+    height: auto;
   }
 
   .colophon {
