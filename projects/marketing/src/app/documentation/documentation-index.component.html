@@ -8,7 +8,7 @@
 
   <div class="doc-landing__grid">
     @for (group of nav; track group.title) {
-      <section class="mkt-surface doc-card">
+      <section class="doc-card">
         <h2 class="marketing-small-heading">{{ group.title }}</h2>
         <p class="doc-card__summary">{{ group.summary }}</p>
         <ul>
@@ -28,7 +28,9 @@
                   target="_blank"
                   rel="noopener"
                   >{{ item.title
-                  }}<mat-icon class="doc-card__ext-icon">open_in_new</mat-icon></a
+                  }}<mat-icon class="doc-card__ext-icon"
+                    >open_in_new</mat-icon
+                  ></a
                 >
               }
             </li>

@@ -11,7 +11,7 @@ import {
   output,
 } from "@angular/core";
 import { takeUntilDestroyed, toObservable } from "@angular/core/rxjs-interop";
-import { Marked, RendererObject } from "marked";
+import { Marked, RendererObject, Tokens } from "marked";
 import { EMPTY, catchError, filter, of, switchMap } from "rxjs";
 import { lazyImages } from "./lazy-images";
 
@@ -34,6 +34,10 @@ export class MarkdownComponent {
       new Marked({
         hooks: { postprocess: lazyImages },
         renderer: this.renderer(),
+        // Untagged fences get language-text so they pick up the code block style.
+        walkTokens: (token) => {
+          if (token.type === "code") (token as Tokens.Code).lang ||= "text";
+        },
       }),
   );
 

@@ -18,7 +18,9 @@
           }}</time>
         }
         @if (post.description) {
-          <p class="blog-feature__desc marketing-body">{{ post.description }}</p>
+          <p class="blog-feature__desc marketing-body">{{
+            post.description
+          }}</p>
         }
         <span class="blog-feature__cta">Read post &#8594;</span>
       </a>
@@ -27,13 +29,15 @@
     @for (group of groupedByYear(); track group.year) {
       <section class="blog-year" mktReveal>
         @if (group.year) {
-          <h2 class="blog-year__label">{{ group.year }}</h2>
+          <h2 class="blog-year__label marketing-eyebrow">{{ group.year }}</h2>
         }
         <ul class="blog-list">
           @for (post of group.posts; track post.route) {
             <li class="blog-list__item">
               <a class="mkt-row blog-list__link" [routerLink]="[post.route]">
-                <h3 class="mkt-row__title blog-list__title">{{ post.title }}</h3>
+                <h3 class="mkt-row__title blog-list__title">{{
+                  post.title
+                }}</h3>
                 @if (post.date) {
                   <time class="blog-list__date" [dateTime]="post.date">{{
                     post.date | date: "longDate"

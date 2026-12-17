@@ -49,8 +49,6 @@ html {
 
 :root {
   --mkt-font-mono: #{marketing-font-files.$mono};
-  // Old page widths, until the pages that use them move to the shared frame.
-  --mkt-container-docs: 1500px;
 }
 
 body {

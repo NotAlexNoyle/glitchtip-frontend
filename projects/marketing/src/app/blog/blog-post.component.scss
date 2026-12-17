@@ -11,8 +11,8 @@
 // Header block: breadcrumb + title + date, separated from the body by a
 // hairline (the same idiom as the docs sub-bar).
 .blog-article__head {
-  margin-bottom: 32px;
-  padding-bottom: 24px;
+  margin-bottom: var(--gt-space-6);
+  padding-bottom: var(--gt-space-5);
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 
   h1 {
@@ -24,9 +24,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  font-size: 13px;
+  gap: var(--gt-space-2);
+  margin-bottom: var(--gt-space-3);
+  font: var(--mat-sys-body-medium);
   color: var(--mat-sys-on-surface-variant);
 
   a {
@@ -34,7 +34,8 @@
     text-decoration: none;
 
     &:hover {
-      color: var(--mat-sys-primary);
+      color: var(--mat-sys-on-surface);
+      text-decoration: underline;
     }
   }
 
@@ -49,7 +50,7 @@
 
 .blog-article__date {
   display: block;
-  margin-top: 10px;
+  margin-top: var(--gt-space-3);
   font: var(--mat-sys-body-small);
   color: var(--mat-sys-on-surface-variant);
 }
