@@ -1,30 +1,23 @@
-import { DatePipe, ViewportScroller, isPlatformBrowser } from "@angular/common";
+import { DatePipe, isPlatformBrowser } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import {
   Component,
   OnInit,
   ElementRef,
   PLATFORM_ID,
-  DestroyRef,
   inject,
   signal,
   computed,
   ChangeDetectionStrategy,
 } from "@angular/core";
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { toSignal } from "@angular/core/rxjs-interop";
+import { map } from "rxjs";
 import { PageShellComponent } from "../shared/page-shell/page-shell.component";
 import { addCodeCopyButtons } from "../shared/code-copy";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { MarkdownComponent } from "../shared/markdown/markdown.component";
-import { SeoService } from "../shared/seo.service";
 import { HighlightService } from "../shared/highlight.service";
-
-interface BlogFrontMatter {
-  title: string;
-  description?: string;
-  image?: string;
-  date?: string;
-}
+import { BlogPost } from "./blog-post.resolver";
 
 interface BlogRef {
   title: string;
@@ -43,18 +36,22 @@ interface BlogRef {
 export class BlogPostComponent implements OnInit {
   private http = inject(HttpClient);
   private route = inject(ActivatedRoute);
-  private seo = inject(SeoService);
   private highlight = inject(HighlightService);
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private viewportScroller = inject(ViewportScroller);
   private platformId = inject(PLATFORM_ID);
-  private destroyRef = inject(DestroyRef);
 
-  protected readonly title = signal<string | null>(null);
-  protected readonly cleanedMarkdown = signal<string | null>(null);
-  protected readonly postDate = signal<string | null>(null);
+  private readonly post = toSignal(
+    this.route.data.pipe(map((data) => data["seo"] as BlogPost)),
+    { requireSync: true },
+  );
+  protected readonly title = computed(() => this.post().title);
+  protected readonly cleanedMarkdown = computed(() => this.post().markdown);
+  protected readonly postDate = computed(() => this.post().publishedTime);
 
-  private readonly slug = signal("");
+  private readonly slug = toSignal(
+    this.route.paramMap.pipe(map((params) => params.get("slug") ?? "")),
+    { requireSync: true },
+  );
   private readonly index = signal<BlogRef[] | null>(null);
 
   /**
@@ -85,34 +82,6 @@ export class BlogPostComponent implements OnInit {
     this.http
       .get<BlogRef[]>("/blog/blogIndex.json")
       .subscribe((data) => this.index.set(data));
-
-    // React to slug changes: the router reuses this component when navigating
-    // between posts (via the pager), so a one-shot snapshot read would go stale.
-    this.route.paramMap
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((params) => {
-        const slug = params.get("slug") ?? "";
-        this.slug.set(slug);
-        this.title.set(null);
-        this.cleanedMarkdown.set(null);
-        this.viewportScroller.scrollToPosition([0, 0]);
-        this.http
-          .get(`/blog/${slug}.md`, { responseType: "text" })
-          .subscribe((data) => {
-            const { frontMatter, markdown } = this.parseFrontMatter(data);
-            const date = frontMatter.date || this.dateFromSlug(slug) || null;
-            this.title.set(frontMatter.title);
-            this.postDate.set(date);
-            this.cleanedMarkdown.set(markdown);
-            this.seo.setPageSeo({
-              title: frontMatter.title,
-              description: frontMatter.description,
-              image: frontMatter.image,
-              type: "article",
-              publishedTime: date ?? undefined,
-            });
-          });
-      });
   }
 
   onReady(): void {
@@ -121,35 +90,5 @@ export class BlogPostComponent implements OnInit {
     }
     this.highlight.highlightAll();
     addCodeCopyButtons(this.host.nativeElement);
-  }
-
-  private parseFrontMatter(raw: string): {
-    frontMatter: BlogFrontMatter;
-    markdown: string;
-  } {
-    const match = raw.match(/^---\n([\s\S]*?)\n---\n?/);
-    if (!match) {
-      return { frontMatter: { title: "" }, markdown: raw };
-    }
-    const body = raw.slice(match[0].length);
-    const fields: Record<string, string> = {};
-    for (const line of match[1].split("\n")) {
-      const kv = line.match(/^(\w+):\s*"?([^"]*?)"?\s*$/);
-      if (kv) fields[kv[1]] = kv[2];
-    }
-    return {
-      frontMatter: {
-        title: fields.title || "",
-        description: fields.description || undefined,
-        image: fields.image || undefined,
-        date: fields.date || undefined,
-      },
-      markdown: body,
-    };
-  }
-
-  private dateFromSlug(slug: string): string | undefined {
-    const match = slug.match(/^(\d{4}-\d{2}-\d{2})/);
-    return match ? match[1] : undefined;
   }
 }
