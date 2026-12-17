@@ -1,29 +1,10 @@
 # Getting started with uptime monitoring
 
-An uptime monitor will send requests to or await requests from your app at regular intervals to confirm your app is up and running. Having GlitchTip monitor your site’s status is as easy as filling out the “Create a New Uptime Monitor” form. Here are some tips in case you are wondering what settings you should choose.
+An uptime monitor will send requests to or await requests from your app at regular intervals to confirm your app is up and running. Having GlitchTip monitor your site’s status is as easy as filling out the **New monitor** form. Here are some tips in case you are wondering what settings you should choose.
 
-<div style="width: 800px; max-width: 100%; margin: 0 auto;">
-    <picture>
-        <source
-            type="image/webp"
-            srcset="
-                /assets/screenshots/new-monitor@1x.webp,
-                /assets/screenshots/new-monitor@2x.webp 2x,
-                /assets/screenshots/new-monitor@3x.webp 3x,
-            "
-        />
-        <img
-            src="/assets/screenshots/new-monitor@1x.png"
-            srcset="
-                /assets/screenshots/new-monitor@1x.png,
-                /assets/screenshots/new-monitor@2x.png 2x,
-                /assets/screenshots/new-monitor@3x.png 3x,
-            "
-            loading="lazy"
-            alt="Screenshot of GlitchTip's new uptime monitor creation form."
-        />
-    </picture>
-</div>
+<img src="/assets/documentation/new-monitor@1x.webp" srcset="/assets/documentation/new-monitor@2x.webp 2x"
+     width="1000" height="1060" loading="lazy"
+     alt="The New monitor form for a Ping monitor on https://shop.example.com/ linked to the storefront-web project." />
 
 ## Monitor type
 
@@ -46,3 +27,11 @@ This is for POST and GET monitors. When it sends a request to your app, GlitchTi
 ## Interval
 
 The frequency at which requests will be sent to or expected from your app. For those using GlitchTip's hosted service, it is worth bearing in mind that each request counts as event for your organization’s subscription.
+
+## Monitor list
+
+The Uptime Monitors page lists every monitor with its recent checks, its current status and how long it has been in that status.
+
+<img src="/assets/documentation/uptime-monitors@1x.webp" srcset="/assets/documentation/uptime-monitors@2x.webp 2x"
+     width="1000" height="560" loading="lazy"
+     alt="The Uptime Monitors page listing six monitors, one with a recent short outage." />
