@@ -7,14 +7,16 @@
 
   <aside class="docs__sidebar" [class.is-open]="navOpen()">
     <nav class="docs-nav" aria-label="Documentation">
-      <a
-        class="docs-nav__home"
-        routerLink="/documentation"
-        routerLinkActive="is-active"
-        [routerLinkActiveOptions]="{ exact: true }"
-        (click)="navOpen.set(false)"
-        >Overview</a
-      >
+      <mat-nav-list>
+        <a
+          mat-list-item
+          routerLink="/documentation"
+          routerLinkActive="mdc-list-item--activated"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="navOpen.set(false)"
+          ><span matListItemTitle>Overview</span></a
+        >
+      </mat-nav-list>
       <mat-divider class="docs-nav__divider" />
       @for (group of nav; track group.title; let first = $first) {
         @if (!first) {
@@ -41,9 +43,9 @@
                   <a
                     mat-list-item
                     [routerLink]="['/documentation', item.slug]"
-                    routerLinkActive="is-active"
+                    routerLinkActive="mdc-list-item--activated"
                     (click)="navOpen.set(false)"
-                    >{{ item.title }}</a
+                    ><span matListItemTitle>{{ item.title }}</span></a
                   >
                 } @else {
                   <!-- Anything without a slug lives outside the docs shell (the
@@ -56,7 +58,7 @@
                     target="_blank"
                     rel="noopener"
                   >
-                    {{ item.title }}
+                    <span matListItemTitle>{{ item.title }}</span>
                     <mat-icon matListItemMeta class="docs-nav__ext"
                       >open_in_new</mat-icon
                     >

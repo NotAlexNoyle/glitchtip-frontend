@@ -15,13 +15,13 @@ import {
 import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
-import { MatIconModule } from "@angular/material/icon";
 import { RouterLink, ActivatedRoute } from "@angular/router";
+import { LinkRowComponent } from "../shared/link-row/link-row.component";
 import { PageShellComponent } from "../shared/page-shell/page-shell.component";
-import { SectionHeaderComponent } from "../shared/section-header/section-header.component";
 import { RevealDirective } from "../shared/reveal.directive";
 import { LinksService } from "../links.service";
 import { SupportChatService } from "../shared/support-chat.service";
+import { PanelComponent } from "src/app/shared/panel/panel.component";
 
 const SUPPORT_EMAIL = "support@glitchtip.com";
 const LICENSE_KEY_PATTERN = /^sub_[A-Za-z0-9]+$/;
@@ -61,15 +61,15 @@ const SUPPORT_CHANNELS: SupportChannel[] = [
 @Component({
   selector: "mkt-support",
   imports: [
+    PanelComponent,
     PageShellComponent,
-    SectionHeaderComponent,
     RevealDirective,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
-    MatIconModule,
     ReactiveFormsModule,
     RouterLink,
+    LinkRowComponent,
   ],
   templateUrl: "./support.component.html",
   changeDetection: ChangeDetectionStrategy.Eager,

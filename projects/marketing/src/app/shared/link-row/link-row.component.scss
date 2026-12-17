@@ -1,0 +1,62 @@
+@use "../../../../../../src/assets/styles/controls" as controls;
+:host {
+  display: block;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--gt-space-4);
+  min-height: var(--mkt-tap);
+  padding-block: var(--gt-space-4);
+  color: var(--mat-sys-on-surface);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none;
+
+    .title {
+      text-decoration: underline;
+    }
+
+    .go {
+      color: var(--mat-sys-on-surface);
+      transform: translateX(4px);
+    }
+  }
+}
+
+:host(.inset) .row {
+  padding-inline: var(--gt-space-4);
+}
+
+.icon,
+.go {
+  flex: none;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.go {
+  @include controls.icon-size(20px);
+  transition:
+    transform var(--mkt-duration) var(--mkt-ease),
+    color 0.15s ease;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gt-space-1);
+  min-width: 0;
+}
+
+.title {
+  font: var(--mat-sys-title-medium);
+  font-weight: 500;
+}
+
+.desc {
+  font: var(--mat-sys-body-large);
+  color: var(--mat-sys-on-surface-variant);
+}

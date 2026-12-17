@@ -1,3 +1,4 @@
+@use "../../../../../src/assets/styles/controls" as controls;
 .doc-landing__lede {
   max-width: 62ch;
   color: var(--mat-sys-on-surface-variant);
@@ -6,22 +7,21 @@
 .doc-landing__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 20px;
-  margin-top: 32px;
+  gap: var(--gt-space-5);
+  margin-top: var(--gt-space-6);
 }
 
-// Surface (fill + hairline + corner) comes from the global .mkt-surface class.
 .doc-card {
-  padding: 22px 24px;
+  padding: var(--gt-space-5) 0;
 
   h2 {
     // Type comes from the .marketing-small-heading tier on the element.
-    margin: 0 0 4px;
+    margin: 0 0 var(--gt-space-1);
   }
 
   .doc-card__summary {
-    margin: 0 0 14px;
-    font-size: 14px;
+    margin: 0 0 var(--gt-space-4);
+    font: var(--mat-sys-body-medium);
     color: var(--mat-sys-on-surface-variant);
   }
 
@@ -32,29 +32,28 @@
   }
 
   li {
-    margin: 7px 0;
+    margin: var(--gt-space-2) 0;
   }
 
   a {
     color: var(--mat-sys-on-surface);
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 400;
 
     &:hover {
-      color: var(--mat-sys-primary);
+      color: var(--mat-sys-on-surface);
+      text-decoration: underline;
     }
   }
 
   .doc-card__ext {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: var(--gt-space-1);
   }
 
   .doc-card__ext-icon {
-    font-size: 15px;
-    width: 15px;
-    height: 15px;
+    @include controls.icon-size(16px);
     color: var(--mat-sys-on-surface-variant);
   }
 }
