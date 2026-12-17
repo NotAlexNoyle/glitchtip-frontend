@@ -27,6 +27,6 @@ export const legalSeo: ResolveFn<PageSeo> = (route) => {
     title: page && (date ? `${page.title} (${date})` : page.title),
     description: page?.description,
     // Dated copies are archives of the current terms; keep them out of search.
-    robots: date ? "noindex" : undefined,
+    robots: date || !page ? "noindex" : undefined,
   };
 };

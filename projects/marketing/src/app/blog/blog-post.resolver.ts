@@ -1,7 +1,7 @@
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpErrorResponse } from "@angular/common/http";
 import { inject } from "@angular/core";
 import { ResolveFn } from "@angular/router";
-import { EMPTY, catchError, map } from "rxjs";
+import { EMPTY, catchError, map, of } from "rxjs";
 import { PageSeo } from "../shared/seo.service";
 
 /** A post's page metadata and its markdown body. */
@@ -15,8 +15,12 @@ export const blogPost: ResolveFn<BlogPost> = (route) => {
     .get(`/blog/${slug}.md`, { responseType: "text" })
     .pipe(
       map((raw) => toPost(slug, raw)),
-      // A failed load cancels the navigation, leaving the current page.
-      catchError(() => EMPTY),
+      // A missing post is noindexed; other failures cancel the navigation.
+      catchError((error: HttpErrorResponse) =>
+        error.status === 404
+          ? of({ title: "Post not found", robots: "noindex", markdown: "" })
+          : EMPTY,
+      ),
     );
 };
 
@@ -32,7 +36,8 @@ function toPost(slug: string, raw: string): BlogPost {
     description: fields.description || undefined,
     image: fields.image || undefined,
     type: "article",
-    publishedTime: fields.date || slug.match(/^\d{4}-\d{2}-\d{2}/)?.[0],
+    // Slug dates are ISO; some front matter says "April 9, 2021".
+    publishedTime: slug.match(/^\d{4}-\d{2}-\d{2}/)?.[0] || fields.date,
     author: fields.author || undefined,
     markdown: match ? raw.slice(match[0].length) : raw,
   };
