@@ -1,0 +1,37 @@
+<svg
+  [attr.viewBox]="box().join(' ')"
+  [attr.width]="box()[2]"
+  [attr.height]="box()[3]"
+>
+  <defs>
+    @for (b of bands(); track $index) {
+      <linearGradient
+        [id]="name() + '-band-' + $index"
+        gradientUnits="userSpaceOnUse"
+        [attr.x1]="b.fade[0]"
+        [attr.y1]="b.fade[1]"
+        [attr.x2]="b.fade[2]"
+        [attr.y2]="b.fade[3]"
+      >
+        <stop
+          offset="0"
+          [style.stop-color]="colors[b.color]"
+          [attr.stop-opacity]="faint()"
+        />
+        <stop
+          offset="1"
+          [style.stop-color]="colors[b.color]"
+          stop-opacity="0.85"
+        />
+      </linearGradient>
+    }
+  </defs>
+  @for (b of bands(); track $index) {
+    <path
+      [attr.d]="b.d"
+      [attr.stroke]="'url(#' + name() + '-band-' + $index + ')'"
+      [style.animation-delay.ms]="$index * 140"
+      pathLength="1"
+    />
+  }
+</svg>

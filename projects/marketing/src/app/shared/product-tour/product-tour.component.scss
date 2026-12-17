@@ -1,0 +1,345 @@
+@use "../../../../../../src/assets/styles/variables" as vars;
+
+// The window the stills play in; the overflow of the oversized stills is the crop.
+:host {
+  --tour-loop: 12s;
+  // Lets the stills size against the window's height, below.
+  container-type: size;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: vars.$surface-radius 0 0 0;
+  background: var(--mat-sys-surface-container-low);
+  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.25);
+}
+
+.tour__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  // Wider than the window and never shorter, so a tall pane never shows the shot's end.
+  width: max(118%, 118.1cqh);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// A single still keeps its own height in flow.
+:host(:not(.is-tour)) .tour__frame--list {
+  position: relative;
+}
+
+// A pointer state over a measured box: the row that opens, the back link.
+@mixin state-layer($box) {
+  position: absolute;
+  top: var(--#{$box}-top);
+  left: var(--#{$box}-left);
+  width: var(--#{$box}-width);
+  height: var(--#{$box}-height);
+  background: color-mix(in srgb, var(--mat-sys-on-surface) 8%, transparent);
+  opacity: 0;
+}
+
+// Slow in, slow out on every move, like a camera rather than a scrollbar.
+$glide: cubic-bezier(0.65, 0, 0.35, 1);
+
+// One loop: tap a row, the issue opens, scroll down and back, tap back to the list.
+:host(.is-tour) {
+  .tour__frame--list {
+    animation: tour-list var(--tour-loop) $glide infinite;
+  }
+
+  .tour__hover {
+    @include state-layer(hover);
+    animation: tour-hover var(--tour-loop) ease-out infinite;
+  }
+
+  .tour__frame--detail {
+    opacity: 0;
+    transform-origin: 30% 0;
+    animation:
+      tour-detail var(--tour-loop) $glide infinite,
+      tour-push var(--tour-loop) $glide infinite;
+  }
+
+  .tour__pan {
+    display: block;
+    will-change: transform;
+    animation: tour-pan var(--tour-loop) $glide infinite;
+  }
+
+  .tour__back {
+    @include state-layer(back);
+    border-radius: vars.$shape-radius;
+    animation: tour-back var(--tour-loop) ease-out infinite;
+  }
+
+  // The cursor's track is the list still's box, so it moves in its percentages.
+  .tour__track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max(118%, 118.1cqh);
+    aspect-ratio: 2600 / 2203;
+    pointer-events: none;
+    will-change: transform;
+    animation: tour-cursor-move var(--tour-loop) $glide infinite;
+  }
+
+  .tour__cursor {
+    display: block;
+    width: 2.3%;
+    height: auto;
+    overflow: visible;
+    opacity: 0;
+    transform-origin: 14% 14%;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.28));
+    animation: tour-cursor-tap var(--tour-loop) ease-out infinite;
+  }
+}
+
+// Same path twice: a wide white stroke rings it, a thin one rounds the head.
+.tour__cursor path {
+  stroke-linejoin: round;
+}
+
+.tour__cursor-ring {
+  fill: var(--mat-sys-surface-container-lowest);
+  stroke: var(--mat-sys-surface-container-lowest);
+  stroke-width: 4;
+}
+
+.tour__cursor-head {
+  fill: var(--mat-sys-on-surface);
+  stroke: var(--mat-sys-on-surface);
+  stroke-width: 1.5;
+}
+
+:host(:not(.is-tour)) .tour__track {
+  display: none;
+}
+
+// The app chrome pinned over the panning page: sidebar, top bar and the content panel's corner.
+.tour__chrome {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 4.19%,
+    6.78% 4.19%,
+    6.78% 4.84%,
+    6.1% 4.84%,
+    6.1% 100%,
+    0 100%
+  );
+}
+
+// Hold on the first frame until every still has decoded.
+:host(.is-loading) * {
+  animation-play-state: paused !important;
+}
+
+// Lazy stills stay unfetched until armed; without JS nothing is hidden.
+@media (scripting: enabled) {
+  :host(.is-tour:not(.is-armed)) .tour__frame--detail,
+  :host(.is-tour:not(.is-armed):not(.is-priority)) .tour__frame--list {
+    display: none;
+  }
+}
+
+// Timeline, in % of the loop:
+// 0 to 20 cursor glides to the row · 22 to 30 hover, tap · 30 to 32 the issue opens
+// 36 to 62 scroll down with a slight push-in · 62 to 68 hold · 68 to 80 scroll back up
+// 76 to 84 cursor to back · 85 to 88 tap · 88 to 90 the list returns.
+
+@keyframes tour-list {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  32%,
+  88% {
+    opacity: 0;
+  }
+  90%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes tour-detail {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  32%,
+  88% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tour-push {
+  0%,
+  36% {
+    transform: none;
+  }
+  62%,
+  68% {
+    transform: scale(1.03);
+  }
+  80%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes tour-hover {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  22%,
+  27% {
+    opacity: 1;
+    background: color-mix(in srgb, var(--mat-sys-on-surface) 8%, transparent);
+  }
+  28%,
+  30% {
+    opacity: 1;
+    background: color-mix(in srgb, var(--mat-sys-on-surface) 14%, transparent);
+  }
+  32%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tour-pan {
+  0%,
+  36% {
+    transform: none;
+  }
+  62%,
+  68% {
+    transform: translateY(var(--tour-pan));
+  }
+  80%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes tour-back {
+  0%,
+  83% {
+    opacity: 0;
+  }
+  84%,
+  86% {
+    opacity: 1;
+    background: color-mix(in srgb, var(--mat-sys-on-surface) 8%, transparent);
+  }
+  87%,
+  88% {
+    opacity: 1;
+    background: color-mix(in srgb, var(--mat-sys-on-surface) 14%, transparent);
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+
+// The back link sits on the detail still, which is 2732/2203 the list's height.
+$row-x: calc(var(--hover-left) + var(--hover-width) * 0.3);
+$row-y: calc(var(--hover-top) + var(--hover-height) * 0.45);
+$back-x: calc(var(--back-left) + var(--back-width) * 0.55);
+$back-y: calc((var(--back-top) + var(--back-height) * 0.5) * 1.2402);
+
+@keyframes tour-cursor-move {
+  0%,
+  6% {
+    transform: translate(58%, 72%);
+  }
+  20%,
+  31% {
+    transform: translate($row-x, $row-y);
+  }
+  40% {
+    transform: translate(52%, 50%);
+  }
+  74% {
+    transform: translate(40%, 30%);
+  }
+  84%,
+  90% {
+    transform: translate($back-x, $back-y);
+  }
+  100% {
+    transform: translate(58%, 72%);
+  }
+}
+
+@keyframes tour-cursor-tap {
+  0%,
+  4% {
+    opacity: 0;
+  }
+  8%,
+  27% {
+    opacity: 1;
+    transform: none;
+  }
+  28.5% {
+    transform: scale(0.85);
+  }
+  30%,
+  34% {
+    opacity: 1;
+    transform: none;
+  }
+  38%,
+  72% {
+    opacity: 0;
+  }
+  76%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+  87% {
+    transform: scale(0.85);
+  }
+  88%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+
+// Reduced motion: the list only.
+@media (prefers-reduced-motion: reduce) {
+  :host(.is-tour) {
+    .tour__frame--list,
+    .tour__hover,
+    .tour__frame--detail,
+    .tour__pan,
+    .tour__back,
+    .tour__track,
+    .tour__cursor {
+      animation: none;
+    }
+  }
+}
