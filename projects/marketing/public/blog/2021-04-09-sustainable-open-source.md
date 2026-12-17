@@ -23,11 +23,11 @@ GlitchTip development involves paying programmers, designers, illustrators, and 
             "
         />
         <img
-            src="/assets/blog-images/hungry-cat@1x.png"
+            src="/assets/blog-images/hungry-cat@1x.jpg"
             srcset="
-                /assets/blog-images/hungry-cat@1x.png,
-                /assets/blog-images/hungry-cat@2x.png 2x,
-                /assets/blog-images/hungry-cat@3x.png 3x,
+                /assets/blog-images/hungry-cat@1x.jpg,
+                /assets/blog-images/hungry-cat@2x.jpg 2x,
+                /assets/blog-images/hungry-cat@3x.jpg 3x,
             "
             alt="Cat treats are not free, and neither is software development"
         />
