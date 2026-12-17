@@ -9,52 +9,40 @@ import {
 import { MatTabsModule } from "@angular/material/tabs";
 import { LinksService } from "../../links.service";
 import { environment } from "src/environments/environment";
-import {
-  MatCard,
-  MatCardContent,
-  MatCardHeader,
-  MatCardTitle,
-} from "@angular/material/card";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIcon } from "@angular/material/icon";
 import { MatTooltip } from "@angular/material/tooltip";
 import { MatExpansionModule } from "@angular/material/expansion";
-import { MatDivider } from "@angular/material/divider";
 import { MatButtonToggleModule } from "@angular/material/button-toggle";
-import { DecimalPipe } from "@angular/common";
+import { DecimalPipe, NgTemplateOutlet } from "@angular/common";
+import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { PricingAddonCardComponent } from "../pricing-addon-card/pricing-addon-card.component";
 import { hostedFaqs, selfHostedFaqs } from "./payment-faqs";
-import { planOptions, selfHostedPlanOptions } from "./payment-plans";
+import {
+  PlanOption,
+  planOptions,
+  selfHostedPlanOptions,
+} from "./payment-plans";
 
-/**
- * Copied HTML from the frontend version of this, pulled some data that is
- * currently in use and hardcoded here, and sharing the SCSS file
- */
 @Component({
   selector: "mkt-payment",
   templateUrl: "./payment.component.html",
   imports: [
     DecimalPipe,
     MatTabsModule,
-    MatCard,
-    MatCardContent,
-    MatCardTitle,
-    MatCardHeader,
+    NgTemplateOutlet,
+    PanelComponent,
     MatIcon,
     MatTooltip,
     MatExpansionModule,
-    MatDivider,
     MatButtonModule,
     MatButtonToggleModule,
     RouterLink,
     PricingAddonCardComponent,
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrls: [
-    "../../../../../../src/app/settings/subscription/payment/payment.component.scss",
-    "./payment.component.scss",
-  ],
+  styleUrls: ["./payment.component.scss"],
 })
 export class PaymentComponent implements OnInit {
   private links = inject(LinksService);
@@ -71,6 +59,18 @@ export class PaymentComponent implements OnInit {
   selfHostedFaqs = selfHostedFaqs;
   planOptions = planOptions;
   selfHostedPlanOptions = selfHostedPlanOptions;
+  // One billing toggle per tab, shown only where a plan has an annual price.
+  hostedHasAnnual = planOptions.some((p) => p.annualPrice);
+  selfHostedHasAnnual = selfHostedPlanOptions.some(
+    (p) => p.annualPrice && p.annualPrice !== "Custom",
+  );
+
+  ctaHref(product: PlanOption, hosted: boolean) {
+    if (hosted) return this.registerLink;
+    return product.paymentLinks
+      ? product.paymentLinks[this.billingPeriod()]
+      : product.ctaUrl;
+  }
 
   ngOnInit(): void {
     if (this.route.snapshot.queryParamMap.get("plan") === "self-hosted") {

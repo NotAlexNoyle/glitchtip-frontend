@@ -45,8 +45,18 @@ export class BrandSimpleTablePreview {
     "Use it for interactive product data; reach for the product Table pattern",
   ];
   readonly api: ApiRow[] = [
-    { name: "columns", type: "string[] (required)", default: "", description: "Header labels, one per column" },
-    { name: "rows", type: "string[][] (required)", default: "", description: "Each row is an array of cell strings, in column order" },
+    {
+      name: "columns",
+      type: "string[] (required)",
+      default: "",
+      description: "Header labels, one per column",
+    },
+    {
+      name: "rows",
+      type: "string[][] (required)",
+      default: "",
+      description: "Each row is an array of cell strings, in column order",
+    },
   ];
   readonly code = `<mkt-simple-table
   [columns]="['Plan', 'Events / mo', 'Price']"
