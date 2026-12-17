@@ -10,7 +10,7 @@ For more advanced use cases you can also configure your SDK to use different rat
 
 ### Are you GDPR compliant?
 
-GlitchTip is committed to user privacy and GDPR compliance. We minimize data collection, using cookies only for essential functionality like our chat widget (disabled by default in self-hosted GlitchTip). We use the privacy-respecting Plausible service for anonymized website analytics, which you can view publicly [here](https://plausible.io/glitchtip.com).
+GlitchTip is committed to user privacy and GDPR compliance. We minimize data collection, using cookies only for essential functionality like our chat widget (disabled by default in self-hosted GlitchTip). We use the privacy-respecting Plausible service for anonymized website analytics, and our [analytics dashboard is public](https://plausible.io/glitchtip.com).
 
 We are transparent about our data practices, and you can find detailed information in our [Privacy Policy](https://glitchtip.com/legal/privacy).
 
