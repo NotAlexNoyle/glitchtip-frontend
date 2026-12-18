@@ -68,19 +68,25 @@
   <div class="log-container">
     <gt-loading-overlay
       i18n-label
-      [loading]="isLoading()"
+      [loading]="isLoading() && loaded()"
       label="Loading logs"
       fullHeight
     >
       <div class="log-output">
-        @if (errors()?.length) {
-          <div class="log-empty">
-            <div class="log-error">
-              @for (error of errors(); track $index) {
-                <span>{{ error.msg || error }}</span>
-              }
-            </div>
-          </div>
+        @if (failed()) {
+          <gt-load-error
+            i18n-title
+            title="Logs could not be loaded"
+            [message]="errorMessage()"
+            (retry)="retry()"
+          />
+        } @else if (!loaded()) {
+          <gt-skeleton-rows
+            [columns]="['10.5rem', '3rem', '1fr']"
+            [rows]="8"
+            i18n-label
+            label="Loading logs"
+          />
         } @else if (logs(); as logs) {
           @if (logs.length > 0) {
             @for (log of logs; track log.id) {
@@ -106,7 +112,7 @@
                 >
               </div>
             }
-          } @else if (initialLoadComplete() && !isLoading()) {
+          } @else if (loaded() && !isLoading()) {
             @if (filtersActive()) {
               <gt-empty-state
                 tall
@@ -136,23 +142,24 @@
       </div>
     </gt-loading-overlay>
 
-    @if (hasNextPage() || isLoadingMore()) {
+    @if (reloadFailed()) {
       <div class="log-footer">
-        <button
-          mat-stroked-button
-          (click)="loadMore()"
-          [disabled]="isLoadingMore()"
-          class="load-more-btn"
-        >
-          @if (isLoadingMore()) {
-            <span i18n>Loading...</span>
-          } @else {
-            <div class="load-more-icon-text">
-              <mat-icon matButtonIcon>expand_more</mat-icon>
-              <span i18n>Load more</span>
-            </div>
-          }
-        </button>
+        <gt-load-error
+          i18n-title
+          title="Could not load logs"
+          [message]="errorMessage()"
+          (retry)="retry()"
+        />
+      </div>
+    } @else if (hasNextPage() || isLoadingMore()) {
+      <div class="log-footer">
+        <gt-loading-button
+          buttonStyle="stroked"
+          i18n-buttonText
+          buttonText="Load more"
+          [loading]="isLoadingMore()"
+          (buttonClick)="loadMore()"
+        />
       </div>
     }
   </div>

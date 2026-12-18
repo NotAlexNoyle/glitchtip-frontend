@@ -49,6 +49,8 @@ describe("ProjectListComponent footer", () => {
       canWrite = true,
       selected = "acme" as string | null,
       detailLoaded = true,
+      loaded = true,
+      failed = false,
     } = {},
   ) {
     const project = (i: number, orgId: number) => ({
@@ -81,7 +83,12 @@ describe("ProjectListComponent footer", () => {
         },
         {
           provide: ProjectsService,
-          useValue: { projects: signal(projects), retrieveProjects: () => {} },
+          useValue: {
+            projects: signal(loaded ? projects : []),
+            loaded: signal(loaded),
+            failed: signal(failed),
+            retrieveProjects: () => {},
+          },
         },
       ],
     });
@@ -142,5 +149,17 @@ describe("ProjectListComponent footer", () => {
     const el = render(11, true);
     expect(el.querySelectorAll("gt-list-row").length).toBe(11);
     expect(el.querySelector(".gt-panel__footer-actions a")).toBeNull();
+  });
+
+  it("shows skeleton rows, not the empty state, while projects load", () => {
+    const el = render(3, true, { loaded: false });
+    expect(el.querySelector("gt-skeleton-rows")).not.toBeNull();
+    expect(el.textContent).not.toContain("No projects yet");
+  });
+
+  it("says the projects failed to load instead of showing none", () => {
+    const el = render(3, true, { loaded: false, failed: true });
+    expect(el.querySelector("gt-load-error")).not.toBeNull();
+    expect(el.textContent).not.toContain("No projects yet");
   });
 });

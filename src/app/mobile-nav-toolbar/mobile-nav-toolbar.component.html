@@ -2,9 +2,11 @@
   <button matIconButton class="sidenav-toggle">
     <mat-icon>menu</mat-icon>
   </button>
-  @if (activeOrg) {
-    <div class="active-org">
+  <div class="active-org">
+    @if (activeOrg) {
       <span>{{ activeOrg.name }}</span>
-    </div>
-  }
+    } @else {
+      <gt-skeleton width="7rem" />
+    }
+  </div>
 </mat-toolbar>

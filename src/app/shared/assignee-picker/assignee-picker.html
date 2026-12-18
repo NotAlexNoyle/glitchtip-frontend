@@ -89,10 +89,15 @@
           }
         }
       }
+      @if (loading()) {
+        <gt-skeleton-rows
+          [rows]="1"
+          i18n-label
+          label="Loading people and teams"
+        />
+      }
       <div role="status">
-        @if (loading()) {
-          <div class="note" i18n>Loading…</div>
-        } @else if (failed()) {
+        @if (failed() && !loading()) {
           <div class="note" i18n
             >Could not load everyone. Open again to retry.</div
           >

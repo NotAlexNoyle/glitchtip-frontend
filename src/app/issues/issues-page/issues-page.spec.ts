@@ -18,7 +18,7 @@ function setup(query?: string) {
     paginator: signal(undefined),
     loading: signal(false),
     initialLoad: signal(false),
-    initialLoadComplete: signal(true),
+    settled: signal(true),
     issuesWithSelected: signal([]),
     areAllSelected: signal(false),
     statsPeriod: signal("24h"),

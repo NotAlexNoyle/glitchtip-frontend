@@ -60,6 +60,7 @@ import {
   withAssignedFilter,
 } from "../assignee-query";
 import { IssueActor } from "../interfaces";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 
 /** What the list searches when the URL has no query. */
 const DEFAULT_QUERY = "is:unresolved";
@@ -69,6 +70,7 @@ const DEFAULT_QUERY = "is:unresolved";
   styleUrls: ["./issues-page.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    SkeletonRowsComponent,
     StatusPillComponent,
     MatTableModule,
     DataFilterBarComponent,
@@ -129,7 +131,7 @@ export class IssuesPage implements OnInit, OnDestroy {
   paginator = this.service.paginator;
   loading = this.service.loading;
   initialLoad = this.service.initialLoad;
-  initialLoadComplete = this.service.initialLoadComplete;
+  settled = this.service.settled;
   form = new FormGroup({
     query: new FormControl(""),
   });

@@ -7,12 +7,12 @@ import {
 } from "@angular/core";
 import { MatButtonModule } from "@angular/material/button";
 import { MatCardModule } from "@angular/material/card";
-import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { LoadingButtonComponent } from "src/app/shared/loading-button/loading-button.component";
 import type { OverageThrottleState } from "src/app/api/subscriptions/overage-throttle-state";
 
 @Component({
   selector: "gt-upgrade-banner",
-  imports: [MatCardModule, MatButtonModule, MatProgressSpinnerModule],
+  imports: [MatCardModule, MatButtonModule, LoadingButtonComponent],
   templateUrl: "./upgrade-banner.component.html",
   styleUrls: ["./upgrade-banner.component.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,

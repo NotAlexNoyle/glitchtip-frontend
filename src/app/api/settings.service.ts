@@ -1,6 +1,7 @@
 import { computed, effect, Injectable, inject } from "@angular/core";
 import { MicroSentryService } from "@micro-sentry/angular";
 import { apiResource } from "../shared/api/api-resource-factory";
+import { loadState } from "../shared/signal.utils";
 
 export const DSN_REGEXP =
   /^(?:(\w+):)\/\/(?:(\w+)(?::(\w+))?@)([\w.-]+)(?::(\d+))?\/(.+)/;
@@ -34,6 +35,12 @@ export class SettingsService {
   );
   serverTimeZone = computed(() => this.settings()?.serverTimeZone);
   initialLoad = computed(() => this.settingsResource.hasValue());
+  /** First load finished, with data or an error. */
+  settled = computed(
+    () =>
+      this.settingsResource.hasValue() || !this.settingsResource.isLoading(),
+  );
+  failed = loadState(this.settingsResource).failed;
   version = computed(() => this.settings()?.version);
   instanceName = computed(() => this.settings()?.glitchtipInstanceName);
   enabledFeatures = computed(() => this.settings()?.enabledFeatures ?? []);

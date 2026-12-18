@@ -119,40 +119,11 @@
   text-align: center;
 }
 
-.log-error {
-  color: var(--mat-sys-error);
-
-  ul {
-    margin-top: 8px;
-    padding-left: 20px;
-    text-align: left;
-  }
-}
-
 .log-footer {
   display: flex;
   justify-content: center;
   padding: 12px 16px;
   border-top: 1px solid var(--mat-sys-outline-variant);
-}
-
-.load-more-btn {
-  color: var(--mat-sys-on-surface-variant);
-  border-color: var(--mat-sys-outline-variant);
-
-  &:hover:not(:disabled) {
-    background: var(--mat-sys-surface-container-high);
-    color: var(--mat-sys-on-surface);
-  }
-
-  mat-icon {
-    margin-right: 4px;
-  }
-}
-
-.load-more-icon-text {
-  display: flex;
-  align-items: center;
 }
 
 // Responsive adjustments

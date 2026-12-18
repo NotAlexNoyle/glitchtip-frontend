@@ -1,12 +1,17 @@
 import { Injectable, computed } from "@angular/core";
 import { apiResource } from "../shared/api/api-resource-factory";
+import { loadState, resourceValue } from "../shared/signal.utils";
 
 @Injectable({
   providedIn: "root",
 })
 export class ProjectsService {
   #projectsResource = apiResource.fetchAll(() => ({ url: "/api/0/projects/" }));
-  projects = computed(() => this.#projectsResource.value() || []);
+  projects = computed(() => resourceValue(this.#projectsResource) ?? []);
+  readonly #state = loadState(this.#projectsResource);
+  /** Until loaded, an empty list means "not yet", not "none". */
+  loaded = this.#state.loaded;
+  failed = this.#state.failed;
   loading = computed(() => this.#projectsResource.isLoading());
   initialLoadComplete = computed(
     () => this.#projectsResource.hasValue() || !this.loading(),

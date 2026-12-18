@@ -34,6 +34,7 @@ import { LoadingOverlayComponent } from "src/app/shared/loading-overlay/loading-
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
 import { StatusPillComponent } from "src/app/shared/status-pill/status-pill.component";
 import { OrganizationsService } from "src/app/api/organizations.service";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 
 @Component({
   selector: "gt-monitor-list",
@@ -41,6 +42,7 @@ import { OrganizationsService } from "src/app/api/organizations.service";
   styleUrls: ["./monitor-list.component.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    SkeletonRowsComponent,
     RouterModule,
     TimeForPipe,
     MonitorChartComponent,
@@ -72,7 +74,7 @@ export class MonitorListComponent {
   monitors = this.service.monitors;
   paginator = this.service.paginator;
   loading = this.service.loading;
-  initialLoadComplete = this.service.initialLoadComplete;
+  settled = this.service.settled;
   errors = this.service.errors;
   canWriteProject = this.organizationsService.canWriteProject;
   hasError = this.service.hasError;

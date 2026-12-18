@@ -21,6 +21,9 @@ import { ListAppBar } from "../list-elements/list-app-bar/list-app-bar";
 import { stringArrAttribute, stringAttribute } from "../shared/shared.utils";
 import { EmptyStateComponent } from "../shared/empty-state/empty-state.component";
 import { LoadingOverlayComponent } from "../shared/loading-overlay/loading-overlay.component";
+import { LoadErrorComponent } from "../shared/load-error/load-error.component";
+import { LoadingButtonComponent } from "../shared/loading-button/loading-button.component";
+import { SkeletonRowsComponent } from "../shared/skeleton/skeleton-rows.component";
 import { FilterSearchComponent } from "../shared/filter-search/filter-search";
 import { SelectGhostDirective } from "../shared/select-ghost.directive";
 
@@ -43,6 +46,9 @@ import { SelectGhostDirective } from "../shared/select-ghost.directive";
     EmptyStateComponent,
     LoadingOverlayComponent,
     FilterSearchComponent,
+    LoadErrorComponent,
+    LoadingButtonComponent,
+    SkeletonRowsComponent,
   ],
   providers: [LogsService],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -68,11 +74,20 @@ export class Logs {
   displayedColumns = ["level", "timestamp", "service", "body"];
   logs = this.service.logs;
   errors = this.service.errors;
+  failed = this.service.failed;
+  reloadFailed = this.service.reloadFailed;
   isLoading = this.service.isLoading;
   isLoadingMore = this.service.isLoadingMore;
-  initialLoadComplete = this.service.initialLoadComplete;
+  loaded = this.service.loaded;
   hasNextPage = this.service.hasNextPage;
   hitCount = this.service.hitCount;
+
+  readonly errorMessage = computed(
+    () =>
+      this.errors()
+        ?.map((e: { msg?: string }) => e.msg ?? String(e))
+        .join(" ") ?? "",
+  );
 
   readonly filtersActive = computed(
     () =>
@@ -185,6 +200,10 @@ export class Logs {
       // A linked value can be missing from the recent names the API returns.
       names: value && !names.includes(value) ? [value, ...names] : names,
     };
+  }
+
+  retry() {
+    this.service.reload();
   }
 
   loadMore() {

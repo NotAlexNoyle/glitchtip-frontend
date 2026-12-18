@@ -6,7 +6,7 @@ import {
   getPaginationHeaders,
   getPaginator,
 } from "src/app/shared/pagination.utils";
-import { keepPreviousValue } from "src/app/shared/signal.utils";
+import { keepPreviousValue, resourceValue } from "src/app/shared/signal.utils";
 
 export type MonitorSort =
   | "status"
@@ -75,16 +75,16 @@ export class MonitorListService {
   });
   loading = computed(() => this.monitorsResource.isLoading());
   // Keep the last page visible during a reload so the table doesn't blank out.
-  #monitorsData = keepPreviousValue(() => this.monitorsResource.value()?.data);
+  #monitorsData = keepPreviousValue(() => resourceValue(this.monitorsResource)?.data);
   monitors = computed(() => this.#monitorsData() ?? []);
   pagination = keepPreviousValue(
-    () => this.monitorsResource.value()?.pagination,
+    () => resourceValue(this.monitorsResource)?.pagination,
   );
   paginator = computed(() => getPaginator(this.pagination()));
-  initialLoadComplete = computed(
+  settled = computed(
     () => this.monitorsResource.hasValue() || !this.loading(),
   );
-  errors = computed(() => this.monitorsResource.value()?.errors?.detail);
-  hasError = computed(() => !!this.monitorsResource.value()?.errors);
+  errors = computed(() => resourceValue(this.monitorsResource)?.errors?.detail);
+  hasError = computed(() => !!resourceValue(this.monitorsResource)?.errors);
   activeOrganizationSlug = this.organizationsService.activeOrganizationSlug;
 }

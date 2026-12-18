@@ -15,20 +15,12 @@
           </p>
         }
         <div class="banner-actions">
-          <button
-            mat-flat-button
-            color="primary"
-            class="resend-button"
-            [disabled]="resending"
-            (click)="onResend()"
-          >
-            <span [style.visibility]="resending ? 'hidden' : 'visible'" i18n
-              >Resend verification email</span
-            >
-            @if (resending) {
-              <mat-spinner class="resend-button-spinner" diameter="18" />
-            }
-          </button>
+          <gt-loading-button
+            i18n-buttonText
+            buttonText="Resend verification email"
+            [loading]="resending"
+            (buttonClick)="onResend()"
+          />
           <button mat-stroked-button (click)="onRefresh()" i18n>
             I've verified — refresh
           </button>

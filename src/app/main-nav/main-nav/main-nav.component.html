@@ -55,6 +55,9 @@
       } @else {
         <div class="org-dropdown-container">
           <span gtSelectGhost class="org-select">
+            @if (!organizationsInitialLoad()) {
+              <gt-skeleton class="org-select__name" width="8rem" />
+            }
             <mat-select
               #orgSelect
               data-cy="orgSelect"
@@ -214,7 +217,9 @@
       </mat-nav-list>
 
       <mat-menu #orgMenu="matMenu" class="nav-menu" xPosition="after">
-        @if (activeOrganization()) {
+        @if (!activeOrganization()) {
+          <gt-skeleton-rows [rows]="1" i18n-label label="Loading menu" />
+        } @else {
           @for (item of visibleOrgMenuItems; track item.route) {
             <button
               mat-menu-item

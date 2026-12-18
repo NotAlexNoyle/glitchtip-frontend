@@ -91,6 +91,11 @@ table {
   padding: 0 24px;
 }
 
+// Skeleton rows span the table edge to edge, like real rows.
+.zero-states-cell--loading {
+  padding: 0;
+}
+
 // Only rows that are not unresolved say their state, with the issue page's pill.
 .row-status {
   margin-inline-end: var(--gt-space-2, 8px);

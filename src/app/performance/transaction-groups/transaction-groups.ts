@@ -26,12 +26,14 @@ import { ListAppBar } from "src/app/list-elements/list-app-bar/list-app-bar";
 import { PaginationButtons } from "src/app/list-elements/pagination-buttons/pagination-buttons";
 import { LoadingOverlayComponent } from "src/app/shared/loading-overlay/loading-overlay.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 
 @Component({
   selector: "gt-transaction-groups",
   templateUrl: "./transaction-groups.html",
   styleUrls: ["./transaction-groups.scss"],
   imports: [
+    SkeletonRowsComponent,
     MatTableModule,
     MatCardModule,
     DataFilterBarComponent,
@@ -89,7 +91,7 @@ export class TransactionGroups implements OnInit {
   transactionGroupsDisplay = this.service.transactionGroupsDisplay;
   errors = this.service.errors;
   loading = this.service.loading;
-  initialLoadComplete = this.service.initialLoadComplete;
+  settled = this.service.settled;
   activeOrganizationProjects =
     this.organizationsService.activeOrganizationProjects;
   environments = this.#environmentsService.orgEnvironments;

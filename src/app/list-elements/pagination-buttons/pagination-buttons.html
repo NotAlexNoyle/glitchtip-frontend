@@ -1,12 +1,12 @@
 <div class="pagination-buttons-container">
   @if (loading || (paginator === undefined && !settled)) {
-    <div class="spinner-container">
-      <mat-progress-spinner
-        [diameter]="24"
-        color="primary"
-        mode="indeterminate"
-      ></mat-progress-spinner>
-    </div>
+    <!-- The list's own loading state covers this; keep the buttons' footprint. -->
+    <button class="button-left" matIconButton disabled aria-hidden="true">
+      <mat-icon class="page-icon">keyboard_arrow_left</mat-icon>
+    </button>
+    <button class="button-right" matIconButton disabled aria-hidden="true">
+      <mat-icon class="page-icon">keyboard_arrow_right</mat-icon>
+    </button>
   } @else if (paginator; as paginator) {
     <button
       class="button-left"

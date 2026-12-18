@@ -6,6 +6,7 @@ import {
   computed,
   inject,
 } from "@angular/core";
+import { NgTemplateOutlet } from "@angular/common";
 import { RouterModule } from "@angular/router";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
@@ -16,6 +17,8 @@ import { EmptyStateComponent } from "../empty-state/empty-state.component";
 import { TopAppBar } from "../top-app-bar/top-app-bar";
 import { ListTitleComponent } from "src/app/list-elements/list-title/list-title.component";
 import { OrganizationsService } from "src/app/api/organizations.service";
+import { SkeletonRowsComponent } from "../skeleton/skeleton-rows.component";
+import { LoadErrorComponent } from "../load-error/load-error.component";
 
 // Home lists this many projects per organization; the Projects page lists them all.
 export const HOME_PROJECT_LIMIT = 10;
@@ -39,6 +42,9 @@ export function homeProjects<T extends { isMember: boolean }>(projects: T[]) {
     MatIconModule,
     TopAppBar,
     ListTitleComponent,
+    SkeletonRowsComponent,
+    LoadErrorComponent,
+    NgTemplateOutlet,
   ],
   templateUrl: "./project-list.component.html",
   styleUrls: ["./project-list.component.scss"],
@@ -56,6 +62,8 @@ export class ProjectListComponent implements OnInit {
 
   activeOrganization = this.organizationsService.activeOrganization;
   projects = computed(() => this.projectsService.projects() || []);
+  projectsLoaded = this.projectsService.loaded;
+  projectsFailed = this.projectsService.failed;
   orgServiceInitialLoad = this.organizationsService.initialLoad;
   // Home and Projects both show only the org you are in.
   organization = computed(() => {
@@ -82,6 +90,7 @@ export class ProjectListComponent implements OnInit {
     };
   });
   activeOrgProjectCount = computed(() => {
+    if (!this.projectsLoaded()) return undefined;
     const count = this.organization()?.projects.length;
     return count === undefined ? undefined : String(count);
   });
@@ -95,6 +104,10 @@ export class ProjectListComponent implements OnInit {
   );
 
   ngOnInit() {
+    this.projectsService.retrieveProjects();
+  }
+
+  retry() {
     this.projectsService.retrieveProjects();
   }
 }

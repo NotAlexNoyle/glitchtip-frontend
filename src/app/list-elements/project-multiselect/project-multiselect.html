@@ -35,8 +35,15 @@
         closeIcon="close"
       />
     </mat-option>
-    @for (project of filteredProjects(); track project) {
-    <mat-option [value]="project.id"> {{ project.name }} </mat-option>
+    @if (projectsLoading()) {
+      <mat-option disabled>
+        <span class="cdk-visually-hidden" i18n>Loading projects</span>
+        <gt-skeleton width="8rem" />
+      </mat-option>
+    } @else {
+      @for (project of filteredProjects(); track project) {
+        <mat-option [value]="project.id"> {{ project.name }} </mat-option>
+      }
     }
   </mat-select>
 </span>

@@ -60,7 +60,7 @@ export class PerformanceService {
     });
   });
   loading = computed(() => this.#transactionGroupsResource.isLoading());
-  initialLoadComplete = computed(
+  settled = computed(
     () => this.#transactionGroupsResource.hasValue() || !this.loading(),
   );
   errors = computed(

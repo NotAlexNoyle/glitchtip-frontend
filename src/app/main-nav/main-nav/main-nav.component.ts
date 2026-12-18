@@ -27,6 +27,8 @@ import { MatMenuModule } from "@angular/material/menu";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { AuthService } from "src/app/auth.service";
 import { OrganizationsService } from "src/app/api/organizations.service";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { SelectGhostDirective } from "src/app/shared/select-ghost.directive";
 import { SSO_ICON } from "src/app/settings/sso/sso-icon";
 import {
@@ -66,6 +68,8 @@ const COLLAPSED_KEY = "glitchtip-sidenav-collapsed";
     MobileNavToolbarComponent,
     SupportMenuComponent,
     SelectGhostDirective,
+    SkeletonComponent,
+    SkeletonRowsComponent,
   ],
 })
 export class MainNavComponent {
@@ -172,6 +176,8 @@ export class MainNavComponent {
   ];
 
   visibleNavItems = computed(() => {
+    // Until settings load, show every item so the list doesn't grow under the user.
+    if (!this.settingsService.settled()) return this.navItems;
     const enabledFeatures = this.settingsService.enabledFeatures();
     return this.navItems.filter(
       (node) =>

@@ -18,6 +18,7 @@ import { limitConcurrency } from "src/app/shared/async.utils";
 import { CompactNumberPipe } from "src/app/shared/compact-number.pipe";
 import { DaysAgoPipe } from "src/app/shared/days-ago.pipe";
 import { OnVisibleDirective } from "src/app/shared/on-visible.directive";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
 import { IssueChart } from "src/app/issues/issues-page/charts/issue-chart";
 import { FormattedStatsDataPoint } from "src/app/issues/interfaces";
 import { platforms } from "src/app/settings/projects/new-project/platform-picker/platforms";
@@ -65,6 +66,7 @@ const SKELETON_BARS = Array.from({ length: 14 }, (_, i) => i);
   selector: "gt-project-rows",
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    SkeletonComponent,
     DatePipe,
     RouterLink,
     MatButtonModule,
@@ -149,10 +151,12 @@ const SKELETON_BARS = Array.from({ length: 14 }, (_, i) => i);
                       [serverTimeZone]="timeZone"
                       [loading]="false"
                     />
+                  } @else if (state === "loading") {
+                    <!-- A trend inside a row is a cell: one text bar, like the issues list. -->
+                    <gt-skeleton class="glance__chart" width="300px" />
                   } @else {
                     <span
                       class="glance__chart glance__skeleton"
-                      [class.glance__skeleton--loading]="state === 'loading'"
                       aria-hidden="true"
                     >
                       @for (bar of skeletonBars; track bar) {
@@ -223,7 +227,7 @@ const SKELETON_BARS = Array.from({ length: 14 }, (_, i) => i);
       }
     }
 
-    // Same box as the chart, so nothing moves when the bars arrive.
+    // No trend data: a flat baseline in the chart's box.
     .glance__skeleton {
       display: flex;
       align-items: flex-end;
@@ -238,20 +242,6 @@ const SKELETON_BARS = Array.from({ length: 14 }, (_, i) => i);
         height: 6px;
         border-radius: 1px;
         background-color: var(--mat-sys-outline-variant);
-      }
-    }
-
-    .glance__skeleton--loading > span {
-      animation: glance-pulse 1.2s ease-in-out infinite alternate;
-
-      @media (prefers-reduced-motion: reduce) {
-        animation: none;
-      }
-    }
-
-    @keyframes glance-pulse {
-      to {
-        opacity: 0.4;
       }
     }
 

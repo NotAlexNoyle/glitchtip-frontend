@@ -33,7 +33,11 @@
     </gt-data-filter-bar>
   }
   <div class="table-container">
-    <gt-loading-overlay i18n-label [loading]="loading()" label="Loading issues">
+    <gt-loading-overlay
+      i18n-label
+      [loading]="loading() && settled()"
+      label="Loading issues"
+    >
       @if (issues(); as issues) {
         <table
           mat-table
@@ -180,7 +184,7 @@
                 <!-- Loading shown by the top progress bar; keep prev/next stable during reload. -->
                 <gt-pagination-buttons
                   [paginator]="paginator()"
-                  [settled]="initialLoadComplete()"
+                  [settled]="settled()"
                 />
               </div>
             </th>
@@ -359,9 +363,18 @@
           <tr class="mat-row" *matNoDataRow>
             <td
               class="zero-states-cell"
+              [class.zero-states-cell--loading]="!settled()"
               [attr.colspan]="displayedColumns().length"
             >
-              @if (initialLoad()) {
+              @if (!settled()) {
+                <gt-skeleton-rows
+                  twoLine
+                  [columns]="['1.5rem', '2.2fr', '16.5rem', '1fr']"
+                  [rows]="8"
+                  i18n-label
+                  label="Loading issues"
+                />
+              } @else if (initialLoad()) {
                 <gt-issue-zero-states
                   [projects]="projects()"
                   [filtersActive]="searchClearable()"

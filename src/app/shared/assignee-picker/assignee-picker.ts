@@ -24,6 +24,7 @@ import {
   isCurrentAssignee,
   matchesAssignee,
 } from "./assignee-options.service";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { AssigneeOptionComponent } from "./assignee-option";
 
 /** Fixed rows above the lists; they replace "Assign to me". */
@@ -52,6 +53,7 @@ export class FocusOnOpenDirective {
     MatDividerModule,
     FocusOnOpenDirective,
     AssigneeOptionComponent,
+    SkeletonRowsComponent,
   ],
   templateUrl: "./assignee-picker.html",
   styleUrl: "./assignee-picker.scss",

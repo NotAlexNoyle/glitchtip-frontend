@@ -9,7 +9,7 @@
 </gt-top-app-bar>
 <section class="l-body l-body--full-width l-body--flex mat-elevation-z0">
   <div class="table-container">
-    <gt-loading-overlay i18n-label [loading]="isLoading()" label="Loading releases">
+    <gt-loading-overlay i18n-label [loading]="isLoading() && settled()" label="Loading releases">
       @if (errors()?.length) {
         <div class="table-empty-states">
           @if (errors()?.length === 1) {
@@ -39,7 +39,7 @@
               <!-- Loading shown by the top progress bar; keep prev/next stable during reload. -->
               <gt-pagination-buttons
                 [paginator]="paginator()"
-                [settled]="initialLoadComplete()"
+                [settled]="settled()"
               />
             </th>
           </ng-container>
@@ -80,11 +80,13 @@
           <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
           <tr *matNoDataRow>
             <td [attr.colspan]="displayedColumns.length">
-              @if (
-                initialLoadComplete() === true &&
-                isLoading() === false &&
-                !errors()?.length
-              ) {
+              @if (!settled()) {
+                <gt-skeleton-rows
+                  [columns]="['1fr', '8rem']"
+                  i18n-label
+                  label="Loading releases"
+                />
+              } @else if (isLoading() === false && !errors()?.length) {
                 <gt-empty-state
                   tall
                   icon="rocket_launch"

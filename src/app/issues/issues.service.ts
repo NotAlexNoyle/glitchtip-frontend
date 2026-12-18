@@ -222,7 +222,7 @@ export class IssuesService extends StatefulService<IssuesState> {
     () => !this.issuesResource.isLoading() && this.issuesResource.hasValue(),
   );
   // Unlike initialLoad, true once the request finishes either way.
-  initialLoadComplete = computed(
+  settled = computed(
     () => this.issuesResource.hasValue() || !this.issuesResource.isLoading(),
   );
   issueStatsLoading = computed(() => this.issueStatsResource.isLoading());

@@ -30,7 +30,7 @@
   />
   @if (monitors(); as monitors) {
     <div class="table-container">
-      <gt-loading-overlay i18n-label [loading]="loading()" label="Loading monitors">
+      <gt-loading-overlay i18n-label [loading]="loading() && settled()" label="Loading monitors">
         <table mat-table [dataSource]="monitors" class="mat-elevation-z2">
           <ng-container matColumnDef="pagination">
             <th
@@ -42,7 +42,7 @@
               <!-- Loading shown by the top progress bar; keep prev/next stable during reload. -->
               <gt-pagination-buttons
                 [paginator]="paginator()"
-                [settled]="initialLoadComplete()"
+                [settled]="settled()"
               />
             </th>
           </ng-container>
@@ -130,7 +130,15 @@
               class="zero-states-cell"
               [attr.colspan]="displayedColumns().length"
             >
-              @if (hasError()) {
+              @if (!settled()) {
+                <gt-skeleton-rows
+                  twoLine
+                  [columns]="['1fr', '20rem', '5rem']"
+                  [chips]="[2]"
+                  i18n-label
+                  label="Loading monitors"
+                />
+              } @else if (hasError()) {
                 @for (error of errors(); track $index) {
                   <div class="body-text-strong">{{ error.msg || error }}</div>
                 }

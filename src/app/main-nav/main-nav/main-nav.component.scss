@@ -205,8 +205,16 @@ mat-sidenav {
 
 // Same box as a nav row; its caret ends 16px in, like the rows' carets.
 .org-select {
+  position: relative;
   width: 100%;
   padding-inline-end: var(--gt-space-4, 16px);
+}
+
+// Holds the name's place until organizations load.
+.org-select__name {
+  position: absolute;
+  inset-inline-start: var(--gt-space-2);
+  pointer-events: none;
 }
 
 .org-create-button {

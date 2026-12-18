@@ -16,11 +16,13 @@ import { TopAppBar } from "../shared/top-app-bar/top-app-bar";
 import { PaginationButtons } from "../list-elements/pagination-buttons/pagination-buttons";
 import { LoadingOverlayComponent } from "../shared/loading-overlay/loading-overlay.component";
 import { EmptyStateComponent } from "../shared/empty-state/empty-state.component";
+import { SkeletonRowsComponent } from "../shared/skeleton/skeleton-rows.component";
 
 @Component({
   templateUrl: "./releases.html",
   styleUrls: ["./releases.scss"],
   imports: [
+    SkeletonRowsComponent,
     DatePipe,
     ListTitleComponent,
     MatTableModule,
@@ -45,7 +47,7 @@ export class Releases {
   releases = this.service.releases;
   errors = this.service.errors;
   isLoading = this.service.isLoading;
-  initialLoadComplete = this.service.initialLoadComplete;
+  settled = this.service.settled;
 
   constructor() {
     effect(() =>

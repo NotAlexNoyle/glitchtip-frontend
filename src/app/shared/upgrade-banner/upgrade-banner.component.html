@@ -155,22 +155,12 @@
         @if (!hideActions()) {
           <div class="banner-actions">
             @if (showUpgrade()) {
-              <button
-                mat-flat-button
-                color="primary"
-                class="upgrade-button"
-                [disabled]="upgradeLoading()"
-                (click)="onUpgrade()"
-              >
-                <span
-                  [style.visibility]="upgradeLoading() ? 'hidden' : 'visible'"
-                  i18n
-                  >Upgrade to {{ nextPlanLabel() }} events/mo</span
-                >
-                @if (upgradeLoading()) {
-                  <mat-spinner class="upgrade-button-spinner" diameter="18" />
-                }
-              </button>
+              <gt-loading-button
+                i18n-buttonText
+                buttonText="Upgrade to {{ nextPlanLabel() }} events/mo"
+                [loading]="upgradeLoading()"
+                (buttonClick)="onUpgrade()"
+              />
             }
             <!-- Comparing plans is a dead end for all of these: the largest
                  plan has nothing above it, a paused org is not paused over

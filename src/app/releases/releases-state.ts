@@ -30,7 +30,7 @@ export class ReleasesService {
   errors = computed(() => this.#releasesResource.serverError()?.detail);
   paginator = computed(() => getPaginator(this.#pagination()));
   isLoading = computed(() => this.#releasesResource.isLoading());
-  initialLoadComplete = computed(
+  settled = computed(
     () => this.#releasesResource.hasValue() || !this.isLoading(),
   );
 }

@@ -65,7 +65,18 @@
           }
         </header>
       }
-      @if (organization.projects.length === 0) {
+      @if (organization.projects.length === 0 && projectsFailed()) {
+        <gt-panel>
+          <gt-load-error
+            i18n-title
+            title="Projects could not be loaded"
+            [headingLevel]="activeOrgOnly ? 2 : 3"
+            (retry)="retry()"
+          />
+        </gt-panel>
+      } @else if (organization.projects.length === 0 && !projectsLoaded()) {
+        <ng-container [ngTemplateOutlet]="projectsSkeleton" />
+      } @else if (organization.projects.length === 0) {
         <gt-panel>
           <gt-empty-state
             icon="folder"
@@ -104,5 +115,19 @@
         </gt-project-rows>
       }
     </section>
+  } @else if (!orgServiceInitialLoad()) {
+    <ng-container [ngTemplateOutlet]="projectsSkeleton" />
   }
 </section>
+
+<ng-template #projectsSkeleton>
+  <gt-panel flush>
+    <gt-skeleton-rows
+      twoLine
+      [columns]="['1fr', '9rem', '3rem']"
+      [rows]="activeOrgOnly ? 6 : 4"
+      i18n-label
+      label="Loading projects"
+    />
+  </gt-panel>
+</ng-template>

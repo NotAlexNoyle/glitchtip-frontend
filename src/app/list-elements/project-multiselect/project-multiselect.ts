@@ -16,6 +16,7 @@ import { MatSelectModule } from "@angular/material/select";
 import { NgxMatSelectSearchModule } from "ngx-mat-select-search";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { MatIconModule } from "@angular/material/icon";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
 import { SelectGhostDirective } from "src/app/shared/select-ghost.directive";
 
 @Component({
@@ -28,6 +29,7 @@ import { SelectGhostDirective } from "src/app/shared/select-ghost.directive";
     MatSelectModule,
     NgxMatSelectSearchModule,
     SelectGhostDirective,
+    SkeletonComponent,
   ],
   templateUrl: "./project-multiselect.html",
   styleUrl: "./project-multiselect.scss",
@@ -38,6 +40,9 @@ export class ProjectMultiselect {
   private router = inject(Router);
   queriedProjects = input<string[]>([]);
   activeOrgProjects = this.organizationsService.activeOrganizationProjects;
+  projectsLoading = computed(
+    () => !this.organizationsService.activeOrganizationLoaded(),
+  );
   projectsForm = new FormControl<string[]>([]);
   projectSearchForm = new FormControl("");
   projectsFormChanges = toSignal(this.projectsForm.valueChanges);

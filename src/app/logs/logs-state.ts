@@ -1,5 +1,6 @@
 import { computed, effect, inject, Injectable, signal } from "@angular/core";
 import { OrganizationsService } from "../api/organizations.service";
+import { keepPreviousValue } from "../shared/signal.utils";
 import { apiResource } from "../shared/api/api-resource-factory";
 
 export type LogResourceType = "service" | "environment" | "host";
@@ -59,8 +60,9 @@ export class LogsService {
         },
       },
     }));
-    // Undefined while loading; a failed request counts as no options.
-    return computed(() =>
+    // Undefined until the first load; a failed request counts as no options.
+    // Kept so filters don't flip to disabled on reload.
+    return keepPreviousValue(() =>
       resource.error() ? [] : resource.value()?.map(({ name }) => name),
     );
   }
@@ -79,6 +81,7 @@ export class LogsService {
       const result = this.#logsResource.value();
       const data = result?.data;
       if (!data) return;
+      this.#loaded.set(true);
 
       const params = this.params();
       if (params?.cursor) {
@@ -99,19 +102,25 @@ export class LogsService {
   // Expose accumulated logs
   logs = computed(() => this.#accumulatedLogs());
   errors = computed(() => this.#logsResource.serverError()?.detail);
-  hasError = computed(() => !!this.#logsResource.serverError());
   isLoading = computed(
     () => this.#logsResource.isLoading() && !this.#isLoadingMore(),
   );
   isLoadingMore = computed(() => this.#isLoadingMore());
-  initialLoadComplete = computed(
-    () => this.#logsResource.hasValue() || this.hasError(),
-  );
+  // Latched: a new cursor or filter drops the resource value, but the lines stay.
+  #loaded = signal(false);
+  loaded = computed(() => this.#loaded() || this.#logsResource.hasValue());
+  failed = computed(() => !this.loaded() && !!this.#logsResource.error());
+  // A later page failed; the lines already shown stay.
+  reloadFailed = computed(() => this.loaded() && !!this.#logsResource.error());
 
   // Pagination
   paginator = computed(() => this.#logsResource.paginator());
   hasNextPage = computed(() => this.paginator()?.hasNextPage ?? false);
   hitCount = computed(() => this.#initialHitCount() ?? this.paginator()?.count);
+
+  reload() {
+    this.#logsResource.reload();
+  }
 
   loadMore() {
     const nextParams = this.paginator()?.nextPageParams;

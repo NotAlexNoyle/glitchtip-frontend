@@ -193,18 +193,16 @@ describe("ProjectRowsComponent", () => {
       return fixture;
     }
 
-    const pulsing = (el: HTMLElement) =>
-      el.querySelectorAll(".glance__skeleton--loading").length;
-
-    it("pulses only the rows whose facts are loading", () => {
+    it("draws a loading block only for rows whose facts are loading", () => {
       const fixture = renderUnseen(3, () => new Promise(() => {}));
       const el = fixture.nativeElement as HTMLElement;
       expect(el.querySelectorAll(".glance__skeleton").length).toBe(3);
-      expect(pulsing(el)).toBe(0);
+      expect(el.querySelectorAll("gt-skeleton.glance__chart").length).toBe(0);
 
       reveal[0]();
       fixture.detectChanges();
-      expect(pulsing(el)).toBe(1);
+      expect(el.querySelectorAll(".glance__skeleton").length).toBe(2);
+      expect(el.querySelectorAll("gt-skeleton.glance__chart").length).toBe(1);
     });
 
     const countOf = (hits: number, maxHits: number) =>
