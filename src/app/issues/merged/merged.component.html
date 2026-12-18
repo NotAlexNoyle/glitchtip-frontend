@@ -1,47 +1,75 @@
-@if (hashes().length > 1) {
+@if (failed()) {
+  <gt-panel>
+    <gt-load-error
+      i18n-title
+      title="Merged hashes could not be loaded"
+      (retry)="retry()"
+    />
+  </gt-panel>
+} @else if (!loaded()) {
+  <gt-panel flush>
+    <gt-skeleton-rows
+      twoLine
+      [columns]="['1.5rem', '1fr']"
+      [rows]="3"
+      i18n-label
+      label="Loading merged hashes"
+    />
+  </gt-panel>
+} @else if (hashes().length > 1) {
   <gt-panel flush>
     <span slot="actions" class="merged__count" i18n
       >{{ selectedCount() // i18n(ph="selected") }} of
       {{ hashes().length // i18n(ph="total") }} selected</span
     >
-    <button
+    <gt-loading-button
       slot="actions"
-      mat-stroked-button
-      type="button"
-      (click)="unmerge()"
+      buttonStyle="stroked"
+      i18n-buttonText
+      buttonText="Unmerge"
+      [loading]="unmerging()"
       [disabled]="!allowUnmerge()"
-      i18n
-      >Unmerge</button
+      (buttonClick)="unmerge()"
+    />
+    <gt-loading-overlay
+      [loading]="reloading()"
+      i18n-label
+      label="Loading merged hashes"
     >
-    <gt-list flush>
-      @for (hash of hashes(); track hash.id) {
-        <gt-list-row>
-          <mat-checkbox
-            class="merged__check"
-            (change)="toggleCheck(hash.id)"
-            [checked]="false"
-            i18n-aria-label
-            aria-label="Select {{ hash.id // i18n(ph='hash') }}"
-          />
-          <span class="merged__title">
-            @if (hash.latestEvent?.title) {
-              {{ hash.latestEvent?.title }}
-            } @else {
-              <ng-container i18n
-                >No title found for this merged issue</ng-container
-              >
-            }
-          </span>
-          <span slot="description" class="gt-mono merged__hash">{{ hash.id }}</span>
-        </gt-list-row>
-      }
-    </gt-list>
+      <gt-list flush>
+        @for (hash of hashes(); track hash.id) {
+          <gt-list-row>
+            <mat-checkbox
+              class="merged__check"
+              (change)="toggleCheck(hash.id)"
+              [checked]="false"
+              i18n-aria-label
+              aria-label="Select {{
+                hash.id // i18n(ph='hash')
+              }}"
+            />
+            <span class="merged__title">
+              @if (hash.latestEvent?.title) {
+                {{ hash.latestEvent?.title }}
+              } @else {
+                <ng-container i18n
+                  >No title found for this merged issue</ng-container
+                >
+              }
+            </span>
+            <span slot="description" class="gt-mono merged__hash">{{
+              hash.id
+            }}</span>
+          </gt-list-row>
+        }
+      </gt-list>
+    </gt-loading-overlay>
     <span slot="footer-hint" i18n
       >Unmerging moves the selected hashes and their events to a new issue. Keep
       at least one hash on this issue.</span
     >
   </gt-panel>
-} @else if (!loading() && !failed()) {
+} @else {
   <gt-panel>
     <gt-empty-state
       icon="breaking_news"

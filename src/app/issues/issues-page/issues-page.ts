@@ -21,6 +21,7 @@ import { MatSelectChange } from "@angular/material/select";
 import { MatTable, MatTableModule } from "@angular/material/table";
 import { Router, ActivatedRoute, RouterLink } from "@angular/router";
 import { IssuesService } from "../issues.service";
+import { IssueDetailService } from "../issue-detail/issue-detail.service";
 import { SettingsService } from "src/app/api/settings.service";
 import { IssueStatus } from "../interfaces";
 import { DaysAgoPipe, DaysOldPipe } from "../../shared/days-ago.pipe";
@@ -98,6 +99,7 @@ const DEFAULT_QUERY = "is:unresolved";
 export class IssuesPage implements OnInit, OnDestroy {
   dialog = inject(MatDialog);
   protected service = inject(IssuesService);
+  protected detail = inject(IssueDetailService);
   protected router = inject(Router);
   protected route = inject(ActivatedRoute);
   protected breakPointObserver = inject(BreakpointObserver);

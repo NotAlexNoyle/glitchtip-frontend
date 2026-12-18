@@ -5,7 +5,7 @@ import {
   getPaginationHeaders,
   getPaginator,
 } from "src/app/shared/pagination.utils";
-import { keepPreviousValue } from "src/app/shared/signal.utils";
+import { keepPreviousValue, resourceValue } from "src/app/shared/signal.utils";
 
 @Injectable()
 export class UserReportsService {
@@ -47,14 +47,26 @@ export class UserReportsService {
     },
   });
   // Keep the last page visible during a reload so the list doesn't blank out.
-  #reportsData = keepPreviousValue(() => this.#reportsResource.value()?.data);
+  #reportsData = keepPreviousValue(
+    () => resourceValue(this.#reportsResource)?.data,
+  );
   reports = computed(() => this.#reportsData() ?? []);
-  errors = computed(() => this.#reportsResource.value()?.errors?.detail[0].msg);
+  errors = computed(
+    () => resourceValue(this.#reportsResource)?.errors?.detail[0].msg,
+  );
+  // The kept page latches loaded, so paging dims rows instead of skeletoning them.
+  loaded = computed(() => this.#reportsData() !== undefined);
+  // Any failed page, so a failure while paging is not silent.
+  failed = computed(() => !!this.#reportsResource.error() || !!this.errors());
   pagination = keepPreviousValue(
-    () => this.#reportsResource.value()?.pagination,
+    () => resourceValue(this.#reportsResource)?.pagination,
   );
   paginator = computed(() => getPaginator(this.pagination()));
   loading = computed(() => this.#reportsResource.isLoading());
+
+  reload() {
+    this.#reportsResource.reload();
+  }
 
   setParams(orgSlug: string, issueID: string, cursor: string) {
     this.orgSlug.set(orgSlug);

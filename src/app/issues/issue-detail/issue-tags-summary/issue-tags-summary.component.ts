@@ -11,6 +11,8 @@ import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
+import { LoadingRegionComponent } from "src/app/shared/skeleton/loading-region.component";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { IssueTagsAdjusted } from "../../interfaces";
 import { IssueDetailService } from "../issue-detail.service";
@@ -61,6 +63,8 @@ let nextId = 0;
   imports: [
     NgTemplateOutlet,
     PanelComponent,
+    SkeletonComponent,
+    LoadingRegionComponent,
     RouterLink,
     MatButtonModule,
     MatIconModule,
@@ -75,6 +79,7 @@ export class IssueTagsSummaryComponent {
   readonly orgSlug = inject(OrganizationsService).activeOrganizationSlug;
   private readonly tagFilter = injectTagFilter();
 
+  readonly loading = this.issueService.tagsLoading;
   readonly open = signal(false);
   readonly panelId = `gt-issue-tags-${nextId++}`;
   readonly opened = openKeys(this.issueService.tags);

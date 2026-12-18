@@ -49,14 +49,22 @@
   }
 }
 
+// The skeleton's div gets the tab panel's 16px offset, so the event lands in place.
 .issue-tab-panel {
   display: block;
+  padding-top: var(--gt-space-4);
   padding-bottom: var(--gt-space-6, 32px);
 }
 
 .top-bar-actions {
   display: flex;
   align-items: center;
+  transition: opacity 150ms ease;
+}
+
+// Header shows list data while the full issue loads; actions wait for it.
+.top-bar-actions--pending {
+  opacity: 0.5;
 }
 
 // Bar controls sit 8px apart; the hairline brings its own margins.

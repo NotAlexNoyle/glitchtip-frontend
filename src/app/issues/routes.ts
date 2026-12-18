@@ -29,9 +29,17 @@ export default [
     resolve: [],
     children: [
       { matcher: eventMatcher, component: EventDetailComponent },
-      { path: "comments", component: CommentsComponent },
-      { path: "merged", component: MergedComponent },
-      { path: "user-reports", component: UserReportsIssueComponent },
+      {
+        path: "comments",
+        component: CommentsComponent,
+        data: { eventTab: false },
+      },
+      { path: "merged", component: MergedComponent, data: { eventTab: false } },
+      {
+        path: "user-reports",
+        component: UserReportsIssueComponent,
+        data: { eventTab: false },
+      },
     ],
   },
 ] as Route[];

@@ -11,7 +11,13 @@ import {
   ElementRef,
 } from "@angular/core";
 import { CompactNumberPipe } from "src/app/shared/compact-number.pipe";
-import { ActivatedRoute, RouterModule } from "@angular/router";
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterModule,
+} from "@angular/router";
+import { toSignal } from "@angular/core/rxjs-interop";
 import { MatTabsModule } from "@angular/material/tabs";
 import { PageHeaderComponent } from "src/app/shared/detail/page-header/page-header.component";
 import { IssueDetailService } from "./issue-detail.service";
@@ -37,8 +43,11 @@ import { ConfirmDialogComponent } from "src/app/shared/confirm-dialog/confirm-di
 import { MatDialog } from "@angular/material/dialog";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
 import { IssueTagsSummaryComponent } from "./issue-tags-summary/issue-tags-summary.component";
-import { take } from "rxjs";
+import { RecordSkeletonComponent } from "src/app/shared/skeleton/record-skeleton.component";
+import { EventDetailSkeleton } from "./event-detail/event-detail-skeleton";
+import { filter, map, startWith, take } from "rxjs";
 import { MatMenuModule, MatMenuTrigger } from "@angular/material/menu";
 import { AssigneePickerComponent } from "src/app/shared/assignee-picker/assignee-picker";
 import {
@@ -71,15 +80,29 @@ import {
     IssueStatusUpdateDropdownComponent,
     PanelComponent,
     EmptyStateComponent,
+    LoadErrorComponent,
     IssueTagsSummaryComponent,
     MatMenuModule,
     AssigneePickerComponent,
+    RecordSkeletonComponent,
+    EventDetailSkeleton,
   ],
 })
 export class IssueDetailComponent implements OnInit {
   private issueService = inject(IssueDetailService);
   private organizationsService = inject(OrganizationsService);
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  /** Tab deep links skeleton only the band, not the event body. */
+  readonly onEventTab = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      startWith(null),
+      // The child has no snapshot until it activates.
+      map(() => this.route.firstChild?.snapshot?.data["eventTab"] !== false),
+    ),
+    { initialValue: true },
+  );
   private dialog = inject(MatDialog);
   private locale = inject(LOCALE_ID);
 
@@ -185,7 +208,10 @@ export class IssueDetailComponent implements OnInit {
     return issue.statusDetails?.["inRelease"] ?? null;
   });
 
-  readonly initialLoadComplete = this.issueService.issueInitialLoadComplete;
+  readonly loaded = this.issueService.issueLoaded;
+  readonly issueLoading = this.issueService.issueLoading;
+  readonly issueFailed = this.issueService.issueFailed;
+  readonly issueIsPreview = this.issueService.issueIsPreview;
   readonly issueID = input.required<string>({ alias: "issue-id" });
   readonly orgSlug = input.required<string>({ alias: "org-slug" });
   readonly organization = this.organizationsService.activeOrganization;
@@ -194,9 +220,13 @@ export class IssueDetailComponent implements OnInit {
     effect(() => {
       // The event view sets it too, but only once the issue has loaded.
       const eventID =
-        this.route.firstChild?.snapshot.paramMap.get("event-id") ?? null;
+        this.route.firstChild?.snapshot?.paramMap.get("event-id") ?? null;
       this.issueService.open(this.orgSlug(), this.issueID(), eventID);
     });
+  }
+
+  retry() {
+    this.issueService.reloadIssue();
   }
 
   ngOnInit() {

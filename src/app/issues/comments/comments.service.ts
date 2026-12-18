@@ -5,6 +5,7 @@ import { StatefulService } from "src/app/shared/stateful-service/signal-state.se
 import { client } from "src/app/shared/api/api";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { components } from "src/app/api/api-schema";
+import { loadState, resourceValue } from "src/app/shared/signal.utils";
 
 type Comment = components["schemas"]["CommentSchema"];
 
@@ -31,11 +32,12 @@ export class CommentsService extends StatefulService<CommentsState> {
   orgSlug = signal<string | undefined>(undefined);
 
   private commentsResource = resource({
-    params: () => ({ issueID: this.issueID(), orgSlug: this.orgSlug() }),
+    params: () => {
+      const issueID = this.issueID();
+      const orgSlug = this.orgSlug();
+      return issueID && orgSlug ? { issueID, orgSlug } : undefined;
+    },
     loader: async ({ params }) => {
-      if (!params.issueID || !params.orgSlug) {
-        return undefined;
-      }
       const { data, error } = await client.GET(
         "/api/0/organizations/{organization_id_or_slug}/issues/{issue_id}/comments/",
         {
@@ -47,17 +49,14 @@ export class CommentsService extends StatefulService<CommentsState> {
           },
         },
       );
-      if (error) {
-        this.snackbar.open(
-          $localize`Something went wrong. Try reloading the page.`,
-        );
-      }
+      // Throw, or a failed load reads as no comments.
+      if (error || !data) throw new Error("Comments could not be loaded");
       return data;
     },
   });
 
   comments = computed(() => {
-    return this.commentsResource.value() || [];
+    return resourceValue(this.commentsResource) || [];
   });
 
   commentsWithUIState = computed(() => {
@@ -71,7 +70,14 @@ export class CommentsService extends StatefulService<CommentsState> {
     });
   });
 
-  commentsListLoading = computed(() => this.commentsResource.isLoading());
+  readonly #state = loadState(this.commentsResource);
+  loaded = this.#state.loaded;
+  failed = this.#state.failed;
+  reloading = this.#state.reloading;
+
+  reload() {
+    this.commentsResource.reload();
+  }
 
   createCommentLoading = computed(() => {
     return this.state().createCommentLoading;

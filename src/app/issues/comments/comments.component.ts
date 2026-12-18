@@ -13,12 +13,14 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatButtonModule } from "@angular/material/button";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { CommentFormComponent } from "./comment-form/comment-form.component";
-import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { DatePipe } from "@angular/common";
 import { MatDialog } from "@angular/material/dialog";
 import { ConfirmDialogComponent } from "src/app/shared/confirm-dialog/confirm-dialog.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { LoadingOverlayComponent } from "src/app/shared/loading-overlay/loading-overlay.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { DaysAgoPipe } from "src/app/shared/days-ago.pipe";
 
 @Component({
@@ -26,7 +28,6 @@ import { DaysAgoPipe } from "src/app/shared/days-ago.pipe";
   templateUrl: "./comments.component.html",
   styleUrls: ["./comments.component.scss"],
   imports: [
-    MatProgressSpinnerModule,
     CommentFormComponent,
     MatTooltipModule,
     MatButtonModule,
@@ -36,6 +37,9 @@ import { DaysAgoPipe } from "src/app/shared/days-ago.pipe";
     EmptyStateComponent,
     PanelComponent,
     DaysAgoPipe,
+    LoadErrorComponent,
+    LoadingOverlayComponent,
+    SkeletonRowsComponent,
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
   providers: [CommentsService, provideMarkdown()],
@@ -47,7 +51,9 @@ export class CommentsComponent {
 
   comments = this.commentsService.commentsWithUIState;
   createCommentLoading = this.commentsService.createCommentLoading;
-  commentsListLoading = this.commentsService.commentsListLoading;
+  loaded = this.commentsService.loaded;
+  failed = this.commentsService.failed;
+  reloading = this.commentsService.reloading;
   commentUpdateLoading = this.commentsService.commentUpdateLoading;
   user = this.userService.user;
   displayCommentCreation = computed(() => this.comments().length < 50);
@@ -75,6 +81,10 @@ export class CommentsComponent {
 
   cancelCommentUpdateMode(commentId: number) {
     this.commentsService.cancelCommentUpdateMode(commentId);
+  }
+
+  retry() {
+    this.commentsService.reload();
   }
 
   deleteComment(commentId: number) {
