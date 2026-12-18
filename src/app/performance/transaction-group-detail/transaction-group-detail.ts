@@ -29,6 +29,11 @@ import { BackLinkComponent } from "src/app/shared/detail/back-link/back-link.com
 import { TopAppBar } from "src/app/shared/top-app-bar/top-app-bar";
 import { TimeRangeSelect } from "src/app/list-elements/timerange-select/time-range-select";
 import { stringAttribute } from "src/app/shared/shared.utils";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { RecordSkeletonComponent } from "src/app/shared/skeleton/record-skeleton.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
+import { LoadingOverlayComponent } from "src/app/shared/loading-overlay/loading-overlay.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
 
 type SpanSortKey = "totalTime" | "avgDuration" | "p95Duration" | "count";
@@ -38,6 +43,9 @@ type SpanSortKey = "totalTime" | "avgDuration" | "p95Duration" | "count";
   templateUrl: "./transaction-group-detail.html",
   styleUrls: ["./transaction-group-detail.scss"],
   imports: [
+    SkeletonRowsComponent,
+    SkeletonComponent,
+    LoadingOverlayComponent,
     NgTemplateOutlet,
     DecimalPipe,
     MatTableModule,
@@ -48,6 +56,8 @@ type SpanSortKey = "totalTime" | "avgDuration" | "p95Duration" | "count";
     PercentPipe,
     TopAppBar,
     EmptyStateComponent,
+    LoadErrorComponent,
+    RecordSkeletonComponent,
     BackLinkComponent,
     HumanizeDurationPipe,
     TimeRangeSelect,
@@ -72,9 +82,16 @@ export class TransactionGroupDetail {
 
   activeOrganizationSlug = this.organizationsService.activeOrganizationSlug;
   organization = this.organizationsService.activeOrganization;
-  initialLoadComplete = this.transactionGroupDetailService.initialLoadComplete;
   transactionGroup = this.transactionGroupDetailService.transactionGroup;
   spansLoading = this.transactionGroupDetailService.spansLoading;
+  failed = this.transactionGroupDetailService.failed;
+  spansFailed = this.transactionGroupDetailService.spansFailed;
+  retry() {
+    this.transactionGroupDetailService.reload();
+  }
+  retrySpans() {
+    this.transactionGroupDetailService.reloadSpans();
+  }
 
   spanColumns = [
     "op",

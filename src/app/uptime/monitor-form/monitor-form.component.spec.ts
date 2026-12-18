@@ -75,6 +75,7 @@ describe("MonitorFormComponent environment scoping", () => {
           useValue: {
             activeOrganizationSlug: signal("org"),
             activeOrganizationProjects: signal(ORG_PROJECTS),
+            activeOrganizationLoaded: signal(true),
             orgPath: (slug: string) => ({ organization_id_or_slug: slug }),
           },
         },

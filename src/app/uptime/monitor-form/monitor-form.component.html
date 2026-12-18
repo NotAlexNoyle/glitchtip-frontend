@@ -134,9 +134,14 @@
           formControlName="project"
           [aria-labelledby]="projectSection.titleId"
         >
-          @if (orgProjects(); as orgProjects) {
+          @if (projectsLoading()) {
+            <mat-option disabled>
+              <span class="cdk-visually-hidden" i18n>Loading projects</span>
+              <gt-skeleton width="8rem" />
+            </mat-option>
+          } @else {
             <mat-option i18n value="">None</mat-option>
-            @for (orgProject of orgProjects; track orgProject) {
+            @for (orgProject of orgProjects(); track orgProject) {
               <mat-option [value]="orgProject.id">
                 {{ orgProject.name }}
               </mat-option>
@@ -167,11 +172,18 @@
           formControlName="environmentID"
           [aria-labelledby]="environmentSection.titleId"
         >
-          <mat-option [value]="null" i18n>No environment</mat-option>
-          @for (environment of environmentOptions(); track environment.id) {
-            <mat-option [value]="environment.id">
-              {{ environment.name }}
+          @if (environmentsLoading()) {
+            <mat-option disabled>
+              <span class="cdk-visually-hidden" i18n>Loading environments</span>
+              <gt-skeleton width="8rem" />
             </mat-option>
+          } @else {
+            <mat-option [value]="null" i18n>No environment</mat-option>
+            @for (environment of environmentOptions(); track environment.id) {
+              <mat-option [value]="environment.id">
+                {{ environment.name }}
+              </mat-option>
+            }
           }
         </mat-select>
       </mat-form-field>

@@ -1,7 +1,9 @@
-import { Injectable, computed, inject, signal } from "@angular/core";
+import { Injectable, computed, inject, resource, signal } from "@angular/core";
+import { client } from "src/app/shared/api/api";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
-import { keepPreviousValue } from "src/app/shared/signal.utils";
+import { nullIfNotFound } from "src/app/shared/api/api-errors";
+import { keepPreviousValue, loadState } from "src/app/shared/signal.utils";
 import { getPaginator } from "src/app/shared/pagination.utils";
 
 @Injectable()
@@ -21,17 +23,23 @@ export class ReleaseDetailService {
       cursor: queryParams?.cursor,
     };
   });
-  #releaseResource = apiResource(this.params, (params) => ({
-    url: "/api/0/organizations/{organization_id_or_slug}/releases/{version}/",
-    options: {
-      params: {
-        path: {
-          ...this.organizationsService.orgPath(params.orgSlug),
-          version: params.version,
+  #releaseResource = resource({
+    params: () => this.params(),
+    loader: async ({ params }) => {
+      const { data, response } = await client.GET(
+        "/api/0/organizations/{organization_id_or_slug}/releases/{version}/",
+        {
+          params: {
+            path: {
+              ...this.organizationsService.orgPath(params.orgSlug),
+              version: params.version,
+            },
+          },
         },
-      },
+      );
+      return nullIfNotFound(data, response);
     },
-  }));
+  });
   #releaseFilesResource = apiResource.paginated(
     this.releaseFilesParams,
     (params) => ({
@@ -56,25 +64,25 @@ export class ReleaseDetailService {
   #pagination = keepPreviousValue(
     () => this.#releaseFilesResource.value()?.pagination,
   );
-  release = computed(() => {
-    // .value() throws in the error state; the error surfaces via errors below.
-    if (this.#releaseResource.error()) return undefined;
-    return this.#releaseResource.value();
-  });
-  releaseFiles = computed(() => this.#releaseFilesData() ?? []);
-  // A failed release request outranks the files list, which is moot without it.
-  errors = computed(
-    () =>
-      this.#releaseResource.serverError()?.detail ??
-      this.#releaseFilesResource.serverError()?.detail,
+  readonly #releaseState = loadState(this.#releaseResource);
+  release = computed(() =>
+    this.#releaseResource.hasValue()
+      ? this.#releaseResource.value()
+      : undefined,
   );
+  releaseFailed = this.#releaseState.failed;
+  reloadRelease() {
+    this.#releaseResource.reload();
+  }
+  releaseFiles = computed(() => this.#releaseFilesData() ?? []);
+  errors = computed(() => this.#releaseFilesResource.serverError()?.detail);
   paginator = computed(() => getPaginator(this.#pagination()));
   loading = computed(
     () =>
       this.#releaseFilesResource.isLoading() ||
       this.#releaseResource.isLoading(),
   );
-  initialLoadComplete = computed(
+  settled = computed(
     () =>
       (this.#releaseFilesResource.hasValue() &&
         this.#releaseResource.hasValue()) ||

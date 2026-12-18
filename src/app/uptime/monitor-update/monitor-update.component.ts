@@ -19,12 +19,18 @@ import { SettingsSectionComponent } from "src/app/shared/settings-section/settin
 import { LoadingButtonComponent } from "src/app/shared/loading-button/loading-button.component";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 import { OrganizationsService } from "src/app/api/organizations.service";
+import { FormSkeletonComponent } from "src/app/shared/skeleton/form-skeleton.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
 
 @Component({
   selector: "gt-monitor-update",
   templateUrl: "./monitor-update.component.html",
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
+    FormSkeletonComponent,
+    LoadErrorComponent,
+    EmptyStateComponent,
     RouterModule,
     MonitorFormComponent,
     PageHeaderComponent,
@@ -45,6 +51,13 @@ export class MonitorUpdateComponent
   monitorID = input.required<number>({ alias: "monitor-id" });
 
   monitor = this.service.activeMonitor;
+  monitorLoading = this.service.activeMonitorLoading;
+  monitorFailed = this.service.activeMonitorFailed;
+  readonly monitorText = $localize`Monitor`;
+
+  retry() {
+    this.service.reloadActiveMonitor();
+  }
   loading = this.service.editLoading;
   error = this.service.error;
   deleteLoading = this.service.deleteLoading;

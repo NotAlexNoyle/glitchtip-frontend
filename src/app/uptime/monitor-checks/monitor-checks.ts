@@ -17,6 +17,7 @@ import { MonitorChecksService } from "./monitor-checks-state";
 import { components } from "src/app/api/api-schema";
 import { DatePipe } from "@angular/common";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 type MonitorDetail = components["schemas"]["MonitorDetailSchema"];
 
 @Component({
@@ -25,6 +26,7 @@ type MonitorDetail = components["schemas"]["MonitorDetailSchema"];
   styleUrls: ["./monitor-checks.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    SkeletonRowsComponent,
     HumanizeDurationPipe,
     DatePipe,
     MatTableModule,
@@ -48,7 +50,7 @@ export class MonitorChecks {
   monitorChecks = this.service.monitorChecks;
   paginator = this.service.paginator;
   loading = this.service.loading;
-  initialLoadComplete = this.service.initialLoadComplete;
+  settled = this.service.settled;
   errors = this.service.errors;
   hasError = this.service.hasError;
   displayedColumns = ["status", "reason", "responseTime", "startCheck"];

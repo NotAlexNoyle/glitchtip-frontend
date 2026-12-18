@@ -66,39 +66,40 @@ describe("ReleaseDetail", () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it("shows the release error and settles when the release 404s", async () => {
+  it("shows not found and no files table when the release 404s", async () => {
     replies[RELEASE_URL] = { status: 404, statusText: "Not Found" };
 
     const el = await render();
 
-    expect(el.querySelector(".table-empty-states li")?.textContent).toContain(
-      "Not Found",
-    );
+    expect(el.textContent).toContain("Release not found");
     expect(el.textContent).not.toContain("No release files");
-    expect(el.querySelector("mat-progress-bar")).toBeNull();
-    expect(el.querySelector("mat-progress-spinner")).toBeNull();
+    expect(el.querySelector("table")).toBeNull();
+    expect(el.querySelector("gt-load-error")).toBeNull();
   });
 
-  it("shows the release error once when both requests fail", async () => {
+  it("shows a retryable error when the release request fails", async () => {
     replies[RELEASE_URL] = { status: 500 };
     replies[FILES_URL] = { status: 500 };
 
     const el = await render();
 
-    expect(el.querySelectorAll(".table-empty-states li").length).toBe(1);
+    expect(el.querySelector("gt-load-error")).not.toBeNull();
     expect(el.textContent).not.toContain("No release files");
     expect(el.querySelector("mat-progress-spinner")).toBeNull();
+
+    replies[RELEASE_URL] = { status: 200, data: { version: "1.0.0" } };
+    (el.querySelector("gt-load-error button") as HTMLButtonElement).click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(el.querySelector("gt-load-error")).toBeNull();
+    expect(el.querySelector("gt-page-header")?.textContent).toContain("1.0.0");
   });
 
   it("renders the header and files empty state on success", async () => {
     const el = await render();
 
-    expect(el.querySelector("gt-page-header")?.textContent).toContain(
-      "1.0.0",
-    );
-    expect(el.textContent).toContain(
-      "No release files",
-    );
+    expect(el.querySelector("gt-page-header")?.textContent).toContain("1.0.0");
+    expect(el.textContent).toContain("No release files");
     expect(el.querySelector(".table-empty-states li")).toBeNull();
   });
 });

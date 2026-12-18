@@ -1,13 +1,11 @@
 <gt-top-app-bar>
   <ng-container slot="left">
-    @if (monitor(); as monitor) {
-      <gt-back-link [backLinkText]="monitor.name" />
-    }
+    <gt-back-link [backLinkText]="monitor()?.name ?? monitorText" />
   </ng-container>
 </gt-top-app-bar>
 <section class="l-body">
+  <gt-page-header i18n-title title="Edit monitor" />
   @if (monitor(); as monitor) {
-    <gt-page-header i18n-title title="Edit monitor" />
     <gt-monitor-form
       [monitorSettings]="monitor"
       [loading]="loading()"
@@ -41,5 +39,21 @@
         />
       </gt-settings-section>
     }
+  } @else if (monitorFailed()) {
+    <gt-load-error
+      i18n-title
+      title="This monitor could not be loaded"
+      (retry)="retry()"
+    />
+  } @else if (monitor() === null) {
+    <gt-empty-state
+      icon="search"
+      i18n-title
+      title="Monitor not found"
+      i18n-message
+      message="It may have been deleted, or it belongs to a project you can't access."
+    />
+  } @else if (monitorLoading()) {
+    <gt-form-skeleton [fields]="5" i18n-label label="Loading monitor" />
   }
 </section>

@@ -17,12 +17,17 @@ import { stringAttribute } from "src/app/shared/shared.utils";
 import { TopAppBar } from "src/app/shared/top-app-bar/top-app-bar";
 import { LoadingOverlayComponent } from "src/app/shared/loading-overlay/loading-overlay.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { RecordSkeletonComponent } from "src/app/shared/skeleton/record-skeleton.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
+import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { RecordBandComponent } from "src/app/shared/record-band/record-band.component";
 
 @Component({
   templateUrl: "./release-detail.html",
   styleUrls: ["./release-detail.scss"],
   imports: [
+    SkeletonRowsComponent,
     DatePipe,
     MatTableModule,
     MatTooltipModule,
@@ -33,6 +38,9 @@ import { RecordBandComponent } from "src/app/shared/record-band/record-band.comp
     TopAppBar,
     LoadingOverlayComponent,
     EmptyStateComponent,
+    LoadErrorComponent,
+    RecordSkeletonComponent,
+    PanelComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ReleaseDetailService],
@@ -48,11 +56,15 @@ export class ReleaseDetail {
   cursor = input(undefined, { transform: stringAttribute });
 
   release = this.service.release;
+  releaseFailed = this.service.releaseFailed;
+  retry() {
+    this.service.reloadRelease();
+  }
   paginator = this.service.paginator;
   releaseFiles = this.service.releaseFiles;
   errors = this.service.errors;
   loading = this.service.loading;
-  initialLoadComplete = this.service.initialLoadComplete;
+  settled = this.service.settled;
   constructor() {
     effect(() =>
       this.service.params.set({

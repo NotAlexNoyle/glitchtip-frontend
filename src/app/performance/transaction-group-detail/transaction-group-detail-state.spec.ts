@@ -70,7 +70,7 @@ describe("TransactionGroupDetailService", () => {
     service.setParams("acme", 42);
     TestBed.tick();
     await vi.waitFor(() => expect(service.transactionGroup()).toBeNull());
-    expect(service.initialLoadComplete()).toBe(true);
+    expect(service.failed()).toBe(false);
     expect(client.GET).toHaveBeenCalledWith(detailPath, {
       params: { path: { organization_id_or_slug: "acme", id: 42 } },
     });

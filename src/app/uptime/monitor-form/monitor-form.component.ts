@@ -38,6 +38,8 @@ import { EnvironmentsService } from "src/app/api/environments.service";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { components } from "src/app/api/api-schema";
+import { resourceValue } from "src/app/shared/signal.utils";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
 
 type MonitorDetail = components["schemas"]["MonitorDetailSchema"];
 
@@ -76,6 +78,7 @@ const portUrlValidators = [
     RouterModule,
     LoadingButtonComponent,
     PanelComponent,
+    SkeletonComponent,
     SettingsSectionComponent,
     FormErrorComponent,
     MatButtonModule,
@@ -204,7 +207,8 @@ export class MonitorFormComponent implements OnInit {
         environment.id,
       ]),
     );
-    const projectEnvironments = this.projectEnvironmentsResource.value() ?? [];
+    const projectEnvironments =
+      resourceValue(this.projectEnvironmentsResource) ?? [];
     return projectEnvironments
       .filter((environment) => !environment.isHidden)
       .map((environment) => ({
@@ -213,6 +217,16 @@ export class MonitorFormComponent implements OnInit {
       }))
       .filter((environment) => environment.id !== null);
   });
+
+  projectsLoading = computed(
+    () => !this.organizationsService.activeOrganizationLoaded(),
+  );
+  environmentsLoading = computed(
+    () =>
+      !this.environmentDisabled() &&
+      !this.projectEnvironmentsResource.hasValue() &&
+      this.projectEnvironmentsResource.isLoading(),
+  );
 
   environmentDisabled = computed(() => !this.selectedProjectSlug());
 
