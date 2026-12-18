@@ -12,6 +12,8 @@ import { MatButtonModule } from "@angular/material/button";
 import { MatTooltipModule } from "@angular/material/tooltip";
 import { UserReportsService } from "./user-reports-state";
 import { LoadingOverlayComponent } from "src/app/shared/loading-overlay/loading-overlay.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { ListComponent } from "src/app/shared/list/list.component";
@@ -31,6 +33,8 @@ import { DaysAgoPipe } from "src/app/shared/days-ago.pipe";
     MatTooltipModule,
     LoadingOverlayComponent,
     EmptyStateComponent,
+    LoadErrorComponent,
+    SkeletonRowsComponent,
     PanelComponent,
     ListComponent,
     ListRowComponent,
@@ -48,11 +52,17 @@ export class UserReportsIssueComponent {
   paginator = this.#service.paginator;
   reports = this.#service.reports;
   errorReports = this.#service.errors;
+  failed = this.#service.failed;
   loading = this.#service.loading;
+  loaded = this.#service.loaded;
 
   constructor() {
     effect(() =>
       this.#service.setParams(this.orgSlug(), this.issueID(), this.cursor()),
     );
+  }
+
+  retry() {
+    this.#service.reload();
   }
 }

@@ -27,6 +27,8 @@ import { SettingsService } from "src/app/api/settings.service";
 import { DaysAgoPipe } from "src/app/shared/days-ago.pipe";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { LoadingOverlayComponent } from "src/app/shared/loading-overlay/loading-overlay.component";
 import { SplitButtonComponent } from "src/app/shared/split-button/split-button.component";
 import { EntryRequestComponent } from "./entry-request/entry-request.component";
@@ -36,6 +38,7 @@ import { EntryExceptionComponent } from "./entry-exception/entry-exception.compo
 import { EntryMessageComponent } from "./entry-message/entry-message.component";
 import { EventFactsPanelComponent } from "./event-facts-panel/event-facts-panel.component";
 import { EventMoreDataComponent } from "./event-more-data/event-more-data.component";
+import { EventDetailSkeleton } from "./event-detail-skeleton";
 import { eventUser, shortEventId } from "./event-format";
 
 interface EventOption {
@@ -103,6 +106,7 @@ function readHintSeen(): boolean {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { "(document:keydown)": "onKeydown($event)" },
   imports: [
+    EventDetailSkeleton,
     MatButtonModule,
     MatIconModule,
     MatMenuModule,
@@ -122,6 +126,8 @@ function readHintSeen(): boolean {
     DaysAgoPipe,
     PanelComponent,
     EmptyStateComponent,
+    LoadErrorComponent,
+    SkeletonRowsComponent,
     LoadingOverlayComponent,
     SplitButtonComponent,
   ],
@@ -212,13 +218,18 @@ export class EventDetailComponent {
   readonly trace = this.issueService.exceptionTrace;
   readonly traceHasFrames = this.issueService.exceptionHasFrames;
   readonly eventNotFoundMessage = $localize`This may be because the URL is pointing to an event that doesn't exist or was deleted.`;
-  readonly initialLoadComplete = this.issueService.eventInitialLoadComplete;
+  readonly loaded = this.issueService.eventLoaded;
   readonly nextEvent = this.issueService.hasNextEvent;
   readonly previousEvent = this.issueService.hasPreviousEvent;
   readonly nextEventUrl = this.issueService.nextEventUrl;
   readonly previousEventUrl = this.issueService.previousEventUrl;
   /** Steps wait for the event on screen to be the one the URL names. */
   readonly eventLoading = this.issueService.eventLoading;
+  readonly eventFailed = this.issueService.eventFailed;
+
+  retry() {
+    this.issueService.reloadEvent();
+  }
 
   readonly shortId = computed(() => shortEventId(this.event()?.id ?? ""));
   // Holds the visible text at every width, so the button's name matches what it shows

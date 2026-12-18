@@ -1,4 +1,42 @@
-@if (initialLoadComplete() && issue() === null) {
+@if (issueLoading() && !issue()) {
+  <gt-top-app-bar>
+    <ng-container slot="left">
+      <gt-back-link i18n-backLinkText backLinkText="Issues" />
+    </ng-container>
+  </gt-top-app-bar>
+  <section class="l-body l-body--full-width issue-body">
+    <gt-record-skeleton
+      subtitle
+      [tabs]="4"
+      summary="strip"
+      i18n-label
+      label="Loading issue"
+    >
+      <gt-issue-tags-summary slot="summary" />
+    </gt-record-skeleton>
+    @if (onEventTab()) {
+      <div class="issue-tab-panel">
+        <gt-event-detail-skeleton />
+      </div>
+    }
+  </section>
+} @else if (issueFailed() && !issue()) {
+  <gt-top-app-bar>
+    <ng-container slot="left">
+      <gt-back-link i18n-backLinkText backLinkText="Issues" />
+    </ng-container>
+  </gt-top-app-bar>
+  <section class="l-body l-body--full-width issue-body">
+    <gt-panel>
+      <gt-load-error
+        i18n-title
+        title="This issue could not be loaded"
+        [headingLevel]="1"
+        (retry)="retry()"
+      />
+    </gt-panel>
+  </section>
+} @else if (loaded() && issue() === null) {
   <gt-top-app-bar>
     <ng-container slot="left">
       <gt-back-link i18n-backLinkText backLinkText="Issues" />
@@ -32,7 +70,11 @@
       />
     </ng-container>
     <ng-container slot="right">
-      <div class="top-bar-actions">
+      <div
+        class="top-bar-actions"
+        [class.top-bar-actions--pending]="issueIsPreview()"
+        [attr.inert]="issueIsPreview() ? '' : null"
+      >
         <gt-assignee-picker
           #picker="gtAssigneePicker"
           [current]="assignee()"
@@ -232,10 +274,12 @@
             [active]="reports.isActive"
             #reports="routerLinkActive"
             ><span i18n>User reports</span>
-            <span class="tab-count">{{
-              issue.userReportCount | number
-            }}</span></a
-          >
+            @if (issue.userReportCount !== undefined) {
+              <span class="tab-count">{{
+                issue.userReportCount | number
+              }}</span>
+            }
+          </a>
           <a
             mat-tab-link
             [routerLink]="['comments']"

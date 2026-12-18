@@ -91,7 +91,7 @@ function setup(
           eventUrlFor: url,
           exceptionTrace: signal(""),
           exceptionHasFrames: signal(false),
-          eventInitialLoadComplete: signal(true),
+          eventLoaded: signal(true),
           loadRecentEvents: vi.fn(),
           eventLoading,
           // Checks the names only, so a rename in the service fails here.

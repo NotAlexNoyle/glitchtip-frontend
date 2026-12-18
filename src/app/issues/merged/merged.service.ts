@@ -1,6 +1,7 @@
 import { computed, inject, Injectable, resource, signal } from "@angular/core";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { OrganizationsService } from "src/app/api/organizations.service";
+import { loadState, resourceValue } from "src/app/shared/signal.utils";
 import { client } from "src/app/shared/api/api";
 
 @Injectable()
@@ -11,11 +12,12 @@ export class MergedService {
   selectedHashes = signal<string[]>([]);
   private snackbar = inject(MatSnackBar);
   private hashesResource = resource({
-    params: () => ({ issueID: this.issueID(), orgSlug: this.orgSlug() }),
+    params: () => {
+      const issueID = this.issueID();
+      const orgSlug = this.orgSlug();
+      return issueID && orgSlug ? { issueID, orgSlug } : undefined;
+    },
     loader: async ({ params }) => {
-      if (!params.issueID || !params.orgSlug) {
-        return undefined;
-      }
       const { data, error } = await client.GET(
         "/api/0/organizations/{organization_id_or_slug}/issues/{issue_id}/hashes/",
         {
@@ -27,19 +29,20 @@ export class MergedService {
           },
         },
       );
-      if (error) {
-        this.snackbar.open(
-          $localize`Something went wrong. Try reloading the page.`,
-        );
-        // null, not undefined: a failed load must not read as "nothing merged".
-        return null;
-      }
+      if (error || !data) throw new Error("Hashes could not be loaded");
       return data;
     },
   });
-  hashes = computed(() => this.hashesResource.value() || []);
-  loading = computed(() => this.hashesResource.isLoading());
-  failed = computed(() => this.hashesResource.value() === null);
+  hashes = computed(() => resourceValue(this.hashesResource) ?? []);
+  readonly #state = loadState(this.hashesResource);
+  loaded = this.#state.loaded;
+  failed = this.#state.failed;
+  reloading = this.#state.reloading;
+  unmerging = signal(false);
+
+  reload() {
+    this.hashesResource.reload();
+  }
 
   setParams(orgSlug: string, issueID: string) {
     this.orgSlug.set(orgSlug);
@@ -67,18 +70,21 @@ export class MergedService {
       console.warn("Attempted to unmerge all hashes on an issue.");
       return;
     }
-    const { response, error } = await client.DELETE(
-      "/api/0/organizations/{organization_id_or_slug}/issues/{issue_id}/hashes/",
-      {
-        params: {
-          path: {
-            ...this.organizationsService.orgPath(orgSlug),
-            issue_id: issueID,
+    this.unmerging.set(true);
+    const { response, error } = await client
+      .DELETE(
+        "/api/0/organizations/{organization_id_or_slug}/issues/{issue_id}/hashes/",
+        {
+          params: {
+            path: {
+              ...this.organizationsService.orgPath(orgSlug),
+              issue_id: issueID,
+            },
+            query: { id: hashIDs },
           },
-          query: { id: hashIDs },
         },
-      },
-    );
+      )
+      .finally(() => this.unmerging.set(false));
     if (error) {
       this.snackbar.open($localize`Unable to unmerge selected hashes.`);
     }

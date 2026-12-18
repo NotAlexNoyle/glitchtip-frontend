@@ -26,6 +26,8 @@ import { OrganizationsService } from "src/app/api/organizations.service";
 import { StatefulService } from "src/app/shared/stateful-service/signal-state.service";
 import { client } from "src/app/shared/api/api";
 import { getCursor } from "src/app/shared/pagination.utils";
+import { nullIfNotFound } from "src/app/shared/api/api-errors";
+import { loadState } from "src/app/shared/signal.utils";
 import { components } from "src/app/api/api-schema";
 import { rawTrace, stackFrames } from "./event-detail/event-format";
 import { AssigneeChoice } from "src/app/shared/assignee-picker/assignee-options.service";
@@ -33,6 +35,7 @@ import { AssigneeChoice } from "src/app/shared/assignee-picker/assignee-options.
 type EventDetail = components["schemas"]["IssueEventDetailSchema"];
 type IssueDetail = components["schemas"]["IssueDetailSchema"];
 type IssueEventSummary = components["schemas"]["IssueEventSchema"];
+type IssueListItem = components["schemas"]["IssueSchema"];
 
 /** One of an issue's events, as the event switcher lists it. */
 export type RecentEvent = Pick<
@@ -119,13 +122,26 @@ export class IssueDetailService extends StatefulService<IssueDetailState> {
   private snackBar = inject(MatSnackBar);
   private router = inject(Router);
 
+  /** The list row the reader clicked, shown until the full issue arrives. */
+  readonly #preview = signal<{ issue: IssueListItem; visit: number } | null>(
+    null,
+  );
   // value() throws once a load has failed, so read it only when there is one.
-  readonly issue = computed(() =>
-    this.#issueResource.hasValue() ? this.#issueResource.value() : undefined,
+  readonly issue = computed<IssueDetail | null | undefined>(() => {
+    if (this.#issueResource.hasValue()) return this.#issueResource.value();
+    const preview = this.#preview();
+    return preview &&
+      !this.#issueResource.error() &&
+      preview.visit === this.#visit() &&
+      String(preview.issue.id) === this.issueID()
+      ? { ...preview.issue, userReportCount: undefined as unknown as number }
+      : undefined;
+  });
+  /** True while the header shows list data and the full issue is still loading. */
+  readonly issueIsPreview = computed(
+    () => !this.#issueResource.hasValue() && !!this.issue(),
   );
-  readonly issueInitialLoadComplete = computed(() =>
-    this.#issueResource.hasValue(),
-  );
+  readonly issueLoading = computed(() => this.#issueResource.isLoading());
   readonly #shownEvent = linkedSignal<
     LoadedEvent<EventDetail>,
     EventDetail | null | undefined
@@ -150,8 +166,8 @@ export class IssueDetailService extends StatefulService<IssueDetailState> {
   });
   /** While true, the page may still show the event it had before. */
   readonly eventLoading = computed(() => this.#eventResource.isLoading());
-  readonly eventInitialLoadComplete = computed(() =>
-    this.#eventResource.hasValue(),
+  readonly tagsLoading = computed(
+    () => this.#tagsResource.isLoading() && !this.#tagsResource.hasValue(),
   );
   readonly isReversed = computed(() => this.state().isReversed);
   readonly hasNextEvent = computed(
@@ -233,6 +249,15 @@ export class IssueDetailService extends StatefulService<IssueDetailState> {
   /** Loaded when the issue opens; kept while it is open. */
   readonly recentEvents = signal<RecentEvents | null>(null);
 
+  reloadEvent() {
+    this.#eventResource.reload();
+  }
+
+  reloadIssue() {
+    this.#issueResource.reload();
+    this.#tagsResource.reload();
+  }
+
   /** Loads the first page, or the next one when `more` is set. */
   async loadRecentEvents(more = false) {
     const issueID = this.issueID();
@@ -298,7 +323,7 @@ export class IssueDetailService extends StatefulService<IssueDetailState> {
       if (!params.issueID || !params.orgSlug) {
         return;
       }
-      const { data } = await client.GET(
+      const { data, response } = await client.GET(
         "/api/0/organizations/{organization_id_or_slug}/issues/{issue_id}/",
         {
           params: {
@@ -309,8 +334,7 @@ export class IssueDetailService extends StatefulService<IssueDetailState> {
           },
         },
       );
-      // null, not undefined: a missing issue is a loaded value (not found).
-      return data ?? null;
+      return nullIfNotFound(data, response);
     },
   });
   #tagsResource = resource({
@@ -347,7 +371,7 @@ export class IssueDetailService extends StatefulService<IssueDetailState> {
       }
       const orgPath = this.organization.orgPath(params.orgSlug);
       if (eventID) {
-        const { data } = await client.GET(
+        const { data, response } = await client.GET(
           "/api/0/organizations/{organization_id_or_slug}/issues/{issue_id}/events/{event_id}/",
           {
             params: {
@@ -355,21 +379,34 @@ export class IssueDetailService extends StatefulService<IssueDetailState> {
             },
           },
         );
-        return data ?? null;
+        return nullIfNotFound(data, response);
       }
-      const { data } = await client.GET(
+      const { data, response } = await client.GET(
         "/api/0/organizations/{organization_id_or_slug}/issues/{issue_id}/events/latest/",
         {
           params: { path: { ...orgPath, issue_id: issueID } },
         },
       );
-      return data ?? null;
+      return nullIfNotFound(data, response);
     },
   });
+
+  readonly #issueState = loadState(this.#issueResource);
+  readonly issueLoaded = this.#issueState.loaded;
+  readonly issueFailed = this.#issueState.failed;
+  readonly #eventState = loadState(this.#eventResource);
+  readonly eventLoaded = this.#eventState.loaded;
+  readonly eventFailed = this.#eventState.failed;
 
   constructor() {
     super(initialState);
     this.setState({ isReversed: readNewestFirst() });
+  }
+
+  /** Hands over the list row so the detail page opens with its header filled. */
+  prime(issue: IssueListItem) {
+    // The click runs before navigation, so the visit it opens is the next one.
+    this.#preview.set({ issue, visit: untracked(this.#visit) + 1 });
   }
 
   /** Opens an issue; coming back to the one last shown fetches it again. */
@@ -407,6 +444,7 @@ export class IssueDetailService extends StatefulService<IssueDetailState> {
     status: IssueStatus,
     statusDetails?: components["schemas"]["StatusDetailsSchema"],
   ) {
+    if (this.issueIsPreview()) return;
     const issue = this.issue();
     if (issue) {
       const body: components["schemas"]["UpdateIssueSchema"] = { status };
@@ -455,6 +493,7 @@ export class IssueDetailService extends StatefulService<IssueDetailState> {
   #savedAssignee: IssueDetail["assignedTo"] = null;
 
   async setAssignee(choice: AssigneeChoice) {
+    if (this.issueIsPreview()) return;
     const issue = this.issue();
     if (!issue) return;
     const issueID = this.issueID();

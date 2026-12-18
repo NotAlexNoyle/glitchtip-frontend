@@ -36,7 +36,10 @@ function render(tags: IssueTagsAdjusted[]) {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([]),
-      { provide: IssueDetailService, useValue: { tags: signal(tags) } },
+      {
+        provide: IssueDetailService,
+        useValue: { tags: signal(tags), tagsLoading: signal(false) },
+      },
       {
         provide: OrganizationsService,
         useValue: { activeOrganizationSlug: signal("acme") },

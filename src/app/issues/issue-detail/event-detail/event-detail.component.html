@@ -1,4 +1,4 @@
-@if (initialLoadComplete() && event() === null) {
+@if (loaded() && event() === null) {
   <gt-panel>
     <gt-empty-state
       icon="search"
@@ -11,6 +11,20 @@
       }
     </gt-empty-state>
   </gt-panel>
+}
+
+@if (eventFailed() && !event()) {
+  <gt-panel>
+    <gt-load-error
+      i18n-title
+      title="This event could not be loaded"
+      (retry)="retry()"
+    />
+  </gt-panel>
+}
+
+@if (!event() && eventLoading()) {
+  <gt-event-detail-skeleton />
 }
 
 @if (event(); as event) {
@@ -95,9 +109,12 @@
               </a>
             }
             @if (recentLoading()) {
-              <p class="event-option__note" role="status" i18n>
-                Loading events
-              </p>
+              <gt-skeleton-rows
+                class="event-option__skeleton"
+                [rows]="1"
+                i18n-label
+                label="Loading events"
+              />
             } @else if (recentFailed()) {
               <p class="event-option__note" role="status" i18n>
                 Could not load events. Open again to retry.

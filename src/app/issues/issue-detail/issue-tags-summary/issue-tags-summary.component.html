@@ -1,4 +1,9 @@
-@if (ranked().length) {
+@if (loading()) {
+  <gt-loading-region class="tags-summary__line" i18n-label label="Loading tags">
+    <gt-skeleton class="tags-summary__label" width="2rem" />
+    <gt-skeleton width="22rem" />
+  </gt-loading-region>
+} @else if (ranked().length) {
   <div class="tags-summary">
     <div class="tags-summary__line">
       <span class="tags-summary__label" [id]="panelId + '-label'" i18n

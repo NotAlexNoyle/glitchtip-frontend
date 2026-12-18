@@ -271,3 +271,139 @@ describe("IssueDetailService.setAssignee", () => {
     expect(snackBar.open).toHaveBeenCalled();
   });
 });
+
+describe("IssueDetailService prime", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  function setup() {
+    let resolveIssue: (v: unknown) => void = () => undefined;
+    vi.spyOn(client, "GET").mockImplementation((async (url: string) => {
+      if (url.endsWith("/issues/{issue_id}/")) {
+        await new Promise((r) => (resolveIssue = r));
+        return {
+          data: { id: "7", title: "Full", userReportCount: 2 },
+          error: undefined,
+          response: new Response(null),
+        };
+      }
+      return { data: null, error: undefined, response: new Response(null) };
+    }) as never);
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: MatSnackBar, useValue: { open: vi.fn() } },
+        {
+          provide: OrganizationsService,
+          useValue: {
+            activeOrganizationSlug: signal("acme"),
+            orgPath: (slug: string) => ({ organization_id_or_slug: slug }),
+          },
+        },
+      ],
+    });
+    const service = TestBed.inject(IssueDetailService);
+    return { service, resolveIssue: () => resolveIssue(undefined) };
+  }
+
+  it("shows the list row until the full issue arrives", async () => {
+    const { service, resolveIssue } = setup();
+    service.prime({ id: "7", title: "From list" } as never);
+    service.open("acme", "7");
+    expect(service.issue()).toMatchObject({ id: "7", title: "From list" });
+    expect(service.issueIsPreview()).toBe(true);
+
+    await new Promise((r) => setTimeout(r));
+    resolveIssue();
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(service.issue()).toMatchObject({
+      title: "Full",
+      userReportCount: 2,
+    });
+    expect(service.issueIsPreview()).toBe(false);
+  });
+
+  it("does not show a row primed for another issue", () => {
+    const { service } = setup();
+    service.prime({ id: "8", title: "Other" } as never);
+    service.open("acme", "7");
+    expect(service.issue()).toBeUndefined();
+  });
+});
+
+describe("IssueDetailService load errors", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    TestBed.resetTestingModule();
+  });
+
+  function setup(issueResponse: () => Promise<unknown>) {
+    vi.spyOn(client, "GET").mockImplementation((async (url: string) =>
+      url.endsWith("/issues/{issue_id}/")
+        ? issueResponse()
+        : {
+            data: url.endsWith("/tags/") ? [] : null,
+            error: undefined,
+            response: new Response(null),
+          }) as never);
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: MatSnackBar, useValue: { open: vi.fn() } },
+        {
+          provide: OrganizationsService,
+          useValue: {
+            activeOrganizationSlug: signal("acme"),
+            orgPath: (slug: string) => ({ organization_id_or_slug: slug }),
+          },
+        },
+      ],
+    });
+    return TestBed.inject(IssueDetailService);
+  }
+  const settle = () => TestBed.inject(ApplicationRef).whenStable();
+
+  it("reads a 404 as not found, not as a failure", async () => {
+    const service = setup(async () => ({
+      data: undefined,
+      response: new Response(null, { status: 404 }),
+    }));
+    service.open("acme", "7");
+    await settle();
+    expect(service.issue()).toBeNull();
+    expect(service.issueFailed()).toBe(false);
+  });
+
+  it("reads a 500 as a failure the page can retry", async () => {
+    const service = setup(async () => ({
+      data: undefined,
+      response: new Response(null, { status: 500 }),
+    }));
+    service.open("acme", "7");
+    await settle();
+    expect(service.issueFailed()).toBe(true);
+    expect(service.issue()).toBeUndefined();
+  });
+
+  it("reads a network error as a failure", async () => {
+    const service = setup(() => Promise.reject(new TypeError("offline")));
+    service.open("acme", "7");
+    await settle();
+    expect(service.issueFailed()).toBe(true);
+  });
+
+  it("loads the issue after a retry", async () => {
+    let calls = 0;
+    const service = setup(async () =>
+      ++calls === 1
+        ? { data: undefined, response: new Response(null, { status: 503 }) }
+        : { data: { id: "7" }, response: new Response(null) },
+    );
+    service.open("acme", "7");
+    await settle();
+    expect(service.issueFailed()).toBe(true);
+    service.reloadIssue();
+    await settle();
+    expect(service.issueFailed()).toBe(false);
+    expect(service.issue()).toMatchObject({ id: "7" });
+  });
+});
