@@ -26,6 +26,8 @@ import { ConfirmDialogComponent } from "src/app/shared/confirm-dialog/confirm-di
 import { CopyInputComponent } from "src/app/shared/copy-input/copy-input.component";
 import { BackLinkComponent } from "src/app/shared/detail/back-link/back-link.component";
 import { PageHeaderComponent } from "src/app/shared/detail/page-header/page-header.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { FormSkeletonComponent } from "src/app/shared/skeleton/form-skeleton.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 import { LoadingButtonComponent } from "src/app/shared/loading-button/loading-button.component";
@@ -55,6 +57,8 @@ type ProviderChoice = "google" | "openid_connect";
     PanelComponent,
     SettingsSectionComponent,
     EmptyStateComponent,
+    LoadErrorComponent,
+    FormSkeletonComponent,
     FormErrorComponent,
     LoadingButtonComponent,
     CopyInputComponent,
@@ -72,7 +76,16 @@ export class SsoProviderFormComponent {
   icon = SSO_ICON;
   canWriteOrg = this.#orgService.canWriteOrg;
   isEdit = computed(() => !!this.providerId());
+  accessLoaded = this.#orgService.accessLoaded;
+  orgFailed = this.#orgService.activeOrganizationFailed;
+  retryOrg() {
+    this.#orgService.refreshActiveOrganization();
+  }
   loaded = this.#ssoService.loaded;
+  failed = this.#ssoService.failed;
+  retryProviders() {
+    this.#ssoService.reload();
+  }
   provider = computed(() =>
     this.#ssoService
       .providers()

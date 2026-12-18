@@ -20,6 +20,8 @@ import { ListComponent } from "src/app/shared/list/list.component";
 import { ListRowComponent } from "src/app/shared/list/list-row.component";
 import { ListRowLinkComponent } from "src/app/shared/list/list-row-link.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
@@ -40,6 +42,8 @@ import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.c
     PanelComponent,
     SettingsSectionComponent,
     FormErrorComponent,
+    LoadErrorComponent,
+    SkeletonRowsComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -51,6 +55,10 @@ export class TeamsComponent {
 
   orgSlug = input.required<string>({ alias: "org-slug" });
   activeOrganization = this.organizationsService.activeOrganization;
+  orgFailed = this.organizationsService.activeOrganizationFailed;
+  retryOrg() {
+    this.organizationsService.refreshActiveOrganization();
+  }
   yourTeams = computed(() =>
     this.activeOrganization()?.teams.filter((team) => team.isMember),
   );

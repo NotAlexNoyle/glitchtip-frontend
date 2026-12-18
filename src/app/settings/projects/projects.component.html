@@ -11,10 +11,25 @@
   </ng-container>
 </gt-top-app-bar>
 <section class="l-body">
-  @if (hasError()) {
-    @for (error of errors(); track $index) {
-      <p>{{ error.msg || error }}</p>
-    }
+  @if (failed()) {
+    <gt-panel>
+      <gt-load-error
+        i18n-title
+        title="Projects could not be loaded"
+        [headingLevel]="2"
+        (retry)="retry()"
+      />
+    </gt-panel>
+  } @else if (!loaded()) {
+    <gt-panel flush>
+      <gt-skeleton-rows
+        twoLine
+        [columns]="['1fr', '6rem']"
+        [rows]="6"
+        i18n-label
+        label="Loading projects"
+      />
+    </gt-panel>
   } @else if (projects()?.length === 0) {
     <gt-panel>
       <gt-empty-state

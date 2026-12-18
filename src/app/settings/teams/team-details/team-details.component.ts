@@ -13,6 +13,8 @@ import { MatTabsModule } from "@angular/material/tabs";
 import { PageHeaderComponent } from "src/app/shared/detail/page-header/page-header.component";
 import { BackLinkComponent } from "src/app/shared/detail/back-link/back-link.component";
 import { TopAppBar } from "src/app/shared/top-app-bar/top-app-bar";
+import { LoadingRegionComponent } from "src/app/shared/skeleton/loading-region.component";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
 import { TeamsService } from "src/app/api/teams/teams.service";
 import { ProjectSettingsService } from "src/app/settings/projects/project-settings.service";
 
@@ -28,6 +30,8 @@ import { ProjectSettingsService } from "src/app/settings/projects/project-settin
     BackLinkComponent,
     TopAppBar,
     DatePipe,
+    SkeletonComponent,
+    LoadingRegionComponent,
   ],
 })
 export class TeamDetailsComponent {
@@ -56,6 +60,19 @@ export class TeamDetailsComponent {
     members: this.teamsService.teamMemberCount(),
     projects: this.projectSettingsService.projectsOnTeamCount(),
   }));
+
+  /** Tab count not yet loaded and not failed. */
+  tabCountPending = computed<Record<string, boolean>>(() => ({
+    members:
+      this.tabCounts()["members"] === undefined &&
+      !this.teamsService.teamMembersFailed(),
+    projects:
+      this.tabCounts()["projects"] === undefined &&
+      !this.projectSettingsService.projectsOnTeamFailed(),
+  }));
+  teamLoading = computed(
+    () => !this.teamsService.teamLoaded() && !this.teamsService.teamFailed(),
+  );
 
   constructor() {
     // Keys the team and its projects for every tab; Members loads its roster.

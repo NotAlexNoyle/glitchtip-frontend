@@ -4,7 +4,17 @@
   </ng-container>
 </gt-top-app-bar>
 <section class="l-body">
-  @if (!canWriteOrg()) {
+  @if (orgFailed()) {
+    <gt-panel>
+      <gt-load-error
+        i18n-title
+        title="Organization could not be loaded"
+        (retry)="retryOrg()"
+      />
+    </gt-panel>
+  } @else if (!accessLoaded()) {
+    <gt-form-skeleton i18n-label label="Loading provider" [fields]="4" />
+  } @else if (!canWriteOrg()) {
     <gt-panel>
       <gt-empty-state
         [icon]="icon"
@@ -12,6 +22,14 @@
         title="Managers only"
         i18n-message
         message="Only organization managers and owners can manage single sign-on."
+      />
+    </gt-panel>
+  } @else if (isEdit() && failed()) {
+    <gt-panel>
+      <gt-load-error
+        i18n-title
+        title="Provider could not be loaded"
+        (retry)="retryProviders()"
       />
     </gt-panel>
   } @else if (notFound()) {
@@ -24,7 +42,9 @@
         message="It may have been deleted."
       />
     </gt-panel>
-  } @else if (!isEdit() || provider()) {
+  } @else if (isEdit() && !provider()) {
+    <gt-form-skeleton i18n-label label="Loading provider" [fields]="4" />
+  } @else {
     @if (provider(); as provider) {
       <gt-page-header i18n-title title="Edit provider" />
       <gt-settings-section

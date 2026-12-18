@@ -12,6 +12,10 @@
           {{ team.dateCreated | date: "mediumDate" // i18n(ph="date") }}</span
         >
       </span>
+    } @else if (teamLoading()) {
+      <gt-loading-region slot="meta" i18n-label label="Loading team">
+        <gt-skeleton width="9rem" />
+      </gt-loading-region>
     }
   </gt-page-header>
   <nav mat-tab-nav-bar mat-stretch-tabs="false" [tabPanel]="tabPanel">
@@ -26,6 +30,8 @@
         @let count = tabCounts()[link.path];
         @if (count !== null && count !== undefined) {
           <span class="tab-count">{{ count }}</span>
+        } @else if (tabCountPending()[link.path]) {
+          <gt-skeleton width="1rem" />
         }
       </a>
     }

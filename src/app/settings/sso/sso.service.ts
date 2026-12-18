@@ -4,6 +4,7 @@ import { OrganizationsService } from "src/app/api/organizations.service";
 import { client } from "src/app/shared/api/api";
 import { apiErrorMessage } from "src/app/shared/api/api-errors";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
+import { loadState, resourceValue } from "src/app/shared/signal.utils";
 
 export type SsoProvider = components["schemas"]["OrganizationSocialAppSchema"];
 export type SsoProviderIn = components["schemas"]["OrganizationSocialAppIn"];
@@ -27,9 +28,14 @@ export class SsoService {
     url: "/api/0/organizations/{organization_id_or_slug}/social-apps/",
     options: { params: { path: this.#orgService.orgPath(slug) } },
   }));
-  providers = computed(() => this.#resource.value() ?? []);
-  loaded = computed(() => this.#resource.hasValue());
-  loadError = computed(() => !!this.#resource.error());
+  providers = computed(() => resourceValue(this.#resource) ?? []);
+  readonly #state = loadState(this.#resource);
+  loaded = this.#state.loaded;
+  failed = this.#state.failed;
+
+  reload() {
+    this.#resource.reload();
+  }
 
   setOrganization(slug: string | null) {
     this.#orgSlug.set(slug);

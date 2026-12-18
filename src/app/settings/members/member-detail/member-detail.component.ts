@@ -28,6 +28,10 @@ import { LoadingButtonComponent } from "../../../shared/loading-button/loading-b
 import { PageHeaderComponent } from "src/app/shared/detail/page-header/page-header.component";
 import { BackLinkComponent } from "src/app/shared/detail/back-link/back-link.component";
 import { TopAppBar } from "src/app/shared/top-app-bar/top-app-bar";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { PanelComponent } from "src/app/shared/panel/panel.component";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 
 @Component({
@@ -48,6 +52,10 @@ import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.c
     ListRowLinkComponent,
     PageHeaderComponent,
     SettingsSectionComponent,
+    LoadErrorComponent,
+    PanelComponent,
+    SkeletonComponent,
+    SkeletonRowsComponent,
   ],
 })
 export class MemberDetailComponent implements OnInit, OnDestroy {
@@ -58,6 +66,8 @@ export class MemberDetailComponent implements OnInit, OnDestroy {
 
   member = this.memberDetailService.member;
   memberTeams = this.memberDetailService.memberTeams;
+  failed = this.memberDetailService.failed;
+  notFound = this.memberDetailService.notFound;
   updateMemberError = this.memberDetailService.updateMemberRoleError;
   updateMemberLoading = this.memberDetailService.updateMemberRoleLoading;
   transferOrgOwnershipError =
@@ -143,6 +153,14 @@ export class MemberDetailComponent implements OnInit, OnDestroy {
         }),
       )
       .subscribe();
+  }
+
+  retry() {
+    const memberId = this.route.snapshot.paramMap.get("member-id");
+    const orgSlug = this.route.snapshot.paramMap.get("org-slug");
+    if (orgSlug && memberId) {
+      this.memberDetailService.retrieveMemberDetail(orgSlug, +memberId);
+    }
   }
 
   ngOnDestroy() {

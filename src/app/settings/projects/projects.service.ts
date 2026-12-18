@@ -1,6 +1,7 @@
 import { computed, inject, Injectable, resource, signal } from "@angular/core";
 import { OrganizationsService } from "src/app/api/organizations.service";
-import { client, handleError } from "src/app/shared/api/api";
+import { client } from "src/app/shared/api/api";
+import { loadState, resourceValue } from "src/app/shared/signal.utils";
 import { getPaginationHeaders } from "src/app/shared/pagination.utils";
 
 @Injectable()
@@ -22,20 +23,18 @@ export class SettingsProjectsService {
           },
         },
       );
-      // Without the error the view renders the empty state, which reads as
-      // "you have no projects".
-      if (error) {
-        return {
-          data: undefined,
-          pagination: undefined,
-          errors: handleError(error, response),
-        };
-      }
+      // Throw so a failed load is an error state, never "you have no projects".
+      if (error) throw new Error("Projects could not be loaded");
       const pagination = getPaginationHeaders(response);
-      return { data, pagination, errors: undefined };
+      return { data, pagination };
     },
   });
-  projects = computed(() => this.projectsResource.value()?.data);
-  errors = computed(() => this.projectsResource.value()?.errors?.detail);
-  hasError = computed(() => !!this.projectsResource.value()?.errors);
+  projects = computed(() => resourceValue(this.projectsResource)?.data);
+  readonly #state = loadState(this.projectsResource);
+  loaded = this.#state.loaded;
+  failed = this.#state.failed;
+
+  reload() {
+    this.projectsResource.reload();
+  }
 }

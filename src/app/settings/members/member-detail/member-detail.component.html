@@ -120,4 +120,48 @@
       </gt-settings-section>
     }
   </section>
+} @else if (failed()) {
+  <section class="l-body">
+    <gt-panel>
+      <gt-load-error
+        i18n-title
+        title="This member could not be loaded"
+        [headingLevel]="1"
+        (retry)="retry()"
+      />
+    </gt-panel>
+  </section>
+} @else if (notFound()) {
+  <section class="l-body">
+    <gt-panel>
+      <gt-empty-state
+        icon="search"
+        [headingLevel]="1"
+        i18n-title
+        title="Member not found"
+        i18n-message
+        message="They may have been removed from this organization."
+      />
+    </gt-panel>
+  </section>
+} @else {
+  <section class="l-body">
+    <gt-page-header [title]="null" icon="people" compact />
+    <gt-settings-section i18n-title title="Role" panel>
+      <gt-skeleton width="22rem" [lines]="2" />
+      @if (canEditRole()) {
+        <gt-skeleton slot="actions" shape="button" width="6rem" />
+      }
+    </gt-settings-section>
+    <gt-settings-section i18n-title title="Teams" panel [flush]="true">
+      <span slot="description" i18n
+        >Members of a team get email alerts for the team's projects.</span
+      >
+      <gt-skeleton-rows
+        [rows]="3"
+        i18n-label
+        label="Loading member"
+      />
+    </gt-settings-section>
+  </section>
 }

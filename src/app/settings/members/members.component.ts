@@ -7,6 +7,8 @@ import {
 } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { OrganizationDetailService } from "src/app/api/organizations/organization-detail.service";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { MembersService } from "src/app/settings/members/members.service";
 import { LoadingButtonComponent } from "../../shared/loading-button/loading-button.component";
 import { StatusPillComponent } from "src/app/shared/status-pill/status-pill.component";
@@ -39,6 +41,8 @@ type Member = components["schemas"]["OrganizationUserSchema"];
     LoadingButtonComponent,
     TopAppBar,
     PanelComponent,
+    LoadErrorComponent,
+    SkeletonRowsComponent,
     ListComponent,
     ListRowComponent,
     ListRowLinkComponent,
@@ -58,6 +62,8 @@ export class MembersComponent {
   orgSlug = input.required<string>({ alias: "org-slug" });
   activeOrganizationDetail = this.organizationsService.activeOrganization;
   members = this.membersService.members;
+  membersLoaded = this.organizationDetailService.membersLoaded;
+  membersFailed = this.organizationDetailService.membersFailed;
   canWriteMember = this.organizationsService.canWriteMember;
   canAdminMember = this.organizationsService.canAdminMember;
   /** Only owners outrank managers, so only they can act on an owner. */
@@ -68,6 +74,10 @@ export class MembersComponent {
     effect(() => {
       this.organizationDetailService.setMembersOrgSlug(this.orgSlug());
     });
+  }
+
+  retry() {
+    this.organizationDetailService.reloadMembers();
   }
 
   canManage(member: { role?: string | null }) {

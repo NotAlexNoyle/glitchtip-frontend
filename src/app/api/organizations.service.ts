@@ -2,6 +2,7 @@ import { computed, inject, Injectable, signal, untracked } from "@angular/core";
 import { client } from "../shared/api/api";
 import { AuthService } from "../auth.service";
 import { apiResource } from "../shared/api/api-resource-factory";
+import { loadState } from "../shared/signal.utils";
 import { scopesFor, type Scope } from "./organizations/org-access";
 
 @Injectable({
@@ -67,6 +68,13 @@ export class OrganizationsService {
     () => this.activeOrganization()?.projects || [],
   );
   projectsCount = computed(() => this.activeOrganizationProjects().length);
+  /** The org in the URL has loaded, so the access gates are real. */
+  accessLoaded = computed(() => {
+    const org = this.activeOrganization();
+    return !!org && org.slug === this.selectedOrganizationSlug();
+  });
+  /** A failed 30s refresh also counts: activeOrganization is undefined then. */
+  activeOrganizationFailed = loadState(this.activeOrganizationResource).failed;
   initialLoad = computed(
     () => this.organizationsLoaded() && this.activeOrganizationLoaded(),
   );

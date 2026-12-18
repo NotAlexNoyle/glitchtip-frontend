@@ -17,6 +17,10 @@ import { MatInputModule } from "@angular/material/input";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatDialog } from "@angular/material/dialog";
 import { ConfirmDialogComponent } from "src/app/shared/confirm-dialog/confirm-dialog.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { PanelComponent } from "src/app/shared/panel/panel.component";
+import { LoadingRegionComponent } from "src/app/shared/skeleton/loading-region.component";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { slugRegex } from "src/app/shared/validators";
@@ -34,6 +38,10 @@ import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.c
     LoadingButtonComponent,
     SettingsSectionComponent,
     FormErrorComponent,
+    LoadErrorComponent,
+    SkeletonComponent,
+    LoadingRegionComponent,
+    PanelComponent,
   ],
 })
 export class TeamSettingsComponent {
@@ -42,6 +50,10 @@ export class TeamSettingsComponent {
   private dialog = inject(MatDialog);
 
   team = this.teamsService.team;
+  teamFailed = this.teamsService.teamFailed;
+  retry() {
+    this.teamsService.reloadTeam();
+  }
   loading = this.teamsService.loading;
   errors = this.teamsService.errors;
   canWriteTeam = this.organizationsService.canWriteTeam;

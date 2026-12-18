@@ -6,13 +6,13 @@ import { ListComponent } from "src/app/shared/list/list.component";
 import { ListRowComponent } from "src/app/shared/list/list-row.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 
 @Component({
   selector: "gt-project-environments",
   templateUrl: "./project-environments.html",
-  styleUrls: ["./project-environments.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     SettingsSectionComponent,
@@ -21,6 +21,7 @@ import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.c
     LoadingButtonComponent,
     EmptyStateComponent,
     PanelComponent,
+    SkeletonRowsComponent,
     FormErrorComponent,
   ],
 })

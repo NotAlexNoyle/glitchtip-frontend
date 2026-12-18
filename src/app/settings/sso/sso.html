@@ -11,7 +11,24 @@
   </ng-container>
 </gt-top-app-bar>
 <section class="l-body">
-  @if (!canWriteOrg()) {
+  @if (orgFailed()) {
+    <gt-panel>
+      <gt-load-error
+        i18n-title
+        title="Organization could not be loaded"
+        (retry)="retryOrg()"
+      />
+    </gt-panel>
+  } @else if (!accessLoaded()) {
+    <gt-panel flush>
+      <gt-skeleton-rows
+        [rows]="3"
+        [twoLine]="true"
+        i18n-label
+        label="Loading single sign-on"
+      />
+    </gt-panel>
+  } @else if (!canWriteOrg()) {
     <gt-panel>
       <gt-empty-state
         [icon]="icon"
@@ -21,17 +38,24 @@
         message="Only organization managers and owners can manage single sign-on."
       />
     </gt-panel>
-  } @else if (loadError()) {
+  } @else if (failed()) {
     <gt-panel>
-      <gt-empty-state
-        [icon]="icon"
+      <gt-load-error
         i18n-title
-        title="Couldn't load providers"
-        i18n-message
-        message="Reload the page to try again."
+        title="Providers could not be loaded"
+        (retry)="retryProviders()"
       />
     </gt-panel>
-  } @else if (loaded()) {
+  } @else if (!loaded()) {
+    <gt-panel flush>
+      <gt-skeleton-rows
+        [rows]="3"
+        [twoLine]="true"
+        i18n-label
+        label="Loading providers"
+      />
+    </gt-panel>
+  } @else {
     @if (providers().length) {
       <gt-settings-section i18n-title title="Providers" panel flush>
         <span slot="description" i18n

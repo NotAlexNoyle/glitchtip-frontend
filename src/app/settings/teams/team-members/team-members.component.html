@@ -11,7 +11,14 @@
         placeholder="Choose a member"
         [aria-labelledby]="addSection.titleId"
       >
-        @if (filteredAddTeamMembers().length) {
+        @if (!pickerLoaded() && !pickerFailed()) {
+          <mat-option disabled>
+            <span class="cdk-visually-hidden" i18n>Loading members</span>
+            <gt-skeleton width="8rem" />
+          </mat-option>
+        } @else if (pickerFailed()) {
+          <mat-option disabled i18n>Members could not be loaded</mat-option>
+        } @else if (filteredAddTeamMembers().length) {
           @for (orgMember of filteredAddTeamMembers(); track orgMember) {
             <mat-option [value]="orgMember">
               {{ orgMember.email }}
@@ -37,7 +44,25 @@
     />
   </gt-settings-section>
 }
-@if (membersLoaded()) {
+@if (membersFailed()) {
+  <gt-panel>
+    <gt-load-error
+      i18n-title
+      title="Team members could not be loaded"
+      (retry)="retryMembers()"
+    />
+  </gt-panel>
+} @else if (!membersLoaded()) {
+  <gt-panel flush>
+    <gt-skeleton-rows
+      [columns]="['1fr', '6rem']"
+      [rows]="3"
+      [chips]="[1]"
+      i18n-label
+      label="Loading team members"
+    />
+  </gt-panel>
+} @else {
   @if (teamMembers().length === 0) {
     <gt-panel>
       <gt-empty-state

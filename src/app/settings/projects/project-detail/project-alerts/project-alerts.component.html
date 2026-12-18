@@ -6,9 +6,15 @@
     (done)="closeEdit()"
   />
 } @else if (initialLoad() === false) {
-  <div class="initial-loading">
-    <mat-progress-spinner [diameter]="40" mode="indeterminate" />
-  </div>
+  <gt-panel flush>
+    <gt-skeleton-rows
+      [columns]="['1fr', '8rem']"
+      [rows]="3"
+      [twoLine]="true"
+      i18n-label
+      label="Loading alerts"
+    />
+  </gt-panel>
 } @else {
   <gt-form-error [errors]="initialLoadError()?.message" />
   @if (!initialLoadError()) {

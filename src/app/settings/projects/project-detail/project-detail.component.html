@@ -4,25 +4,58 @@
   </ng-container>
 </gt-top-app-bar>
 
-@if (activeProject(); as project) {
-  <section class="l-body">
-    <gt-page-header icon="folder" [title]="project.name" compact>
-      <span slot="meta">
-        @if (project.platform) {
-          <span
-            ><span class="chip">{{ project.platform }}</span></span
-          >
-        } @else {
-          <span i18n>No platform set</span>
-        }
-        <span i18n
-          >Created
-          {{
-            project.dateCreated | date: "mediumDate" // i18n(ph="date")
-          }}</span
+<section class="l-body">
+  @if (projectFailed()) {
+    <gt-panel>
+      <gt-load-error
+        i18n-title
+        title="This project could not be loaded"
+        [headingLevel]="1"
+        (retry)="retryProject()"
+      />
+    </gt-panel>
+  } @else if (activeProject() === null) {
+    <gt-panel>
+      <gt-empty-state
+        icon="search"
+        [headingLevel]="1"
+        i18n-title
+        title="Project not found"
+        i18n-message
+        message="It may have been deleted, or you may not have access to it."
+      >
+        <a
+          mat-button
+          [routerLink]="['/', orgSlug(), 'settings', 'projects']"
+          i18n
+          >View all projects</a
         >
-      </span>
-    </gt-page-header>
+      </gt-empty-state>
+    </gt-panel>
+  } @else {
+    @if (activeProject(); as project) {
+      <gt-page-header icon="folder" [title]="project.name" compact>
+        <span slot="meta">
+          @if (project.platform) {
+            <span
+              ><span class="chip">{{ project.platform }}</span></span
+            >
+          } @else {
+            <span i18n>No platform set</span>
+          }
+          <span i18n
+            >Created
+            {{
+              project.dateCreated | date: "mediumDate" // i18n(ph="date")
+            }}</span
+          >
+        </span>
+      </gt-page-header>
+    } @else {
+      <gt-loading-region i18n-label label="Loading project">
+        <gt-page-header [title]="null" icon="folder" compact />
+      </gt-loading-region>
+    }
     <nav mat-tab-nav-bar mat-stretch-tabs="false" [tabPanel]="settingsPanel">
       @for (t of tabs; track t.id) {
         <a
@@ -43,215 +76,255 @@
     <mat-tab-nav-panel #settingsPanel>
       @switch (tab()) {
         @case ("general") {
-          @if (project.isMember === false) {
-            <gt-panel class="project-note">
-              <p i18n>
-                You can manage {{ project.name // i18n(ph="project") }} as an
-                admin of
-                {{ project.organization.name // i18n(ph="organization") }}. To
-                see its issues, join one of its teams.
-              </p>
-            </gt-panel>
-          }
-          <form [formGroup]="nameForm" (ngSubmit)="updateName()">
-            <gt-settings-section #nameSection i18n-title title="Name" panel>
-              @if (canWriteProject()) {
-                <mat-form-field appearance="outline" subscriptSizing="dynamic">
-                  <input
-                    matInput
-                    formControlName="name"
-                    [attr.aria-labelledby]="nameSection.titleId"
-                  />
-                  <mat-error>
-                    @if (name?.errors?.required) {
-                      <span i18n data-cy="project-name-error-required"
-                        >Enter a project name</span
-                      >
-                    }
-                    @if (name?.errors?.maxlength) {
-                      <span i18n data-cy="project-name-error-length"
-                        >Name must be 64 characters or less</span
-                      >
-                    }
-                    @if (name?.errors?.serverError) {
-                      <span>{{ name?.errors?.serverError }}</span>
-                    }
-                  </mat-error>
-                </mat-form-field>
-              } @else {
-                <span class="body-text">{{ project.name }}</span>
-              }
-              @if (canWriteProject()) {
-                <gt-loading-button
-                  slot="actions"
-                  i18n-buttonText
-                  buttonText="Save name"
-                  buttonStyle="stroked"
-                  [loading]="updateNameLoading()"
-                  [disabled]="name?.value === project.name"
-                  id="update-project-name"
-                />
-              }
-            </gt-settings-section>
-          </form>
-
-          <form
-            [formGroup]="platformForm"
-            (ngSubmit)="updatePlatform(project.name)"
-          >
-            <gt-settings-section
-              #platformSection
-              i18n-title
-              title="Platform"
-              panel
-            >
-              <span slot="description" i18n
-                >Picks the setup guide and icon for this project.
-                @if (platformCtrl.value) {
-                  <a
-                    href="https://glitchtip.com/sdkdocs/{{
-                      platformCtrl.value
-                    }}"
-                    target="_blank"
-                    >Setup docs</a
+          <!-- Wait for access too, so read-only fields don't turn into inputs. -->
+          @if (
+            (accessLoaded() || orgFailed()) && activeProject();
+            as project
+          ) {
+            @if (project.isMember === false) {
+              <gt-panel class="project-note">
+                <p i18n>
+                  You can manage {{ project.name // i18n(ph="project") }} as an
+                  admin of
+                  {{ project.organization.name // i18n(ph="organization") }}. To
+                  see its issues, join one of its teams.
+                </p>
+              </gt-panel>
+            }
+            <form [formGroup]="nameForm" (ngSubmit)="updateName()">
+              <gt-settings-section #nameSection i18n-title title="Name" panel>
+                @if (canWriteProject()) {
+                  <mat-form-field
+                    appearance="outline"
+                    subscriptSizing="dynamic"
                   >
+                    <input
+                      matInput
+                      formControlName="name"
+                      [attr.aria-labelledby]="nameSection.titleId"
+                    />
+                    <mat-error>
+                      @if (name?.errors?.required) {
+                        <span i18n data-cy="project-name-error-required"
+                          >Enter a project name</span
+                        >
+                      }
+                      @if (name?.errors?.maxlength) {
+                        <span i18n data-cy="project-name-error-length"
+                          >Name must be 64 characters or less</span
+                        >
+                      }
+                      @if (name?.errors?.serverError) {
+                        <span>{{ name?.errors?.serverError }}</span>
+                      }
+                    </mat-error>
+                  </mat-form-field>
+                } @else {
+                  <span class="body-text">{{ project.name }}</span>
                 }
-              </span>
-              @if (canWriteProject()) {
-                <mat-form-field appearance="outline" subscriptSizing="dynamic">
-                  <input
-                    data-cy="platform-input"
-                    type="text"
-                    matInput
-                    formControlName="platform"
-                    [matAutocomplete]="auto"
-                    [attr.aria-labelledby]="platformSection.titleId"
+                @if (canWriteProject()) {
+                  <gt-loading-button
+                    slot="actions"
+                    i18n-buttonText
+                    buttonText="Save name"
+                    buttonStyle="stroked"
+                    [loading]="updateNameLoading()"
+                    [disabled]="name?.value === project.name"
+                    id="update-project-name"
                   />
-                  <button
-                    class="input-icon-button"
-                    [disabled]="platformCtrl.value === ''"
-                    mat-icon-button
-                    matSuffix
-                    type="button"
-                    aria-label="Clear platform"
-                    i18n-aria-label
-                    (click)="clearFilter()"
+                }
+              </gt-settings-section>
+            </form>
+
+            <form
+              [formGroup]="platformForm"
+              (ngSubmit)="updatePlatform(project.name)"
+            >
+              <gt-settings-section
+                #platformSection
+                i18n-title
+                title="Platform"
+                panel
+              >
+                <span slot="description" i18n
+                  >Picks the setup guide and icon for this project.
+                  @if (platformCtrl.value) {
+                    <a
+                      href="https://glitchtip.com/sdkdocs/{{
+                        platformCtrl.value
+                      }}"
+                      target="_blank"
+                      >Setup docs</a
+                    >
+                  }
+                </span>
+                @if (canWriteProject()) {
+                  <mat-form-field
+                    appearance="outline"
+                    subscriptSizing="dynamic"
                   >
-                    <mat-icon>close</mat-icon>
-                  </button>
-                  <mat-autocomplete
-                    #auto="matAutocomplete"
-                    [displayWith]="getPlatformName.bind(this)"
-                  >
-                    @for (platform of filteredPlatforms(); track platform.id) {
-                      <mat-option
-                        data-cy="platform-option"
-                        [value]="platform.id"
-                      >
-                        {{ platform.name }}
-                      </mat-option>
-                    }
-                  </mat-autocomplete>
-                  <mat-error>
-                    @if (platformCtrl.errors?.invalidAutocompleteString) {
-                      <span i18n>Select a valid platform</span>
-                    }
-                    @if (platformCtrl.errors?.serverError) {
-                      <span>{{ platformCtrl.errors?.serverError }}</span>
-                    }
-                  </mat-error>
-                </mat-form-field>
-              } @else {
-                <span class="body-text">{{
-                  project.platform
-                    ? getPlatformName(project.platform)
-                    : noPlatformLabel
-                }}</span>
-              }
-              @if (canWriteProject()) {
+                    <input
+                      data-cy="platform-input"
+                      type="text"
+                      matInput
+                      formControlName="platform"
+                      [matAutocomplete]="auto"
+                      [attr.aria-labelledby]="platformSection.titleId"
+                    />
+                    <button
+                      class="input-icon-button"
+                      [disabled]="platformCtrl.value === ''"
+                      mat-icon-button
+                      matSuffix
+                      type="button"
+                      aria-label="Clear platform"
+                      i18n-aria-label
+                      (click)="clearFilter()"
+                    >
+                      <mat-icon>close</mat-icon>
+                    </button>
+                    <mat-autocomplete
+                      #auto="matAutocomplete"
+                      [displayWith]="getPlatformName.bind(this)"
+                    >
+                      @for (
+                        platform of filteredPlatforms();
+                        track platform.id
+                      ) {
+                        <mat-option
+                          data-cy="platform-option"
+                          [value]="platform.id"
+                        >
+                          {{ platform.name }}
+                        </mat-option>
+                      }
+                    </mat-autocomplete>
+                    <mat-error>
+                      @if (platformCtrl.errors?.invalidAutocompleteString) {
+                        <span i18n>Select a valid platform</span>
+                      }
+                      @if (platformCtrl.errors?.serverError) {
+                        <span>{{ platformCtrl.errors?.serverError }}</span>
+                      }
+                    </mat-error>
+                  </mat-form-field>
+                } @else {
+                  <span class="body-text">{{
+                    project.platform
+                      ? getPlatformName(project.platform)
+                      : noPlatformLabel
+                  }}</span>
+                }
+                @if (canWriteProject()) {
+                  <gt-loading-button
+                    slot="actions"
+                    i18n-buttonText
+                    buttonText="Save platform"
+                    buttonStyle="stroked"
+                    [loading]="updatePlatformLoading()"
+                    [disabled]="platformCtrl.value === project.platform"
+                    id="update-project-platform"
+                  />
+                }
+              </gt-settings-section>
+            </form>
+
+            <gt-settings-section i18n-title title="Your notifications" panel>
+              <a
+                slot="actions"
+                mat-stroked-button
+                routerLink="/profile/notifications"
+                i18n
+                >Notification settings</a
+              >
+            </gt-settings-section>
+
+            @if (canAdminProject()) {
+              <gt-settings-section
+                i18n-title
+                title="Delete project"
+                panel
+                tone="danger"
+              >
+                <span slot="description" i18n
+                  >Deletes
+                  <strong>{{ project.name // i18n(ph="project") }}</strong> and
+                  all of its issues, events and settings. This cannot be
+                  undone.</span
+                >
+                @if (deleteError()) {
+                  <gt-form-error slot="error" [errors]="deleteError()" />
+                }
                 <gt-loading-button
                   slot="actions"
                   i18n-buttonText
-                  buttonText="Save platform"
+                  buttonText="Delete project"
                   buttonStyle="stroked"
-                  [loading]="updatePlatformLoading()"
-                  [disabled]="platformCtrl.value === project.platform"
-                  id="update-project-platform"
+                  color="warn"
+                  [loading]="deleteLoading()"
+                  (buttonClick)="deleteProject()"
+                  id="delete-project"
                 />
-              }
-            </gt-settings-section>
-          </form>
-
-          <gt-settings-section i18n-title title="Your notifications" panel>
-            <a
-              slot="actions"
-              mat-stroked-button
-              routerLink="/profile/notifications"
-              i18n
-              >Notification settings</a
-            >
-          </gt-settings-section>
-
-          @if (canAdminProject()) {
-            <gt-settings-section
-              i18n-title
-              title="Delete project"
-              panel
-              tone="danger"
-            >
-              <span slot="description" i18n
-                >Deletes
-                <strong>{{ project.name // i18n(ph="project") }}</strong> and
-                all of its issues, events and settings. This cannot be
-                undone.</span
-              >
-              @if (deleteError()) {
-                <gt-form-error slot="error" [errors]="deleteError()" />
-              }
-              <gt-loading-button
-                slot="actions"
-                i18n-buttonText
-                buttonText="Delete project"
-                buttonStyle="stroked"
-                color="warn"
-                [loading]="deleteLoading()"
-                (buttonClick)="deleteProject()"
-                id="delete-project"
-              />
-            </gt-settings-section>
+              </gt-settings-section>
+            }
+          } @else {
+            <gt-form-skeleton i18n-label label="Loading project" [fields]="2" />
           }
         }
         @case ("dsn") {
-          @for (panel of keyPanels(); track panel.key.id; let count = $count) {
-            <gt-settings-section
-              #dsnSection
-              [title]="panel.dsnTitle"
-              panel
-              [hideTitle]="count === 1"
-            >
-              <span slot="description" i18n
-                >Your project's Data Source Name. Paste it into your SDK
-                setup.</span
-              >
-              <gt-copy-input
-                [value]="panel.key.dsn.public"
-                [labelledBy]="dsnSection.titleId"
+          @if (keysFailed()) {
+            <gt-panel>
+              <gt-load-error
+                i18n-title
+                title="Keys could not be loaded"
+                (retry)="retryKeys()"
               />
-            </gt-settings-section>
-            <gt-settings-section
-              #securitySection
-              [title]="panel.securityTitle"
-              panel
-            >
-              <span slot="description" i18n
-                >Receives browser Content Security Policy violation
-                reports.</span
+            </gt-panel>
+          } @else if (keysLoading()) {
+            <gt-loading-region i18n-label label="Loading keys">
+              <gt-settings-section [title]="dsnTitle" panel>
+                <gt-skeleton shape="field" />
+              </gt-settings-section>
+              <gt-settings-section [title]="securityTitle" panel>
+                <gt-skeleton shape="field" />
+              </gt-settings-section>
+            </gt-loading-region>
+          } @else {
+            @for (
+              panel of keyPanels();
+              track panel.key.id;
+              let count = $count
+            ) {
+              <gt-settings-section
+                #dsnSection
+                [title]="panel.dsnTitle"
+                panel
+                [hideTitle]="count === 1"
               >
-              <gt-copy-input
-                [value]="panel.key.dsn.security"
-                [labelledBy]="securitySection.titleId"
-              />
-            </gt-settings-section>
+                <span slot="description" i18n
+                  >Your project's Data Source Name. Paste it into your SDK
+                  setup.</span
+                >
+                <gt-copy-input
+                  [value]="panel.key.dsn.public"
+                  [labelledBy]="dsnSection.titleId"
+                />
+              </gt-settings-section>
+              <gt-settings-section
+                #securitySection
+                [title]="panel.securityTitle"
+                panel
+              >
+                <span slot="description" i18n
+                  >Receives browser Content Security Policy violation
+                  reports.</span
+                >
+                <gt-copy-input
+                  [value]="panel.key.dsn.security"
+                  [labelledBy]="securitySection.titleId"
+                />
+              </gt-settings-section>
+            }
           }
         }
         @case ("environments") {
@@ -262,5 +335,5 @@
         }
       }
     </mat-tab-nav-panel>
-  </section>
-}
+  }
+</section>
