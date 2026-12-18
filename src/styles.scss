@@ -19,6 +19,8 @@
 
 html {
   color-scheme: light dark;
+  // No rubber-band bounce: it pulls the sticky bars apart at the scroll ends.
+  overscroll-behavior-y: none;
   @include mat.theme(
     (
       color: custom-theme.$primary-palette,
