@@ -101,4 +101,18 @@
       }
     </gt-settings-section>
   </div>
+} @else {
+  <gt-loading-region i18n-label label="Loading preferences">
+    <gt-settings-section i18n-title title="Name" panel>
+      <gt-skeleton shape="field" width="20rem" />
+      <gt-skeleton slot="actions" shape="button" width="6rem" />
+    </gt-settings-section>
+    <gt-settings-section i18n-title title="Time zone" panel>
+      <gt-skeleton shape="field" width="20rem" />
+      <gt-skeleton slot="actions" shape="button" width="8rem" />
+    </gt-settings-section>
+    <gt-settings-section i18n-title title="Theme" panel>
+      <gt-skeleton shape="field" width="16rem" />
+    </gt-settings-section>
+  </gt-loading-region>
 }

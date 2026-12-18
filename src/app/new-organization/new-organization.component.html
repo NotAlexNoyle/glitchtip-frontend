@@ -1,44 +1,59 @@
 <div class="l-body">
-  @if (contextLoaded()) {
-    <mat-card>
-      <mat-card-content>
-        <ng-container>
-          @if (canCreateOrg()) {
-            <mat-card-title i18n>Create a New Organization</mat-card-title>
-            @if (organizationCount() === 0) {
-              <p i18n>This is the first step to get started with GlitchTip.</p>
-            }
-            <form
-              [formGroup]="form"
-              (ngSubmit)="onSubmit()"
-              data-cy="create-organization-form"
-            >
-              @if (error(); as error) {
-                <mat-error>{{ error }}</mat-error>
-              }
-              <mat-form-field appearance="outline">
-                <mat-label i18n>Name</mat-label>
-                <input
-                  matInput
-                  gtAutofocus
-                  formControlName="name"
-                  i18n-placeholder
-                  data-cy="create-organization-input"
-                />
-              </mat-form-field>
-              <button id="submit" mat-flat-button color="primary" i18n
-                >Create Organization</button
-              >
-            </form>
-          } @else {
-            <ng-container i18n
-              >Organization creation has been disabled on this instance of
-              GlitchTip. Contact an administrator to be invited into an existing
-              organization.</ng-container
-            >
+  <mat-card>
+    <mat-card-content>
+      @if (!contextLoaded() || canCreateOrg()) {
+        <mat-card-title i18n>Create a New Organization</mat-card-title>
+      }
+      @if (contextFailed()) {
+        <gt-load-error
+          i18n-title
+          title="Organization setup could not be loaded"
+          [headingLevel]="2"
+          (retry)="retry()"
+        />
+      } @else if (!contextLoaded()) {
+        <gt-form-skeleton
+          i18n-label
+          label="Loading organization setup"
+          [fields]="1"
+        />
+      } @else if (canCreateOrg()) {
+        @if (organizationCount() === 0) {
+          <p i18n>This is the first step to get started with GlitchTip.</p>
+        }
+        <form
+          [formGroup]="form"
+          (ngSubmit)="onSubmit()"
+          data-cy="create-organization-form"
+        >
+          @if (error(); as error) {
+            <mat-error>{{ error }}</mat-error>
           }
-        </ng-container>
-      </mat-card-content>
-    </mat-card>
-  }
+          <mat-form-field appearance="outline">
+            <mat-label i18n>Name</mat-label>
+            <input
+              matInput
+              gtAutofocus
+              formControlName="name"
+              i18n-placeholder
+              data-cy="create-organization-input"
+            />
+          </mat-form-field>
+          <gt-loading-button
+            id="submit"
+            i18n-buttonText
+            buttonText="Create Organization"
+            [fullWidth]="true"
+            [loading]="loading()"
+          />
+        </form>
+      } @else {
+        <ng-container i18n
+          >Organization creation has been disabled on this instance of
+          GlitchTip. Contact an administrator to be invited into an existing
+          organization.</ng-container
+        >
+      }
+    </mat-card-content>
+  </mat-card>
 </div>

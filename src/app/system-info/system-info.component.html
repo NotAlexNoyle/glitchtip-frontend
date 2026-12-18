@@ -1,3 +1,4 @@
+<ng-template #bar><gt-skeleton width="8rem" /></ng-template>
 <section class="l-body">
   <header class="page-header">
     <h2 class="section-header-text" i18n>System Info</h2>
@@ -7,24 +8,70 @@
       <mat-card-title i18n>Backend configuration</mat-card-title>
     </mat-card-header>
     <mat-divider></mat-divider>
-    <mat-card-content>
-      <dl>
-        <dt i18n class="body-text-strong">Server timezone</dt>
-        <dd>{{ serverTimeZone() }}</dd>
-        <dt i18n class="body-text-strong">Organization creation</dt>
-        <dd>@if (enableUserRegistration()) {<ng-container i18n>Enabled</ng-container>} @else {<ng-container i18n>Disabled</ng-container>}</dd>
-        <dt i18n class="body-text-strong">User registration</dt>
-        <dd>@if (enableUserRegistration()) {<ng-container i18n>Enabled</ng-container>} @else {<ng-container i18n>Disabled</ng-container>}</dd>
-        <dt i18n class="body-text-strong">GlitchTip version</dt>
-        <dd>{{ version() }}</dd>
-        <dt i18n class="body-text-strong">GlitchTip instance name</dt>
-        <dd>
-          <markdown class="system-info-instance-name">
-            {{ instanceName() }}
-          </markdown>
-        </dd>
-      </dl>
-    </mat-card-content>
+    @if (failed()) {
+      <gt-load-error
+        i18n-title
+        title="Configuration could not be loaded"
+        [headingLevel]="3"
+        (retry)="retry()"
+      />
+    } @else {
+      <mat-card-content [attr.aria-busy]="!settled()">
+        @if (!settled()) {
+          <span class="cdk-visually-hidden" role="status" i18n
+            >Loading configuration</span
+          >
+        }
+        <dl>
+          <dt i18n class="body-text-strong">Server timezone</dt>
+          <dd>
+            @if (settled()) {
+              {{ serverTimeZone() }}
+            } @else {
+              <ng-container *ngTemplateOutlet="bar" />
+            }
+          </dd>
+          <dt i18n class="body-text-strong">Organization creation</dt>
+          <dd>
+            @if (!settled()) {
+              <ng-container *ngTemplateOutlet="bar" />
+            } @else if (enableOrganizationCreate()) {
+              <ng-container i18n>Enabled</ng-container>
+            } @else {
+              <ng-container i18n>Disabled</ng-container>
+            }
+          </dd>
+          <dt i18n class="body-text-strong">User registration</dt>
+          <dd>
+            @if (!settled()) {
+              <ng-container *ngTemplateOutlet="bar" />
+            } @else if (enableUserRegistration()) {
+              <ng-container i18n>Enabled</ng-container>
+            } @else {
+              <ng-container i18n>Disabled</ng-container>
+            }
+          </dd>
+          <dt i18n class="body-text-strong">GlitchTip version</dt>
+          <dd>
+            @if (settled()) {
+              {{ version() }}
+            } @else {
+              <ng-container *ngTemplateOutlet="bar" />
+            }
+          </dd>
+          <dt i18n class="body-text-strong">GlitchTip instance name</dt>
+          <dd>
+            @if (settled()) {
+              <markdown class="system-info-instance-name">
+                {{ instanceName() }}
+              </markdown>
+            } @else {
+              <ng-container *ngTemplateOutlet="bar" />
+            }
+          </dd>
+        </dl>
+      </mat-card-content>
+    }
   </mat-card>
 
   <mat-card class="documentation-card">

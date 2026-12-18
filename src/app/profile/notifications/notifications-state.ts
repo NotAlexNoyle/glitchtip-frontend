@@ -9,6 +9,7 @@ import {
 import { StatefulService } from "src/app/shared/stateful-service/signal-state.service";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
 import { client, handleError } from "src/app/shared/api/api";
+import { loadState, resourceValue } from "src/app/shared/signal.utils";
 
 interface NotificationsState {
   subscribeByDefaultLoading: boolean;
@@ -37,10 +38,11 @@ export class NotificationsService extends StatefulService<NotificationsState> {
     options: { params: { path: { user_id: "me" } } },
   }));
   readonly subscribeByDefault = computed(
-    () => this.#notificationsResource.value()?.subscribeByDefault || false,
+    () =>
+      resourceValue(this.#notificationsResource)?.subscribeByDefault || false,
   );
   readonly subscribeByDefaultLoaded = computed(
-    () => this.#notificationsResource.value() !== undefined,
+    () => resourceValue(this.#notificationsResource) !== undefined,
   );
   readonly subscribeByDefaultLoading = computed(
     () => this.state().subscribeByDefaultLoading,
@@ -53,7 +55,7 @@ export class NotificationsService extends StatefulService<NotificationsState> {
   );
   readonly projectAlertsError = computed(() => this.state().projectAlertError);
   userAlertSettings = computed(() => {
-    const projectAlerts = this.#alertsList.value();
+    const projectAlerts = resourceValue(this.#alertsList);
     const projects = this.projectsService.projects();
     // projects() is [] until it loads; waiting avoids flashing the empty state.
     if (projectAlerts && this.projectsService.initialLoadComplete()) {
@@ -70,6 +72,12 @@ export class NotificationsService extends StatefulService<NotificationsState> {
     }
     return;
   });
+  readonly #alerts = loadState(this.#alertsList);
+  /** Either list failing must not leave the section loading forever. */
+  readonly projectsFailed = computed(
+    () => this.projectsService.failed() || this.#alerts.failed(),
+  );
+
   groupedProjects = computed(() => {
     const projects = this.userAlertSettings();
     if (projects) {
@@ -87,6 +95,11 @@ export class NotificationsService extends StatefulService<NotificationsState> {
 
   subscribeToEndpoints() {
     this.projectsService.retrieveProjects();
+  }
+
+  reloadProjects() {
+    this.projectsService.retrieveProjects();
+    this.#alertsList.reload();
   }
 
   async alertsUpdate(

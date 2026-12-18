@@ -25,6 +25,8 @@ import { InputMatcherDirective } from "../../shared/input-matcher.directive";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 import { mapFormErrors } from "src/app/shared/forms/form.utils";
 import { StatefulComponent } from "src/app/shared/stateful-service/signal-state.component";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
+import { LoadingRegionComponent } from "src/app/shared/skeleton/loading-region.component";
 
 @Component({
   selector: "gt-change-password",
@@ -40,6 +42,8 @@ import { StatefulComponent } from "src/app/shared/stateful-service/signal-state.
     MatIconModule,
     FormErrorComponent,
     SettingsSectionComponent,
+    SkeletonComponent,
+    LoadingRegionComponent,
   ],
 })
 export class ChangePasswordComponent

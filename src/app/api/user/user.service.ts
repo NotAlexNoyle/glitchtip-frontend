@@ -5,6 +5,7 @@ import { components } from "../api-schema";
 import { AuthService } from "src/app/auth.service";
 import { StatefulService } from "src/app/shared/stateful-service/signal-state.service";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
+import { loadState } from "src/app/shared/signal.utils";
 
 type UserOptions = components["schemas"]["UserOptions"];
 
@@ -42,6 +43,9 @@ export class UserService extends StatefulService<UserState> {
     if (this.userResource.error()) return undefined;
     return this.userResource.value();
   });
+  readonly #userState = loadState(this.userResource);
+  readonly loaded = this.#userState.loaded;
+  readonly failed = this.#userState.failed;
   // Tracks throttle warnings dismissed by user in current session
   throttleWarningDismissedOrgs = computed(
     () => this.state().throttleWarningDismissedOrgs,

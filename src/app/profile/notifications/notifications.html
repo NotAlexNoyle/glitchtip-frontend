@@ -4,7 +4,7 @@
     #defaultGroup="matButtonToggleGroup"
     class="gt-segmented"
     hideSingleSelectionIndicator
-    [value]="subscribeByDefault()"
+    [value]="subscribeByDefaultLoaded() ? subscribeByDefault() : null"
     [disabled]="!subscribeByDefaultLoaded() || subscribeByDefaultLoading()"
     [attr.aria-labelledby]="defaultSection.titleId"
     (change)="toggleDefaultNotifications(defaultGroup, $event.value)"
@@ -15,7 +15,16 @@
   <gt-form-error slot="error" [errors]="subscribeByDefaultError()" />
 </gt-settings-section>
 
-@if (groupedProjects(); as grouped) {
+@if (projectsFailed()) {
+  <gt-settings-section i18n-title title="By project" panel>
+    <gt-load-error
+      i18n-title
+      title="Projects could not be loaded"
+      [headingLevel]="3"
+      (retry)="retry()"
+    />
+  </gt-settings-section>
+} @else if (groupedProjects(); as grouped) {
   @for (projects of grouped | keyvalue; track projects.key) {
     <gt-settings-section
       [title]="projects.value[0].organization.name"
@@ -88,4 +97,13 @@
       />
     </gt-settings-section>
   }
+} @else {
+  <gt-settings-section i18n-title title="By project" panel flush>
+    <gt-skeleton-rows
+      [columns]="['1fr', '13rem']"
+      [rows]="3"
+      i18n-label
+      label="Loading projects"
+    />
+  </gt-settings-section>
 }

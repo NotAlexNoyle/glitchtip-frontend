@@ -19,6 +19,7 @@ import { client } from "src/app/shared/api/api";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
 import { APIState } from "src/app/shared/shared.interfaces";
 import { StatefulService } from "src/app/shared/stateful-service/signal-state.service";
+import { loadState, resourceValue } from "src/app/shared/signal.utils";
 
 /** The server action a loading button shows progress for. */
 export type MFAAction =
@@ -70,13 +71,11 @@ export class MultiFactorAuthService extends StatefulService<MFAState> {
     url: "/_allauth/browser/v1/account/authenticators",
   }));
   authenticators = computed(
-    () => this.#authenticatorsResource.value()?.data || [],
+    () => resourceValue(this.#authenticatorsResource)?.data || [],
   );
-  initialLoadComplete = computed(
-    () =>
-      this.#authenticatorsResource.hasValue() ||
-      !this.#authenticatorsResource.isLoading(),
-  );
+  readonly #authenticators = loadState(this.#authenticatorsResource);
+  loaded = this.#authenticators.loaded;
+  failed = this.#authenticators.failed;
   loading = computed(() => this.state().loading);
   pendingAction = computed(() =>
     this.state().loading ? this.state().pendingAction : null,
@@ -112,7 +111,7 @@ export class MultiFactorAuthService extends StatefulService<MFAState> {
     super(initialState);
   }
 
-  getAuthenticators() {
+  reload() {
     this.#authenticatorsResource.reload();
   }
 

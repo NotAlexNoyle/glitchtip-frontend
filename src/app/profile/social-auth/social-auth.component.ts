@@ -22,6 +22,7 @@ import { ListRowComponent } from "src/app/shared/list/list-row.component";
 import { LoadingButtonComponent } from "src/app/shared/loading-button/loading-button.component";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 
 @Component({
   selector: "gt-social-auth",
@@ -39,6 +40,7 @@ import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.comp
     LoadingButtonComponent,
     SettingsSectionComponent,
     EmptyStateComponent,
+    SkeletonRowsComponent,
   ],
 })
 export class SocialAuthComponent

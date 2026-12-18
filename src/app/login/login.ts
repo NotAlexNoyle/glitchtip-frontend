@@ -28,11 +28,14 @@ import { LoadingButtonComponent } from "../shared/loading-button/loading-button.
 import { mapFormErrors } from "../shared/forms/form.utils";
 import { StatefulComponent } from "../shared/stateful-service/signal-state.component";
 import { LoginService, LoginState } from "./login.service";
+import { SkeletonComponent } from "../shared/skeleton/skeleton.component";
+import { LoadingRegionComponent } from "../shared/skeleton/loading-region.component";
 import { SettingsService } from "../api/settings.service";
 import { AuthSvgComponent } from "../shared/auth-svg/auth-svg.component";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { components } from "../api/api-schema";
 import { apiResource } from "../shared/api/api-resource-factory";
+import { resourceValue } from "src/app/shared/signal.utils";
 
 type SocialApp = components["schemas"]["SocialAppSchema"];
 
@@ -52,6 +55,8 @@ type SocialApp = components["schemas"]["SocialAppSchema"];
     MatInputModule,
     MatButtonModule,
     AuthSvgComponent,
+    SkeletonComponent,
+    LoadingRegionComponent,
     RouterLink,
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -91,8 +96,13 @@ export class LoginComponent
   orgLoginSettingsLoaded = computed(() => this.#orgLoginSettings.hasValue());
   socialApps = computed(() =>
     this.orgSlug()
-      ? (this.#orgLoginSettings.value()?.socialApps ?? [])
+      ? (resourceValue(this.#orgLoginSettings)?.socialApps ?? [])
       : this.settings.socialApps(),
+  );
+  socialAppsLoading = computed(() =>
+    this.orgSlug()
+      ? this.#orgLoginSettings.isLoading() && !this.orgLoginSettingsLoaded()
+      : !this.settings.settled(),
   );
   enableUserRegistration = this.settings.enableUserRegistration;
   enableSocialAppsUserRegistration =

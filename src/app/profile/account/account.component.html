@@ -1,7 +1,20 @@
-<gt-preferences />
-<gt-change-password />
+@if (failed()) {
+  <gt-panel>
+    <gt-load-error
+      i18n-title
+      title="Account settings could not be loaded"
+      [headingLevel]="2"
+      (retry)="retry()"
+    />
+  </gt-panel>
+} @else {
+  <gt-preferences />
+  <gt-change-password />
+}
 <gt-manage-emails />
-<gt-social-auth />
+@if (!failed()) {
+  <gt-social-auth />
+}
 
 <gt-settings-section
   i18n-title

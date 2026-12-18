@@ -2,6 +2,7 @@ import { Injectable, computed, inject, resource } from "@angular/core";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { client } from "src/app/shared/api/api";
 import { UNHANDLED_ERROR } from "src/app/constants";
+import { loadState, resourceValue } from "src/app/shared/signal.utils";
 import { StatefulService } from "src/app/shared/stateful-service/signal-state.service";
 
 interface CreateErrorFields {
@@ -33,11 +34,23 @@ interface APITokenError {
 export class AuthTokensService extends StatefulService<AuthTokensState> {
   private snackBar = inject(MatSnackBar);
   apiTokensResource = resource({
-    loader: () => client.GET("/api/0/api-tokens/"),
+    loader: async () => {
+      const { data, error } = await client.GET("/api/0/api-tokens/");
+      // Throw so a failed load is an error state, never "No tokens".
+      if (error || !data) throw new Error("Tokens could not be loaded");
+      return data;
+    },
   });
 
-  readonly apiTokens = computed(() => this.apiTokensResource.value()?.data);
-  readonly initialLoad = computed(() => this.apiTokensResource.hasValue());
+  readonly apiTokens = computed(() => resourceValue(this.apiTokensResource));
+  readonly #tokens = loadState(this.apiTokensResource);
+  readonly loaded = this.#tokens.loaded;
+  readonly failed = this.#tokens.failed;
+  readonly reloading = this.#tokens.reloading;
+
+  reload() {
+    this.apiTokensResource.reload();
+  }
   readonly createErrorFields = computed(() => {
     let errorFields: { [key: string]: string[] } = {};
     Object.entries(this.state().createErrorFields).forEach(([key, value]) => {

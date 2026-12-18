@@ -14,6 +14,8 @@ import { PreferencesComponent } from "../preferences/preferences.component";
 import { AuthService } from "src/app/auth.service";
 import { MatDialog } from "@angular/material/dialog";
 import { ConfirmDialogComponent } from "src/app/shared/confirm-dialog/confirm-dialog.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
 
 @Component({
@@ -29,6 +31,8 @@ import { SettingsSectionComponent } from "src/app/shared/settings-section/settin
     FormErrorComponent,
     LoadingButtonComponent,
     SettingsSectionComponent,
+    LoadErrorComponent,
+    PanelComponent,
   ],
 })
 export class AccountComponent implements OnDestroy {
@@ -38,6 +42,11 @@ export class AccountComponent implements OnDestroy {
 
   userDeleteLoading = this.userService.userDeleteLoading;
   userDeleteError = this.userService.userDeleteError;
+  failed = this.userService.failed;
+
+  retry() {
+    this.userService.reload();
+  }
 
   deleteUser() {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
