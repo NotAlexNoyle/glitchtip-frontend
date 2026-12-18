@@ -16,6 +16,7 @@ import { SettingsSectionPreview } from "./previews/settings-section.preview";
 import { PanelPreview } from "./previews/panel.preview";
 import { PanelRowsPreview } from "./previews/panel-rows.preview";
 import { PermissionGatingPreview } from "./previews/permission-gating.preview";
+import { LoadingStatesPreview } from "./previews/loading-states.preview";
 import { BrandTypographyPreview } from "./previews/brand-typography.preview";
 import { BrandColorsPreview } from "./previews/brand-colors.preview";
 import { BrandCtaPreview } from "./previews/brand-cta.preview";
@@ -47,6 +48,7 @@ import { TabsPreview } from "./previews/tabs.preview";
 import { ToastsPreview } from "./previews/toasts.preview";
 import { DialogsPreview } from "./previews/dialogs.preview";
 import { LoadingOverlayPreview } from "./previews/loading-overlay.preview";
+import { SkeletonPreview } from "./previews/skeleton.preview";
 import { EmptyStatePreview } from "./previews/empty-state.preview";
 import { ListPreview } from "./previews/list.preview";
 import { GhostSelectPreview } from "./previews/ghost-select.preview";
@@ -187,6 +189,13 @@ export const PREVIEWS: PreviewEntry[] = [
     label: "Loading overlay",
     group: "Components",
     component: LoadingOverlayPreview,
+    status: "stable",
+  },
+  {
+    id: "skeleton",
+    label: "Skeleton",
+    group: "Components",
+    component: SkeletonPreview,
     status: "stable",
   },
   {
@@ -341,6 +350,13 @@ export const PREVIEWS: PreviewEntry[] = [
     label: "Permission gating",
     group: "Patterns",
     component: PermissionGatingPreview,
+    status: "stable",
+  },
+  {
+    id: "loading-states",
+    label: "Loading states",
+    group: "Patterns",
+    component: LoadingStatesPreview,
     status: "stable",
   },
   {

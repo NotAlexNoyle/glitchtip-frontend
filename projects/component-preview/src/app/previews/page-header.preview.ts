@@ -143,15 +143,22 @@ export class PageHeaderPreview {
   readonly api: ApiRow[] = [
     {
       name: "title",
-      type: "string",
+      type: "string | null",
       default: "",
-      description: "The record's name (required)",
+      description:
+        "The record's name (required); null while it loads draws bars",
     },
     {
       name: "subtitle",
       type: "string | null",
       default: "null",
       description: "One muted line under the title, clamped to two lines",
+    },
+    {
+      name: "reserveSubtitle",
+      type: "boolean",
+      default: "false",
+      description: "With a null title, a bar where the subtitle will be",
     },
     {
       name: "icon",

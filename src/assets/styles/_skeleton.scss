@@ -1,0 +1,11 @@
+// Fade in late so fast loads never flash a skeleton.
+@mixin reveal {
+  opacity: 0;
+  animation: gt-skeleton-in 200ms ease-out 150ms forwards;
+
+  @keyframes gt-skeleton-in {
+    to {
+      opacity: 1;
+    }
+  }
+}

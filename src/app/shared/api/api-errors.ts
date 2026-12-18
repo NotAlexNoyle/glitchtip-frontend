@@ -111,3 +111,14 @@ export function apiErrorMessage(
     ? msg
     : fallback;
 }
+
+/** A record's data, or null on 404; any other failure throws so the page can offer a retry. */
+export function nullIfNotFound<T>(
+  data: T | undefined,
+  response: Response,
+): T | null {
+  if (!data && response.status !== 404) {
+    throw new Error(`Request failed (${response.status})`);
+  }
+  return data ?? null;
+}

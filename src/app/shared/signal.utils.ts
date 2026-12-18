@@ -1,4 +1,4 @@
-import { Signal, linkedSignal } from "@angular/core";
+import { Signal, computed, linkedSignal } from "@angular/core";
 
 /**
  * Keeps the previously emitted value while `source` is momentarily undefined,
@@ -47,4 +47,26 @@ export function openKeys<S>(
       });
     },
   });
+}
+
+/** A resource's value, or undefined while it has none or has failed; never throws. */
+export function resourceValue<T>(res: {
+  hasValue(): boolean;
+  value(): T;
+}): T | undefined {
+  return res.hasValue() ? res.value() : undefined;
+}
+
+/** Load flags; hasValue() drops on any error, so failed also covers a failed reload. */
+export function loadState(res: {
+  hasValue(): boolean;
+  error(): unknown;
+  isLoading(): boolean;
+}) {
+  const loaded = computed(() => res.hasValue());
+  return {
+    loaded,
+    failed: computed(() => !loaded() && !!res.error()),
+    reloading: computed(() => loaded() && res.isLoading()),
+  };
 }

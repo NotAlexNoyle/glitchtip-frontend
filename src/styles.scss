@@ -1,5 +1,6 @@
 @use "sass:map";
 @use "@angular/material" as mat;
+@use "@angular/cdk" as cdk;
 @use "./assets/styles/theme-colors" as custom-theme;
 @use "./assets/styles/material-overrides";
 @use "./assets/styles/variables" as vars;
@@ -107,6 +108,9 @@ html {
     --gt-sticky-top: #{vars.$top-app-bar-height};
   }
 }
+
+// Screen-reader-only text (status labels); not left to whichever component loads it first.
+@include cdk.a11y-visually-hidden();
 
 // Control height and radii, defined in _variables.scss.
 :root {

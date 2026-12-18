@@ -6,13 +6,23 @@
   }
   <div class="gt-page-header__text">
     <div class="gt-page-header__heading">
-      <h1 class="gt-page-header__title section-header-text">
-        {{ title() }}
-      </h1>
-      @if (subtitle(); as subtitle) {
-        <p class="gt-page-header__subtitle" [title]="subtitle">{{
-          subtitle
-        }}</p>
+      @if (title() === null) {
+        <!-- In the title's type, so the bar takes its line height. -->
+        <div class="gt-page-header__title section-header-text">
+          <gt-skeleton shape="title" width="14rem" />
+        </div>
+        @if (reserveSubtitle()) {
+          <gt-skeleton width="28rem" />
+        }
+      } @else {
+        <h1 class="gt-page-header__title section-header-text">
+          {{ title() }}
+        </h1>
+        @if (subtitle(); as subtitle) {
+          <p class="gt-page-header__subtitle" [title]="subtitle">{{
+            subtitle
+          }}</p>
+        }
       }
     </div>
     <div class="gt-page-header__meta">
@@ -22,6 +32,9 @@
           [label]="status"
           [color]="statusColor()"
         />
+      }
+      @if (title() === null) {
+        <gt-skeleton width="11rem" />
       }
       <ng-content select="[slot=meta]" />
     </div>

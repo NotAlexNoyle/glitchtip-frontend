@@ -49,7 +49,7 @@
   }
 }
 
-.l-body:has(> gt-record-band:first-child) {
+.l-body:has(> gt-record-band:first-child, > gt-record-skeleton:first-child) {
   margin-top: 0;
 }
 
