@@ -30,6 +30,8 @@ import { StatefulComponent } from "../shared/stateful-service/signal-state.compo
 import type { components } from "src/app/api/api-schema";
 import { AcceptInviteService } from "../accept/accept-invite/accept-invite.service";
 import { LoadingButtonComponent } from "../shared/loading-button/loading-button.component";
+import { FormSkeletonComponent } from "../shared/skeleton/form-skeleton.component";
+import { LoadErrorComponent } from "../shared/load-error/load-error.component";
 import { isServerRenderedUrl } from "../server-routes";
 
 type SocialApp = components["schemas"]["SocialAppSchema"];
@@ -50,6 +52,8 @@ type SocialApp = components["schemas"]["SocialAppSchema"];
     AuthSvgComponent,
     LoadingButtonComponent,
     RouterLink,
+    FormSkeletonComponent,
+    LoadErrorComponent,
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
   providers: [provideMarkdown()],
@@ -71,6 +75,11 @@ export class Register
   enableSocialAppsUserRegistration =
     this.settings.enableSocialAppsUserRegistration;
   billingEnabled = this.settings.billingEnabled;
+  settingsSettled = this.settings.settled;
+  settingsFailed = this.settings.failed;
+  retry() {
+    this.settings.reload();
+  }
   form = new FormGroup({
     email: new FormControl("", [Validators.required, Validators.email]),
     password: new FormControl("", [

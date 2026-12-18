@@ -38,9 +38,12 @@
                   for.</p
                 >
               } @else {
-                <button mat-flat-button (click)="onSubmit()" i18n
-                  >Accept invitation</button
-                >
+                <gt-loading-button
+                  i18n-buttonText
+                  buttonText="Accept invitation"
+                  [loading]="accepting()"
+                  (buttonClick)="onSubmit()"
+                />
               }
             } @else {
               <p class="auth-intro" i18n

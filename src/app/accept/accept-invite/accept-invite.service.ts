@@ -4,6 +4,7 @@ import { Router } from "@angular/router";
 import { apiErrorMessage, client } from "src/app/shared/api/api";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
+import { resourceValue } from "src/app/shared/signal.utils";
 
 @Injectable({ providedIn: "root" })
 export class AcceptInviteService {
@@ -23,7 +24,8 @@ export class AcceptInviteService {
       },
     },
   }));
-  acceptInfo = computed(() => this.inviteAcceptDetail.value());
+  acceptInfo = computed(() => resourceValue(this.inviteAcceptDetail));
+  accepting = signal(false);
   orgSlug = computed(() => this.acceptInfo()?.orgUser.organization.slug);
   alreadyInOrg = computed(() => {
     const orgSlugToMatch = this.orgSlug();
@@ -57,9 +59,9 @@ export class AcceptInviteService {
   }
 
   async acceptInvite(memberId: number, token: string) {
-    const { response, data, error } = await client.POST(
-      "/api/0/accept/{org_user_id}/{token}/",
-      {
+    this.accepting.set(true);
+    const { response, data, error } = await client
+      .POST("/api/0/accept/{org_user_id}/{token}/", {
         params: {
           path: {
             org_user_id: memberId,
@@ -67,8 +69,8 @@ export class AcceptInviteService {
           },
         },
         body: { acceptInvite: true },
-      },
-    );
+      })
+      .finally(() => this.accepting.set(false));
     if (data) {
       this.#organizationsService.reload();
       this.#snackBar.open(

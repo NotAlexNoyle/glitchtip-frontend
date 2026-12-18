@@ -13,25 +13,29 @@ import {
 } from "@angular/forms";
 import { SettingsService } from "../api/settings.service";
 import { UserService } from "../api/user/user.service";
-import { MatButtonModule } from "@angular/material/button";
 import { MatInputModule } from "@angular/material/input";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatCardModule } from "@angular/material/card";
 import { OrganizationsService } from "../api/organizations.service";
 import { Router } from "@angular/router";
+import { LoadingButtonComponent } from "../shared/loading-button/loading-button.component";
+import { FormSkeletonComponent } from "../shared/skeleton/form-skeleton.component";
 import { Autofocus } from "../shared/autofocus";
+import { LoadErrorComponent } from "../shared/load-error/load-error.component";
 
 @Component({
   templateUrl: "./new-organization.component.html",
   styleUrls: ["./new-organization.component.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    LoadErrorComponent,
     Autofocus,
     MatCardModule,
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
-    MatButtonModule,
+    LoadingButtonComponent,
+    FormSkeletonComponent,
   ],
 })
 export class NewOrganizationsComponent {
@@ -58,7 +62,15 @@ export class NewOrganizationsComponent {
     return settingsLoaded && orgsLoaded && !!user;
   });
 
-  loading = false;
+  contextFailed = computed(
+    () => this.settingsService.failed() || this.userService.failed(),
+  );
+  retry() {
+    this.settingsService.reload();
+    this.userService.reload();
+  }
+
+  loading = signal(false);
   form = new FormGroup({
     name: new FormControl("", [Validators.required, Validators.maxLength(200)]),
   });
@@ -66,7 +78,7 @@ export class NewOrganizationsComponent {
   onSubmit() {
     this.error.set(null);
     if (this.form.valid) {
-      this.loading = true;
+      this.loading.set(true);
       this.organizationsService
         .createOrganization(this.form.value.name!)
         .then(({ data, error }) => {
@@ -79,7 +91,11 @@ export class NewOrganizationsComponent {
             this.organizationsService.setActiveOrganizationSlug(data.slug);
             this.router.navigate(["/"]);
           }
-        });
+        })
+        .catch(() =>
+          this.error.set($localize`Could not create the organization.`),
+        )
+        .finally(() => this.loading.set(false));
     }
   }
 }

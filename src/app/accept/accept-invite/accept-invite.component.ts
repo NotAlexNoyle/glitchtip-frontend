@@ -10,6 +10,7 @@ import { RouterLink } from "@angular/router";
 import { MatButtonModule } from "@angular/material/button";
 import { AuthService } from "src/app/auth.service";
 import { AcceptInviteService } from "./accept-invite.service";
+import { LoadingButtonComponent } from "src/app/shared/loading-button/loading-button.component";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { AuthBrandComponent } from "src/app/shared/auth-brand/auth-brand.component";
 
@@ -17,7 +18,13 @@ import { AuthBrandComponent } from "src/app/shared/auth-brand/auth-brand.compone
   selector: "gt-accept-invite",
   templateUrl: "./accept-invite.component.html",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatButtonModule, RouterLink, PanelComponent, AuthBrandComponent],
+  imports: [
+    MatButtonModule,
+    RouterLink,
+    PanelComponent,
+    AuthBrandComponent,
+    LoadingButtonComponent,
+  ],
 })
 export class AcceptInviteComponent implements OnInit {
   #authService = inject(AuthService);
@@ -28,6 +35,7 @@ export class AcceptInviteComponent implements OnInit {
 
   isLoggedIn = this.#authService.isAuthenticated;
   acceptInfo = this.#acceptService.acceptInfo;
+  accepting = this.#acceptService.accepting;
   alreadyInOrg = this.#acceptService.alreadyInOrg;
 
   ngOnInit(): void {

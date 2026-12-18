@@ -25,6 +25,8 @@ import { ListComponent } from "src/app/shared/list/list.component";
 import { ListRowComponent } from "src/app/shared/list/list-row.component";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
 import { EmailsService } from "src/app/api/emails/emails.service";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { StatusPillComponent } from "src/app/shared/status-pill/status-pill.component";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 
@@ -35,6 +37,8 @@ import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.c
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     StatusPillComponent,
+    LoadErrorComponent,
+    SkeletonRowsComponent,
     FormErrorComponent,
     LoadingButtonComponent,
     MatMenuModule,
@@ -54,6 +58,8 @@ export class ManageEmails {
   #dialog = inject(MatDialog);
 
   emailAddresses = this.#service.emailAddressesSorted;
+  loaded = this.#service.loaded;
+  failed = this.#service.failed;
   loadingStates = this.#service.loadingStates;
   addEmailError = this.#service.addEmailError;
 
@@ -87,6 +93,10 @@ export class ManageEmails {
       this.matchesExistingValidator,
     ]),
   });
+
+  retry() {
+    this.#service.refresh();
+  }
 
   actionsForLabel = (email: string) => $localize`Actions for ${email}:email:`;
 

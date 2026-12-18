@@ -36,12 +36,26 @@
   i18n-title
   title="Email addresses"
   panel
-  [flush]="emailAddresses().length > 0"
+  [flush]="!failed() && (!loaded() || emailAddresses().length > 0)"
 >
   <span slot="description" i18n
     >Account email and alerts go to your primary address.</span
   >
-  @if (emailAddresses().length) {
+  @if (failed()) {
+    <gt-load-error
+      i18n-title
+      title="Email addresses could not be loaded"
+      [headingLevel]="3"
+      (retry)="retry()"
+    />
+  } @else if (!loaded()) {
+    <gt-skeleton-rows
+      [columns]="['1fr', '2.5rem']"
+      [rows]="2"
+      i18n-label
+      label="Loading email addresses"
+    />
+  } @else if (emailAddresses().length) {
     <gt-list flush>
       @for (email of emailAddresses(); track email.email) {
         <gt-list-row data-cy="email-row">

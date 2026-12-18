@@ -1,17 +1,32 @@
-@if (initialLoad() === true) {
-  <!-- A visible title would only repeat the bar title. -->
-  <gt-settings-section
-    i18n-title
-    title="Tokens"
-    hideTitle
-    panel
-    [flush]="!!authTokens()?.length"
+<!-- A visible title would only repeat the bar title. -->
+<gt-settings-section
+  i18n-title
+  title="Tokens"
+  hideTitle
+  panel
+  [flush]="!failed() && (!loaded() || !!authTokens()?.length)"
+>
+  <span slot="description" i18n
+    >Tokens let scripts and tools use the GlitchTip API, with only the scopes
+    you give them.</span
   >
-    <span slot="description" i18n
-      >Tokens let scripts and tools use the GlitchTip API, with only the scopes
-      you give them.</span
-    >
-    @if (authTokens()?.length) {
+  @if (failed()) {
+    <gt-load-error
+      i18n-title
+      title="Tokens could not be loaded"
+      [headingLevel]="3"
+      (retry)="retry()"
+    />
+  } @else if (!loaded()) {
+    <gt-skeleton-rows
+      twoLine
+      [columns]="['1fr', '5rem']"
+      [rows]="3"
+      i18n-label
+      label="Loading tokens"
+    />
+  } @else if (authTokens()?.length) {
+    <gt-loading-overlay [loading]="reloading()">
       <gt-list flush>
         @for (authToken of authTokens(); track authToken.id) {
           <gt-list-row>
@@ -36,14 +51,14 @@
           </gt-list-row>
         }
       </gt-list>
-    } @else {
-      <gt-empty-state
-        icon="vpn_key"
-        i18n-title
-        title="No tokens"
-        i18n-message
-        message="Create a token to use the GlitchTip API."
-      />
-    }
-  </gt-settings-section>
-}
+    </gt-loading-overlay>
+  } @else {
+    <gt-empty-state
+      icon="vpn_key"
+      i18n-title
+      title="No tokens"
+      i18n-message
+      message="Create a token to use the GlitchTip API."
+    />
+  }
+</gt-settings-section>

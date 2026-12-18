@@ -26,6 +26,8 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatButtonToggleModule } from "@angular/material/button-toggle";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
+import { LoadingRegionComponent } from "src/app/shared/skeleton/loading-region.component";
 
 function autocompleteStringValidator(validOptions: Array<string>): ValidatorFn {
   return (control: AbstractControl): { [key: string]: any } | null => {
@@ -52,6 +54,8 @@ function autocompleteStringValidator(validOptions: Array<string>): ValidatorFn {
     MatOptionModule,
     LoadingButtonComponent,
     SettingsSectionComponent,
+    SkeletonComponent,
+    LoadingRegionComponent,
     FormErrorComponent,
   ],
 })

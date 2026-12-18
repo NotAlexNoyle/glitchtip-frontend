@@ -1,7 +1,8 @@
 @use "variables" as vars;
 
 mat-form-field,
-button {
+gt-loading-button {
+  display: block;
   width: 100%;
 }
 
@@ -26,6 +27,6 @@ form {
   margin-right: auto;
 }
 
-button {
+gt-loading-button {
   margin-top: 10px;
 }

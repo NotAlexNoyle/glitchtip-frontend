@@ -1,4 +1,28 @@
-@if (initialLoadComplete()) {
+@if (failed()) {
+  <gt-panel>
+    <gt-load-error
+      i18n-title
+      title="Two-factor settings could not be loaded"
+      [headingLevel]="2"
+      (retry)="retry()"
+    />
+  </gt-panel>
+} @else if (!loaded()) {
+  <gt-loading-region i18n-label label="Loading two-factor settings">
+    <gt-settings-section i18n-title title="Authenticator app" panel>
+      <gt-skeleton width="24rem" />
+      <gt-skeleton slot="actions" shape="button" width="8rem" />
+    </gt-settings-section>
+  </gt-loading-region>
+  <gt-settings-section i18n-title title="Security keys" panel flush>
+    <gt-skeleton-rows
+      [columns]="['1fr', '5rem']"
+      [rows]="1"
+      i18n-label
+      label="Loading security keys"
+    />
+  </gt-settings-section>
+} @else {
   <gt-verify-email-banner />
   <gt-totp />
   <gt-webauthn />

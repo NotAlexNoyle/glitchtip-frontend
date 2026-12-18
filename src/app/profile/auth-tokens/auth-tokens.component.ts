@@ -11,6 +11,9 @@ import { MatDialog } from "@angular/material/dialog";
 import { StatefulComponent } from "src/app/shared/stateful-service/signal-state.component";
 import { ConfirmDialogComponent } from "src/app/shared/confirm-dialog/confirm-dialog.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { LoadingOverlayComponent } from "src/app/shared/loading-overlay/loading-overlay.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { ListComponent } from "src/app/shared/list/list.component";
 import { ListRowComponent } from "src/app/shared/list/list-row.component";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
@@ -24,6 +27,9 @@ import { scopesLabel } from "./token-scopes";
   imports: [
     LoadingButtonComponent,
     EmptyStateComponent,
+    LoadErrorComponent,
+    LoadingOverlayComponent,
+    SkeletonRowsComponent,
     ListComponent,
     ListRowComponent,
     SettingsSectionComponent,
@@ -45,7 +51,9 @@ export class AuthTokensComponent
     }),
   );
   deleteLoading = this.service.deleteLoading;
-  initialLoad = this.service.initialLoad;
+  loaded = this.service.loaded;
+  failed = this.service.failed;
+  reloading = this.service.reloading;
 
   constructor() {
     const service = inject(AuthTokensService);
@@ -56,7 +64,11 @@ export class AuthTokensComponent
   }
 
   ngOnInit(): void {
-    this.service.apiTokensResource.reload();
+    this.service.reload();
+  }
+
+  retry() {
+    this.service.reload();
   }
 
   deleteAuthToken(id: number, label: string) {

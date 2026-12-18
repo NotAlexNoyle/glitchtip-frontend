@@ -4,7 +4,6 @@ import {
   input,
   signal,
 } from "@angular/core";
-import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 
 const knownSocialProviders = [
   "digitalocean",
@@ -18,7 +17,6 @@ const knownSocialProviders = [
 
 @Component({
   selector: "gt-auth-svg",
-  imports: [MatProgressSpinnerModule],
   templateUrl: "./auth-svg.component.html",
   styleUrls: ["./auth-svg.component.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,7 +26,6 @@ export class AuthSvgComponent {
   readonly text = input("");
   readonly provider = input("");
   readonly source = input<"auth" | "dropdown" | "disconnect" | "">("");
-  readonly loading = input(false);
   readonly truncated = signal(false);
 
   checkTruncated(event: MouseEvent) {

@@ -15,6 +15,8 @@ import { KeyValuePipe } from "@angular/common";
 import { ListComponent } from "src/app/shared/list/list.component";
 import { ListRowComponent } from "src/app/shared/list/list-row.component";
 import { ListRowLinkComponent } from "src/app/shared/list/list-row-link.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
@@ -31,6 +33,8 @@ import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.c
     ListRowComponent,
     ListRowLinkComponent,
     EmptyStateComponent,
+    LoadErrorComponent,
+    SkeletonRowsComponent,
     SettingsSectionComponent,
     FormErrorComponent,
   ],
@@ -51,6 +55,11 @@ export class Notifications implements OnInit {
   projectAlertLoading = this.notificationsService.projectAlertLoading;
   groupedProjects = this.notificationsService.groupedProjects;
   projectAlertsError = this.notificationsService.projectAlertsError;
+  projectsFailed = this.notificationsService.projectsFailed;
+
+  retry() {
+    this.notificationsService.reloadProjects();
+  }
 
   ngOnInit(): void {
     this.notificationsService.subscribeToEndpoints();
