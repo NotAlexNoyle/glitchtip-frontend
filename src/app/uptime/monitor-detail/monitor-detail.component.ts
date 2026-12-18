@@ -11,7 +11,6 @@ import { MonitorState, MonitorService } from "../monitor.service";
 import { ActivatedRoute, RouterModule } from "@angular/router";
 import { CopyInputComponent } from "src/app/shared/copy-input/copy-input.component";
 import { MonitorChecks } from "../monitor-checks/monitor-checks";
-import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { MonitorResponseChart } from "../monitor-response-chart/monitor-response-chart";
 import { MonitorChartComponent } from "../monitor-chart/monitor-chart.component";
 import { TimeForPipe } from "src/app/shared/days-ago.pipe";
@@ -26,7 +25,6 @@ import { PageHeaderComponent } from "src/app/shared/detail/page-header/page-head
 import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { RecordBandComponent } from "src/app/shared/record-band/record-band.component";
 import { MatTabsModule } from "@angular/material/tabs";
-import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 import { StatefulComponent } from "src/app/shared/stateful-service/signal-state.component";
 import { DecimalPipe, NgTemplateOutlet } from "@angular/common";
 import { TopAppBar } from "src/app/shared/top-app-bar/top-app-bar";
@@ -35,6 +33,9 @@ import { toSignal } from "@angular/core/rxjs-interop";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { AlertListComponent } from "src/app/settings/projects/project-detail/project-alerts/alert-list/alert-list.component";
 import { map } from "rxjs";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
+import { RecordSkeletonComponent } from "src/app/shared/skeleton/record-skeleton.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
 
 function booleanDefaultTrueAttribute(value: unknown): boolean {
   return value === undefined ? true : booleanAttribute(value);
@@ -46,6 +47,9 @@ function booleanDefaultTrueAttribute(value: unknown): boolean {
   styleUrls: ["./monitor-detail.component.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    SkeletonRowsComponent,
+    RecordSkeletonComponent,
+    LoadErrorComponent,
     NgTemplateOutlet,
     RouterModule,
     MonitorChecks,
@@ -57,13 +61,11 @@ function booleanDefaultTrueAttribute(value: unknown): boolean {
     MatIconModule,
     MatTooltipModule,
     MonitorChartComponent,
-    MatProgressSpinnerModule,
     PageHeaderComponent,
     PanelComponent,
     RecordBandComponent,
     EmptyStateComponent,
     MatTabsModule,
-    FormErrorComponent,
     TopAppBar,
     BackLinkComponent,
     AlertListComponent,
@@ -85,6 +87,15 @@ export class MonitorDetailComponent
   cursor = input<string | undefined>();
 
   monitor = this.service.activeMonitor;
+  monitorLoading = this.service.activeMonitorLoading;
+  monitorFailed = this.service.activeMonitorFailed;
+
+  retryMonitor() {
+    this.service.reloadActiveMonitor();
+  }
+  retryAlerts() {
+    this.service.reloadAlerts();
+  }
   readonly tab = toSignal(
     inject(ActivatedRoute).queryParamMap.pipe(
       map((params): "overview" | "checks" | "alerts" => {

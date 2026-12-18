@@ -5,7 +5,7 @@ import {
   getPaginationHeaders,
   getPaginator,
 } from "src/app/shared/pagination.utils";
-import { keepPreviousValue } from "src/app/shared/signal.utils";
+import { keepPreviousValue, resourceValue } from "src/app/shared/signal.utils";
 
 @Injectable()
 export class MonitorChecksService {
@@ -57,16 +57,18 @@ export class MonitorChecksService {
   });
   // Keep the last page visible during a reload so the table doesn't blank out.
   #monitorChecksData = keepPreviousValue(
-    () => this.#monitorChecks.value()?.data,
+    () => resourceValue(this.#monitorChecks)?.data,
   );
   monitorChecks = computed(() => this.#monitorChecksData() ?? []);
   loading = computed(() => this.#monitorChecks.isLoading());
-  initialLoadComplete = computed(
+  settled = computed(
     () => this.#monitorChecks.hasValue() || !this.#monitorChecks.isLoading(),
   );
-  errors = computed(() => this.#monitorChecks.value()?.errors?.detail);
-  hasError = computed(() => !!this.#monitorChecks.value()?.errors);
-  pagination = keepPreviousValue(() => this.#monitorChecks.value()?.pagination);
+  errors = computed(() => resourceValue(this.#monitorChecks)?.errors?.detail);
+  hasError = computed(() => !!resourceValue(this.#monitorChecks)?.errors);
+  pagination = keepPreviousValue(
+    () => resourceValue(this.#monitorChecks)?.pagination,
+  );
   paginator = computed(() => getPaginator(this.pagination()));
 
   setParams(

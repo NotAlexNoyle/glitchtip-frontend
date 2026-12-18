@@ -1,5 +1,5 @@
 <div class="table-container">
-  <gt-loading-overlay i18n-label [loading]="loading()" label="Loading monitor checks">
+  <gt-loading-overlay i18n-label [loading]="loading() && settled()" label="Loading monitor checks">
     <table mat-table [dataSource]="monitorChecks()" class="mat-elevation-z2">
       <ng-container matColumnDef="actions">
         <th
@@ -21,7 +21,7 @@
             <!-- Loading shown by the top progress bar; keep prev/next stable during reload. -->
             <gt-pagination-buttons
               [paginator]="paginator()"
-              [settled]="initialLoadComplete()"
+              [settled]="settled()"
             />
           </div>
         </th>
@@ -107,31 +107,40 @@
       ></tr>
       <tr *matNoDataRow>
         <td [attr.colspan]="displayedColumns.length">
-          <div class="table-empty-states">
-            @if (hasError()) {
-              @for (error of errors(); track $index) {
-                <div class="body-text-strong">{{ error.msg || error }}</div>
+          @if (!settled()) {
+            <gt-skeleton-rows
+              [columns]="['5rem', '12rem', '6rem', '1fr']"
+              [chips]="[0]"
+              i18n-label
+              label="Loading monitor checks"
+            />
+          } @else {
+            <div class="table-empty-states">
+              @if (hasError()) {
+                @for (error of errors(); track $index) {
+                  <div class="body-text-strong">{{ error.msg || error }}</div>
+                }
+              } @else if (loading() === false) {
+                @if (isChange()) {
+                  <gt-empty-state
+                    icon="share_eta"
+                    i18n-title
+                    title="No incidents"
+                    i18n-message
+                    message="Changes between up and down appear here."
+                  />
+                } @else {
+                  <gt-empty-state
+                    icon="share_eta"
+                    i18n-title
+                    title="No checks yet"
+                    i18n-message
+                    message="Checks appear here after the monitor's first run."
+                  />
+                }
               }
-            } @else if (initialLoadComplete() === true && loading() === false) {
-              @if (isChange()) {
-                <gt-empty-state
-                  icon="share_eta"
-                  i18n-title
-                  title="No incidents"
-                  i18n-message
-                  message="Changes between up and down appear here."
-                />
-              } @else {
-                <gt-empty-state
-                  icon="share_eta"
-                  i18n-title
-                  title="No checks yet"
-                  i18n-message
-                  message="Checks appear here after the monitor's first run."
-                />
-              }
-            }
-          </div>
+            </div>
+          }
         </td>
       </tr>
     </table>

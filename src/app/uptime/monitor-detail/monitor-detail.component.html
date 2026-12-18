@@ -4,7 +4,7 @@
   </ng-container>
 
   <ng-container slot="right">
-    @if (canWriteProject()) {
+    @if (canWriteProject() && monitor()) {
       <a
         id="monitor-settings"
         mat-stroked-button
@@ -186,14 +186,23 @@
               </gt-empty-state>
             </gt-panel>
           } @else if (alertsError()) {
-            <gt-form-error
-              i18n-errors
-              errors="The alerts could not be loaded. Reload the page to try again."
-            />
+            <gt-panel>
+              <gt-load-error
+                i18n-title
+                title="Alerts could not be loaded"
+                (retry)="retryAlerts()"
+              />
+            </gt-panel>
           } @else if (alertCountLoading()) {
-            <div class="initial-loading">
-              <mat-progress-spinner [diameter]="40" mode="indeterminate" />
-            </div>
+            <gt-panel flush>
+              <gt-skeleton-rows
+                twoLine
+                [columns]="['1fr', '8rem']"
+                [rows]="2"
+                i18n-label
+                label="Loading alerts"
+              />
+            </gt-panel>
           } @else if (associatedProjectSlug(); as associatedProjectSlug) {
             <!-- Alerts are edited on the project's Alerts tab. -->
             <gt-alert-list
@@ -211,5 +220,25 @@
         }
       }
     </mat-tab-nav-panel>
+  } @else if (monitorFailed()) {
+    <gt-load-error
+      i18n-title
+      title="This monitor could not be loaded"
+      (retry)="retryMonitor()"
+    />
+  } @else if (monitor() === null) {
+    <gt-empty-state
+      icon="search"
+      i18n-title
+      title="Monitor not found"
+      i18n-message
+      message="It may have been deleted, or it belongs to a project you can't access."
+      [headingLevel]="1"
+    />
+  } @else if (monitorLoading()) {
+    <gt-record-skeleton [tabs]="3" i18n-label label="Loading monitor">
+      <!-- With no checks the chart draws its empty slots: the real frame. -->
+      <gt-monitor-chart slot="summary" stretch />
+    </gt-record-skeleton>
   }
 </section>

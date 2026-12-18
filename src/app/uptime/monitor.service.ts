@@ -8,6 +8,8 @@ import { OrganizationsService } from "../api/organizations.service";
 import { StatefulService } from "../shared/stateful-service/signal-state.service";
 import { client } from "../shared/api/api";
 import { components } from "../api/api-schema";
+import { nullIfNotFound } from "../shared/api/api-errors";
+import { loadState, resourceValue } from "../shared/signal.utils";
 import { apiResource } from "../shared/api/api-resource-factory";
 import {
   alertsForMonitor,
@@ -53,7 +55,7 @@ export class MonitorService extends StatefulService<MonitorState> {
       if (!params.organizationSlug || !params.monitorId) {
         return undefined;
       }
-      const { data } = await client.GET(
+      const { data, response } = await client.GET(
         "/api/0/organizations/{organization_id_or_slug}/monitors/{monitor_id}/",
         {
           params: {
@@ -64,7 +66,7 @@ export class MonitorService extends StatefulService<MonitorState> {
           },
         },
       );
-      return data;
+      return nullIfNotFound(data, response);
     },
   });
   monitorUptimeAlertsResource = apiResource(
@@ -139,7 +141,18 @@ export class MonitorService extends StatefulService<MonitorState> {
       (this.monitorUptimeAlertsResource.isLoading() ||
         this.monitorEnvironment() === undefined),
   );
-  activeMonitor = computed(() => this.monitorResource.value());
+  activeMonitor = computed(() => resourceValue(this.monitorResource));
+  activeMonitorLoading = computed(() => this.monitorResource.isLoading());
+  activeMonitorFailed = loadState(this.monitorResource).failed;
+
+  reloadAlerts() {
+    this.monitorUptimeAlertsResource.reload();
+    this.#environmentsResource.reload();
+  }
+
+  reloadActiveMonitor() {
+    this.monitorResource.reload();
+  }
 
   associatedProjectSlug = computed(() => {
     const projects = this.organizationsService.activeOrganizationProjects();
