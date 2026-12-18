@@ -6,7 +6,8 @@ import {
 } from "@angular/core";
 import { toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, Router } from "@angular/router";
-import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { PanelComponent } from "src/app/shared/panel/panel.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 import { ProjectEnvironmentsService } from "../project-environments/project-environments.service";
@@ -18,9 +19,9 @@ import { AlertListComponent } from "./alert-list/alert-list.component";
 @Component({
   selector: "gt-project-alerts",
   templateUrl: "./project-alerts.component.html",
-  styleUrls: ["./project-alerts.component.scss"],
   imports: [
-    MatProgressSpinnerModule,
+    PanelComponent,
+    SkeletonRowsComponent,
     FormErrorComponent,
     AlertEditComponent,
     AlertListComponent,

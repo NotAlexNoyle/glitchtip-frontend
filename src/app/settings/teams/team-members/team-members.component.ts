@@ -28,6 +28,9 @@ import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.comp
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
 import { roleName } from "src/app/settings/members/member-roles";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
 
 type Member = components["schemas"]["OrganizationUserSchema"];
@@ -50,6 +53,9 @@ type Member = components["schemas"]["OrganizationUserSchema"];
     PanelComponent,
     FormErrorComponent,
     SettingsSectionComponent,
+    SkeletonComponent,
+    SkeletonRowsComponent,
+    LoadErrorComponent,
   ],
 })
 export class TeamMembersComponent implements OnInit {
@@ -61,9 +67,14 @@ export class TeamMembersComponent implements OnInit {
   private dialog = inject(MatDialog);
 
   teamMembers = this.teamsService.teamMembers;
-  membersLoaded = computed(() =>
-    this.teamsService.teamMembersResource.hasValue(),
-  );
+  membersLoaded = this.teamsService.teamMembersLoaded;
+  membersFailed = this.teamsService.teamMembersFailed;
+  pickerLoaded = this.organizationsService.membersLoaded;
+  pickerFailed = this.organizationsService.membersFailed;
+  retryMembers() {
+    this.teamsService.reloadTeamMembers();
+    this.organizationsService.reloadMembers();
+  }
   filteredAddTeamMembers = this.organizationsService.filteredAddTeamMembers;
   canModifyTeam = this.teamsService.canModifyTeam;
   roleName = roleName;

@@ -1,7 +1,14 @@
 @if (loadError(); as error) {
   <gt-form-error [errors]="error.message" />
 } @else if (initialLoad() === false) {
-  <div class="loading"></div>
+  <gt-panel flush>
+    <gt-skeleton-rows
+      [columns]="['1fr', '5rem']"
+      [rows]="4"
+      i18n-label
+      label="Loading environments"
+    />
+  </gt-panel>
 } @else {
   @if (sortedEnvironments(); as sortedEnvironments) {
     @for (

@@ -1,8 +1,10 @@
-import { computed, inject, Injectable, signal } from "@angular/core";
+import { computed, inject, Injectable, resource, signal } from "@angular/core";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { client, handleError } from "src/app/shared/api/api";
+import { nullIfNotFound } from "src/app/shared/api/api-errors";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
 import { StatefulService } from "src/app/shared/stateful-service/signal-state.service";
+import { loadState, resourceValue } from "src/app/shared/signal.utils";
 
 interface State {
   deleteLoading: boolean;
@@ -40,19 +42,44 @@ export class ProjectDetailService extends StatefulService<State> {
       },
     },
   }));
-  #projectResource = apiResource(this.#params, (params) => ({
-    url: "/api/0/projects/{organization_id_or_slug}/{project_slug}/",
-    options: {
-      params: {
-        path: {
-          ...this.organizationsService.orgPath(params.orgSlug),
-          project_slug: params.projectSlug,
+  #projectResource = resource({
+    params: () => this.#params(),
+    loader: async ({ params }) => {
+      if (!params.projectSlug) return undefined;
+      const { data, response } = await client.GET(
+        "/api/0/projects/{organization_id_or_slug}/{project_slug}/",
+        {
+          params: {
+            path: {
+              ...this.organizationsService.orgPath(params.orgSlug),
+              project_slug: params.projectSlug,
+            },
+          },
         },
-      },
+      );
+      return nullIfNotFound(data, response);
     },
-  }));
-  readonly projectKeys = computed(() => this.#projectKeysResource.value());
-  readonly project = computed(() => this.#projectResource.value());
+  });
+  readonly projectKeys = computed(() =>
+    resourceValue(this.#projectKeysResource),
+  );
+  /** Undefined while loading, null when not found. */
+  readonly project = computed(() => resourceValue(this.#projectResource));
+  readonly projectFailed = loadState(this.#projectResource).failed;
+  readonly keysLoading = computed(
+    () =>
+      this.#projectKeysResource.isLoading() &&
+      !this.#projectKeysResource.hasValue(),
+  );
+  readonly keysFailed = loadState(this.#projectKeysResource).failed;
+
+  reloadProject() {
+    this.#projectResource.reload();
+  }
+
+  reloadKeys() {
+    this.#projectKeysResource.reload();
+  }
   readonly deleteLoading = computed(() => this.state().deleteLoading);
   readonly deleteError = computed(() => this.state().deleteError);
   readonly updateNameLoading = computed(() => this.state().updateNameLoading);

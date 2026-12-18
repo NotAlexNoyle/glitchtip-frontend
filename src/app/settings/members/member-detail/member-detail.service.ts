@@ -13,6 +13,7 @@ type MemberDetail = components["schemas"]["OrganizationUserDetailSchema"];
 interface MemberDetailState {
   member: Member | null;
   memberTeams: string[] | null;
+  loadError: "notFound" | "failed" | null;
   updateMemberRoleError: string;
   updateMemberRoleLoading: boolean;
   transferOrgOwnershipError: string;
@@ -22,6 +23,7 @@ interface MemberDetailState {
 const initialState: MemberDetailState = {
   member: null,
   memberTeams: null,
+  loadError: null,
   updateMemberRoleError: "",
   updateMemberRoleLoading: false,
   transferOrgOwnershipError: "",
@@ -36,6 +38,13 @@ export class MemberDetailService extends StatefulService<MemberDetailState> {
 
   readonly member = computed(() => this.state().member);
   readonly memberTeams = computed(() => this.state().memberTeams);
+  readonly loaded = computed(() => !!this.member());
+  readonly failed = computed(
+    () => !this.loaded() && this.state().loadError === "failed",
+  );
+  readonly notFound = computed(
+    () => !this.loaded() && this.state().loadError === "notFound",
+  );
   readonly updateMemberRoleError = computed(
     () => this.state().updateMemberRoleError,
   );
@@ -127,19 +136,28 @@ export class MemberDetailService extends StatefulService<MemberDetailState> {
   }
 
   async retrieveMemberDetail(orgSlug: string, memberId: number) {
-    const { data } = await client.GET(
-      "/api/0/organizations/{organization_id_or_slug}/members/{member_id}/",
-      {
-        params: {
-          path: {
-            ...this.organizationsService.orgPath(orgSlug),
-            member_id: memberId,
+    this.setState({ loadError: null });
+    try {
+      const { data, response } = await client.GET(
+        "/api/0/organizations/{organization_id_or_slug}/members/{member_id}/",
+        {
+          params: {
+            path: {
+              ...this.organizationsService.orgPath(orgSlug),
+              member_id: memberId,
+            },
           },
         },
-      },
-    );
-    if (data) {
-      this.setMemberDetails(data);
+      );
+      if (data) {
+        this.setMemberDetails(data);
+      } else {
+        this.setState({
+          loadError: response.status === 404 ? "notFound" : "failed",
+        });
+      }
+    } catch {
+      this.setState({ loadError: "failed" });
     }
   }
 

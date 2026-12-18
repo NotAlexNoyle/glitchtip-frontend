@@ -10,6 +10,8 @@ import { RouterLink } from "@angular/router";
 import { MatButtonModule } from "@angular/material/button";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { CopyInputComponent } from "src/app/shared/copy-input/copy-input.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
 import { ListComponent } from "src/app/shared/list/list.component";
 import { ListRowComponent } from "src/app/shared/list/list-row.component";
@@ -30,6 +32,8 @@ import { SsoProvider, SsoService } from "./sso.service";
     TopAppBar,
     PanelComponent,
     EmptyStateComponent,
+    LoadErrorComponent,
+    SkeletonRowsComponent,
     SettingsSectionComponent,
     ListComponent,
     ListRowComponent,
@@ -45,8 +49,16 @@ export class SsoComponent {
   icon = SSO_ICON;
   canWriteOrg = this.#orgService.canWriteOrg;
   providers = this.#ssoService.providers;
+  accessLoaded = this.#orgService.accessLoaded;
+  orgFailed = this.#orgService.activeOrganizationFailed;
+  retryOrg() {
+    this.#orgService.refreshActiveOrganization();
+  }
   loaded = this.#ssoService.loaded;
-  loadError = this.#ssoService.loadError;
+  failed = this.#ssoService.failed;
+  retryProviders() {
+    this.#ssoService.reload();
+  }
   /** The same for every provider; the server builds it with its own host. */
   loginUrl = computed(() => this.providers()[0]?.loginUrl ?? "");
 

@@ -8,12 +8,21 @@
           placeholder="Choose a project"
           [aria-labelledby]="addSection.titleId"
         >
-          @for (project of projectsNotOnTeam(); track project) {
-            <mat-option [value]="project.slug">
-              {{ project.name }}
+          @if (!pickerLoaded() && !pickerFailed()) {
+            <mat-option disabled>
+              <span class="cdk-visually-hidden" i18n>Loading projects</span>
+              <gt-skeleton width="8rem" />
             </mat-option>
-          } @empty {
-            <mat-option disabled i18n>No projects</mat-option>
+          } @else if (pickerFailed()) {
+            <mat-option disabled i18n>Projects could not be loaded</mat-option>
+          } @else {
+            @for (project of projectsNotOnTeam(); track project) {
+              <mat-option [value]="project.slug">
+                {{ project.name }}
+              </mat-option>
+            } @empty {
+              <mat-option disabled i18n>No projects</mat-option>
+            }
           }
         </mat-select>
       </mat-form-field>
@@ -32,7 +41,25 @@
       />
     </gt-settings-section>
   }
-  @if (projectsOnTeamCount() === 0) {
+  @if (listFailed()) {
+    <gt-panel>
+      <gt-load-error
+        i18n-title
+        title="Team projects could not be loaded"
+        (retry)="retryList()"
+      />
+    </gt-panel>
+  } @else if (projectsOnTeamCount() === undefined) {
+    <gt-panel flush>
+      <gt-skeleton-rows
+        [columns]="['1fr', '6rem']"
+        [rows]="3"
+        [chips]="[1]"
+        i18n-label
+        label="Loading team projects"
+      />
+    </gt-panel>
+  } @else if (projectsOnTeamCount() === 0) {
     <gt-panel>
       <gt-empty-state
         icon="folder"
@@ -41,7 +68,7 @@
         [message]="noProjectsMessage()"
       />
     </gt-panel>
-  } @else if (projectsOnTeamCount()) {
+  } @else {
     <gt-panel flush>
       <gt-list flush>
         @for (project of projectsOnTeam(); track project.id) {

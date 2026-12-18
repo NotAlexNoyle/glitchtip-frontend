@@ -7,6 +7,7 @@ import { SubscriptionService } from "src/app/api/subscriptions/subscription.serv
 
 import { components } from "src/app/api/api-schema";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
+import { resourceValue } from "src/app/shared/signal.utils";
 
 type Organization = components["schemas"]["OrganizationDetailSchema"];
 export interface Price
@@ -47,8 +48,7 @@ export class PaymentService extends StatefulService<PaymentState> {
   productsResource = apiResource(() => ({ url: "/api/0/stripe/products/" }));
   products = computed<Product[]>(
     () =>
-      this.productsResource
-        .value()
+      resourceValue(this.productsResource)
         ?.map((product) => ({
           ...product,
           defaultPrice: {

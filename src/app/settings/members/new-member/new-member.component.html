@@ -9,7 +9,11 @@
     <gt-panel class="gt-form-panel">
       <gt-settings-section #emailSection i18n-title title="Emails">
         <span slot="description">
-          @if (enableUserRegistration()) {
+          @if (!settingsSettled()) {
+            <gt-skeleton width="24rem" />
+          } @else if (settingsFailed()) {
+            <ng-container i18n>Separate several with commas.</ng-container>
+          } @else if (enableUserRegistration()) {
             <ng-container i18n
               >Separate several with commas. People without an account are asked
               to create one.</ng-container
@@ -43,19 +47,30 @@
 
       <gt-settings-section #roleSection i18n-title title="Role">
         <span slot="description">{{ roleDescription(formRole.value) }}</span>
-        <mat-radio-group
-          formControlName="role"
-          class="gt-radio-column"
-          [attr.aria-labelledby]="roleSection.titleId"
-        >
-          @for (role of roles(); track role) {
-            <mat-radio-button [value]="role">{{
-              roleName(role)
-            }}</mat-radio-button>
+        @if (orgFailed()) {
+          <gt-load-error
+            i18n-title
+            title="Roles could not be loaded"
+            [headingLevel]="2"
+            (retry)="retryOrg()"
+          />
+        } @else if (!accessLoaded()) {
+          <gt-skeleton [lines]="3" width="8rem" />
+        } @else {
+          <mat-radio-group
+            formControlName="role"
+            class="gt-radio-column"
+            [attr.aria-labelledby]="roleSection.titleId"
+          >
+            @for (role of roles(); track role) {
+              <mat-radio-button [value]="role">{{
+                roleName(role)
+              }}</mat-radio-button>
+            }
+          </mat-radio-group>
+          @if (!canGrantOwner()) {
+            <p class="gt-field-hint" i18n>Only owners can invite an owner.</p>
           }
-        </mat-radio-group>
-        @if (!canGrantOwner()) {
-          <p class="gt-field-hint" i18n>Only owners can invite an owner.</p>
         }
       </gt-settings-section>
 
@@ -71,7 +86,14 @@
             disableOptionCentering
             [aria-labelledby]="teamsSection.titleId"
           >
-            @if (organizationTeams().length) {
+            @if (!teamsLoaded() && !teamsFailed()) {
+              <mat-option disabled>
+                <span class="cdk-visually-hidden" i18n>Loading teams</span>
+                <gt-skeleton width="8rem" />
+              </mat-option>
+            } @else if (teamsFailed()) {
+              <mat-option i18n disabled>Teams could not be loaded</mat-option>
+            } @else if (organizationTeams().length) {
               @for (team of organizationTeams(); track team.id) {
                 <mat-option [value]="team.slug">#{{ team.slug }}</mat-option>
               }

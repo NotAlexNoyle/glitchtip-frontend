@@ -13,6 +13,7 @@ import { OrganizationsService } from "../organizations.service";
 import { apiErrorMessage, client, handleError } from "../../shared/api/api";
 import { StatefulService } from "src/app/shared/stateful-service/signal-state.service";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
+import { loadState, resourceValue } from "src/app/shared/signal.utils";
 import { components } from "../api-schema";
 type Team = components["schemas"]["TeamProjectSchema"];
 
@@ -53,7 +54,7 @@ export class TeamsService extends StatefulService<TeamsState> {
       },
     },
   }));
-  readonly teams = computed(() => this.teamsResource.value() ?? null);
+  readonly teams = computed(() => resourceValue(this.teamsResource) ?? null);
 
   private teamKey = signal<TeamKey | null>(null, { equal: sameTeamKey });
   teamResource = apiResource(this.teamKey, ({ orgSlug, teamSlug }) => ({
@@ -71,6 +72,13 @@ export class TeamsService extends StatefulService<TeamsState> {
   readonly team = computed(
     () => (this.teamResource.hasValue() && this.teamResource.value()) || null,
   );
+  readonly #team = loadState(this.teamResource);
+  readonly teamLoaded = this.#team.loaded;
+  readonly teamFailed = this.#team.failed;
+
+  reloadTeam() {
+    this.teamResource.reload();
+  }
 
   private teamMembersKey = signal<TeamKey | null>(null, {
     equal: sameTeamKey,
@@ -95,6 +103,13 @@ export class TeamsService extends StatefulService<TeamsState> {
         this.teamMembersResource.value()) ||
       [],
   );
+  readonly #teamMembers = loadState(this.teamMembersResource);
+  readonly teamMembersLoaded = this.#teamMembers.loaded;
+  readonly teamMembersFailed = this.#teamMembers.failed;
+
+  reloadTeamMembers() {
+    this.teamMembersResource.reload();
+  }
   /** The loaded roster's size when it is this team's, else the team's count. */
   readonly teamMemberCount = computed(() =>
     this.teamMembersResource.hasValue() &&
@@ -223,7 +238,7 @@ export class TeamsService extends StatefulService<TeamsState> {
   }
 
   addTeam(team: Team) {
-    const current = this.teamsResource.value() ?? [];
+    const current = resourceValue(this.teamsResource) ?? [];
     this.teamsResource.set([team, ...current]);
   }
 

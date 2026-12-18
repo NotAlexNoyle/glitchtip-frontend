@@ -23,6 +23,9 @@ import { ListRowLinkComponent } from "src/app/shared/list/list-row-link.componen
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
+import { SkeletonRowsComponent } from "src/app/shared/skeleton/skeleton-rows.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
 
 @Component({
@@ -43,6 +46,9 @@ import { PanelComponent } from "src/app/shared/panel/panel.component";
     PanelComponent,
     FormErrorComponent,
     SettingsSectionComponent,
+    SkeletonComponent,
+    SkeletonRowsComponent,
+    LoadErrorComponent,
   ],
 })
 export class TeamProjectsComponent implements OnInit {
@@ -57,6 +63,12 @@ export class TeamProjectsComponent implements OnInit {
   projectsOnTeamCount = this.projectsService.projectsOnTeamCount;
   projectsNotOnTeam = this.projectsService.projectsNotOnTeam;
   loading = this.projectsService.addRemoveLoading;
+  pickerLoaded = this.projectsService.projectsNotOnTeamLoaded;
+  pickerFailed = this.projectsService.projectsNotOnTeamFailed;
+  listFailed = this.projectsService.projectsOnTeamFailed;
+  retryList() {
+    this.projectsService.reloadProjectsOnTeam();
+  }
   errors = this.projectsService.errors;
   project = new FormControl<string | null>(null);
   /** Add stays disabled until something is picked. */

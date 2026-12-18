@@ -93,5 +93,23 @@
         }
       </gt-settings-section>
     }
+  } @else if (orgFailed()) {
+    <gt-panel>
+      <gt-load-error
+        i18n-title
+        title="Teams could not be loaded"
+        [headingLevel]="1"
+        (retry)="retryOrg()"
+      />
+    </gt-panel>
+  } @else {
+    <gt-settings-section i18n-title title="Your teams" panel flush>
+      <gt-skeleton-rows
+        [columns]="['1fr', '8rem']"
+        [rows]="3"
+        i18n-label
+        label="Loading teams"
+      />
+    </gt-settings-section>
   }
 </section>

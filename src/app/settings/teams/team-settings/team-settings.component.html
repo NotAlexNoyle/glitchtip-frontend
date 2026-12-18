@@ -61,4 +61,20 @@
       />
     </gt-settings-section>
   }
+} @else if (teamFailed()) {
+  <gt-panel>
+    <gt-load-error
+      i18n-title
+      title="This team could not be loaded"
+      message="It may not exist, or you may not have access to it."
+      i18n-message
+      (retry)="retry()"
+    />
+  </gt-panel>
+} @else {
+  <gt-loading-region i18n-label label="Loading team">
+    <gt-settings-section i18n-title title="Slug" panel>
+      <gt-skeleton shape="field" width="20rem" />
+    </gt-settings-section>
+  </gt-loading-region>
 }

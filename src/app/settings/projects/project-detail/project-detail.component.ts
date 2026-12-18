@@ -50,6 +50,11 @@ import { mapFormErrors } from "src/app/shared/forms/form.utils";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
 import { ProjectAlertsService } from "./project-alerts/project-alerts.service";
 import { ProjectEnvironmentsService } from "./project-environments/project-environments.service";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
+import { FormSkeletonComponent } from "src/app/shared/skeleton/form-skeleton.component";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
+import { LoadingRegionComponent } from "src/app/shared/skeleton/loading-region.component";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { ConfirmDialogComponent } from "src/app/shared/confirm-dialog/confirm-dialog.component";
 
@@ -99,6 +104,11 @@ class CustomErrorStateMatcher implements ErrorStateMatcher {
     SettingsSectionComponent,
     FormErrorComponent,
     PanelComponent,
+    LoadErrorComponent,
+    EmptyStateComponent,
+    FormSkeletonComponent,
+    SkeletonComponent,
+    LoadingRegionComponent,
   ],
   // The tab services live here, so the tab counts and the tabs share one load.
   providers: [
@@ -118,6 +128,15 @@ export class ProjectDetailComponent implements OnInit {
   @ViewChild(FormGroupDirective) formDirective: FormGroupDirective | undefined;
 
   projectKeys = this.#service.projectKeys;
+  projectFailed = this.#service.projectFailed;
+  keysLoading = this.#service.keysLoading;
+  keysFailed = this.#service.keysFailed;
+  retryProject() {
+    this.#service.reloadProject();
+  }
+  retryKeys() {
+    this.#service.reloadKeys();
+  }
   #alertsService = inject(ProjectAlertsService);
   #environmentsService = inject(ProjectEnvironmentsService);
   /** Undefined until loaded, and on a load error. DSN holds one thing: none. */
@@ -136,6 +155,9 @@ export class ProjectDetailComponent implements OnInit {
   updateNameError = this.#service.updateNameError;
   updatePlatformLoading = this.#service.updatePlatformLoading;
   updatePlatformError = this.#service.updatePlatformError;
+  accessLoaded = this.#orgService.accessLoaded;
+  /** A failed org load leaves every gate closed: show the project read-only. */
+  orgFailed = this.#orgService.activeOrganizationFailed;
   canWriteProject = this.#orgService.canWriteProject;
   canAdminProject = this.#orgService.canAdminProject;
 
@@ -154,6 +176,8 @@ export class ProjectDetailComponent implements OnInit {
     ),
     { initialValue: "general" },
   );
+  readonly dsnTitle = $localize`DSN`;
+  readonly securityTitle = $localize`Security endpoint`;
   readonly noPlatformLabel = $localize`No platform set`;
 
   // Titles name the key only when there is more than one.
@@ -163,8 +187,8 @@ export class ProjectDetailComponent implements OnInit {
       if (keys.length < 2) {
         return {
           key,
-          dsnTitle: $localize`DSN`,
-          securityTitle: $localize`Security endpoint`,
+          dsnTitle: this.dsnTitle,
+          securityTitle: this.securityTitle,
         };
       }
       const keyName =

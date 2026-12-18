@@ -6,6 +6,8 @@ import {
   inject,
   ChangeDetectionStrategy,
 } from "@angular/core";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import {
   FormGroup,
@@ -61,6 +63,8 @@ function emailsValidator(control: AbstractControl): ValidationErrors | null {
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     RouterLink,
+    SkeletonComponent,
+    LoadErrorComponent,
     MatButtonModule,
     TopAppBar,
     BackLinkComponent,
@@ -83,7 +87,11 @@ export class NewMemberComponent implements OnInit, OnDestroy {
   private settingsService = inject(SettingsService);
 
   enableUserRegistration = this.settingsService.enableUserRegistration;
+  settingsSettled = this.settingsService.settled;
+  settingsFailed = this.settingsService.failed;
   organizationTeams = this.organizationsService.organizationTeams;
+  teamsLoaded = this.organizationsService.teamsLoaded;
+  teamsFailed = this.organizationsService.teamsFailed;
   errors = this.organizationsService.errors;
   loading = this.organizationsService.loading;
   form = new FormGroup({
@@ -93,7 +101,13 @@ export class NewMemberComponent implements OnInit, OnDestroy {
   });
   formRole = this.form.get("role") as FormControl;
   /** The backend refuses inviting above your own role; only owners outrank managers. */
-  readonly canGrantOwner = inject(OrganizationsService).canAdminOrg;
+  #orgs = inject(OrganizationsService);
+  readonly canGrantOwner = this.#orgs.canAdminOrg;
+  accessLoaded = this.#orgs.accessLoaded;
+  orgFailed = this.#orgs.activeOrganizationFailed;
+  retryOrg() {
+    this.#orgs.refreshActiveOrganization();
+  }
   readonly roles = computed(() =>
     this.canGrantOwner()
       ? MEMBER_ROLES

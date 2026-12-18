@@ -23,6 +23,9 @@ import { ConfirmDialogComponent } from "src/app/shared/confirm-dialog/confirm-di
 import { TopAppBar } from "src/app/shared/top-app-bar/top-app-bar";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
 import { FormErrorComponent } from "src/app/shared/forms/form-error/form-error.component";
+import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
+import { SkeletonComponent } from "src/app/shared/skeleton/skeleton.component";
+import { LoadingRegionComponent } from "src/app/shared/skeleton/loading-region.component";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { PageHeaderComponent } from "src/app/shared/detail/page-header/page-header.component";
 import { mapFormErrors } from "src/app/shared/forms/form.utils";
@@ -43,6 +46,9 @@ import { OrganizationImportService } from "./organization-import.service";
     SettingsSectionComponent,
     FormErrorComponent,
     PageHeaderComponent,
+    LoadErrorComponent,
+    SkeletonComponent,
+    LoadingRegionComponent,
   ],
 })
 export class OrganizationComponent implements OnDestroy, OnInit {
@@ -52,6 +58,10 @@ export class OrganizationComponent implements OnDestroy, OnInit {
   readonly importService = inject(OrganizationImportService);
 
   activeOrganizationDetail = this.organizationsService.activeOrganization;
+  orgFailed = this.organizationsService.activeOrganizationFailed;
+  retryOrg() {
+    this.organizationsService.refreshActiveOrganization();
+  }
   initialLoad$ = toObservable(this.organizationDetailService.initialLoad);
   activeOrganizationDetail$ = toObservable(this.activeOrganizationDetail);
   loading = this.organizationDetailService.loading;

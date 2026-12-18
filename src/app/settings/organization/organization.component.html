@@ -147,5 +147,21 @@
         />
       </gt-settings-section>
     }
+  } @else if (orgFailed()) {
+    <gt-panel>
+      <gt-load-error
+        i18n-title
+        title="This organization could not be loaded"
+        [headingLevel]="1"
+        (retry)="retryOrg()"
+      />
+    </gt-panel>
+  } @else {
+    <gt-loading-region i18n-label label="Loading organization">
+      <gt-page-header [title]="null" icon="settings" compact />
+      <gt-settings-section i18n-title title="Name" panel>
+        <gt-skeleton shape="field" width="20rem" />
+      </gt-settings-section>
+    </gt-loading-region>
   }
 </section>
