@@ -113,18 +113,7 @@
             >
             </gt-loading-button>
           </form>
-          @if (socialAppsLoading()) {
-            <div class="auth-or">
-              <span i18n>or</span>
-            </div>
-            <gt-loading-region
-              class="auth-sso"
-              i18n-label
-              label="Loading sign-in options"
-            >
-              <gt-skeleton shape="button" />
-            </gt-loading-region>
-          } @else if (socialApps(); as socialApps) {
+          @if (socialApps(); as socialApps) {
             @if (socialApps.length) {
               <div class="auth-or">
                 <span i18n>or</span>

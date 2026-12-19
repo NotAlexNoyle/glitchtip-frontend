@@ -44,6 +44,8 @@ export class NotificationsService extends StatefulService<NotificationsState> {
   readonly subscribeByDefaultLoaded = computed(
     () => resourceValue(this.#notificationsResource) !== undefined,
   );
+  readonly subscribeByDefaultFailed = loadState(this.#notificationsResource)
+    .failed;
   readonly subscribeByDefaultLoading = computed(
     () => this.state().subscribeByDefaultLoading,
   );
@@ -95,6 +97,10 @@ export class NotificationsService extends StatefulService<NotificationsState> {
 
   subscribeToEndpoints() {
     this.projectsService.retrieveProjects();
+  }
+
+  reloadSubscribeByDefault() {
+    this.#notificationsResource.reload();
   }
 
   reloadProjects() {

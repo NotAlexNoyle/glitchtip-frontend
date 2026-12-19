@@ -48,9 +48,6 @@ export class AuthTokensService extends StatefulService<AuthTokensState> {
   readonly failed = this.#tokens.failed;
   readonly reloading = this.#tokens.reloading;
 
-  reload() {
-    this.apiTokensResource.reload();
-  }
   readonly createErrorFields = computed(() => {
     let errorFields: { [key: string]: string[] } = {};
     Object.entries(this.state().createErrorFields).forEach(([key, value]) => {
@@ -66,6 +63,10 @@ export class AuthTokensService extends StatefulService<AuthTokensState> {
 
   constructor() {
     super(initialState);
+  }
+
+  reload() {
+    this.apiTokensResource.reload();
   }
 
   /** Returns the new token; the API shows it in full only in this response. */

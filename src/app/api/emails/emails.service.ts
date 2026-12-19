@@ -87,7 +87,7 @@ export class EmailsService extends StatefulService<EmailState> {
     super(initialState);
   }
 
-  /** update() throws in the error state, so refetch the list instead. */
+  // update() throws in the error state, so refetch the list instead.
   #patchEmails(fn: (emails: Emails) => Emails) {
     if (this.#emailAddressesResource.hasValue()) {
       this.#emailAddressesResource.update((emails) => fn(emails ?? []));

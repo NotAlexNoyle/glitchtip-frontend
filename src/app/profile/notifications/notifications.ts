@@ -49,6 +49,7 @@ export class Notifications implements OnInit {
 
   subscribeByDefault = this.notificationsService.subscribeByDefault;
   subscribeByDefaultLoaded = this.notificationsService.subscribeByDefaultLoaded;
+  subscribeByDefaultFailed = this.notificationsService.subscribeByDefaultFailed;
   subscribeByDefaultLoading =
     this.notificationsService.subscribeByDefaultLoading;
   subscribeByDefaultError = this.notificationsService.subscribeByDefaultError;
@@ -59,6 +60,10 @@ export class Notifications implements OnInit {
 
   retry() {
     this.notificationsService.reloadProjects();
+  }
+
+  retryDefault() {
+    this.notificationsService.reloadSubscribeByDefault();
   }
 
   ngOnInit(): void {
