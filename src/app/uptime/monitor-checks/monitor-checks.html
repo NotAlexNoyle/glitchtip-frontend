@@ -1,5 +1,9 @@
 <div class="table-container">
-  <gt-loading-overlay i18n-label [loading]="loading() && settled()" label="Loading monitor checks">
+  <gt-loading-overlay
+    i18n-label
+    [loading]="loading() && settled()"
+    label="Loading monitor checks"
+  >
     <table mat-table [dataSource]="monitorChecks()" class="mat-elevation-z2">
       <ng-container matColumnDef="actions">
         <th

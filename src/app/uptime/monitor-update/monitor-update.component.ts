@@ -51,13 +51,8 @@ export class MonitorUpdateComponent
   monitorID = input.required<number>({ alias: "monitor-id" });
 
   monitor = this.service.activeMonitor;
-  monitorLoading = this.service.activeMonitorLoading;
   monitorFailed = this.service.activeMonitorFailed;
   readonly monitorText = $localize`Monitor`;
-
-  retry() {
-    this.service.reloadActiveMonitor();
-  }
   loading = this.service.editLoading;
   error = this.service.error;
   deleteLoading = this.service.deleteLoading;
@@ -72,6 +67,10 @@ export class MonitorUpdateComponent
 
   ngOnInit() {
     this.service.retrieveMonitorDetails(this.monitorID());
+  }
+
+  retry() {
+    this.service.reloadActiveMonitor();
   }
 
   submit(formValues: MonitorInput) {

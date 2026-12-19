@@ -3,7 +3,11 @@ import { client } from "src/app/shared/api/api";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
 import { nullIfNotFound } from "src/app/shared/api/api-errors";
-import { keepPreviousValue, loadState } from "src/app/shared/signal.utils";
+import {
+  keepPreviousValue,
+  loadState,
+  resourceValue,
+} from "src/app/shared/signal.utils";
 import { getPaginator } from "src/app/shared/pagination.utils";
 
 @Injectable()
@@ -64,13 +68,8 @@ export class ReleaseDetailService {
   #pagination = keepPreviousValue(
     () => this.#releaseFilesResource.value()?.pagination,
   );
-  readonly #releaseState = loadState(this.#releaseResource);
-  release = computed(() =>
-    this.#releaseResource.hasValue()
-      ? this.#releaseResource.value()
-      : undefined,
-  );
-  releaseFailed = this.#releaseState.failed;
+  release = computed(() => resourceValue(this.#releaseResource));
+  releaseFailed = loadState(this.#releaseResource).failed;
   reloadRelease() {
     this.#releaseResource.reload();
   }

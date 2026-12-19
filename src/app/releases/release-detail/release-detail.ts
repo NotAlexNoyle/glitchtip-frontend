@@ -57,9 +57,6 @@ export class ReleaseDetail {
 
   release = this.service.release;
   releaseFailed = this.service.releaseFailed;
-  retry() {
-    this.service.reloadRelease();
-  }
   paginator = this.service.paginator;
   releaseFiles = this.service.releaseFiles;
   errors = this.service.errors;
@@ -77,6 +74,10 @@ export class ReleaseDetail {
         cursor: this.cursor(),
       }),
     );
+  }
+
+  retry() {
+    this.service.reloadRelease();
   }
 
   checkIfTooltipIsNecessary($event: Event) {

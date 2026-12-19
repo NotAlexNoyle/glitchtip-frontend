@@ -87,15 +87,7 @@ export class MonitorDetailComponent
   cursor = input<string | undefined>();
 
   monitor = this.service.activeMonitor;
-  monitorLoading = this.service.activeMonitorLoading;
   monitorFailed = this.service.activeMonitorFailed;
-
-  retryMonitor() {
-    this.service.reloadActiveMonitor();
-  }
-  retryAlerts() {
-    this.service.reloadAlerts();
-  }
   readonly tab = toSignal(
     inject(ActivatedRoute).queryParamMap.pipe(
       map((params): "overview" | "checks" | "alerts" => {
@@ -197,6 +189,14 @@ export class MonitorDetailComponent
     const service = inject(MonitorService);
     super(service);
     this.service = service;
+  }
+
+  retryMonitor() {
+    this.service.reloadActiveMonitor();
+  }
+
+  retryAlerts() {
+    this.service.reloadAlerts();
   }
 
   ngOnInit() {

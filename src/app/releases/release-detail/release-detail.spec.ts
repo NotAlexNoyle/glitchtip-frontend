@@ -98,8 +98,12 @@ describe("ReleaseDetail", () => {
   it("renders the header and files empty state on success", async () => {
     const el = await render();
 
-    expect(el.querySelector("gt-page-header")?.textContent).toContain("1.0.0");
-    expect(el.textContent).toContain("No release files");
+    expect(el.querySelector("gt-page-header")?.textContent).toContain(
+      "1.0.0",
+    );
+    expect(el.textContent).toContain(
+      "No release files",
+    );
     expect(el.querySelector(".table-empty-states li")).toBeNull();
   });
 });
