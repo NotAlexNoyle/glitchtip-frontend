@@ -218,6 +218,8 @@ export class MonitorFormComponent implements OnInit {
       .filter((environment) => environment.id !== null);
   });
 
+  environmentDisabled = computed(() => !this.selectedProjectSlug());
+
   projectsLoading = computed(
     () => !this.organizationsService.activeOrganizationLoaded(),
   );
@@ -227,8 +229,6 @@ export class MonitorFormComponent implements OnInit {
       !this.projectEnvironmentsResource.hasValue() &&
       this.projectEnvironmentsResource.isLoading(),
   );
-
-  environmentDisabled = computed(() => !this.selectedProjectSlug());
 
   constructor() {
     // Disabled state lives on the control, not the template.

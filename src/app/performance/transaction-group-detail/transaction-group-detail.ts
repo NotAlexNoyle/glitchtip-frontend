@@ -86,12 +86,6 @@ export class TransactionGroupDetail {
   spansLoading = this.transactionGroupDetailService.spansLoading;
   failed = this.transactionGroupDetailService.failed;
   spansFailed = this.transactionGroupDetailService.spansFailed;
-  retry() {
-    this.transactionGroupDetailService.reload();
-  }
-  retrySpans() {
-    this.transactionGroupDetailService.reloadSpans();
-  }
 
   spanColumns = [
     "op",
@@ -171,6 +165,14 @@ export class TransactionGroupDetail {
     if (!spans || !selected) return spans;
     return spans.filter((s) => s.op === selected);
   });
+
+  retry() {
+    this.transactionGroupDetailService.reload();
+  }
+
+  retrySpans() {
+    this.transactionGroupDetailService.reloadSpans();
+  }
 
   toggleOpFilter(op: string, isOther: boolean) {
     if (isOther) return;

@@ -51,9 +51,9 @@
       i18n-title
       title="Monitor not found"
       i18n-message
-      message="It may have been deleted, or it belongs to a project you can't access."
+      message="It may have been deleted, or it belongs to a project you cannot access."
     />
-  } @else if (monitorLoading()) {
+  } @else {
     <gt-form-skeleton [fields]="5" i18n-label label="Loading monitor" />
   }
 </section>

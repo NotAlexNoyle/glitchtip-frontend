@@ -6,11 +6,11 @@ import {
   resource,
   signal,
 } from "@angular/core";
+import { operations } from "src/app/api/api-schema";
 import { OrganizationsService } from "src/app/api/organizations.service";
 import { client } from "src/app/shared/api/api";
 import { nullIfNotFound } from "src/app/shared/api/api-errors";
 import { loadState, resourceValue } from "src/app/shared/signal.utils";
-import { operations } from "src/app/api/api-schema";
 
 type Spans =
   operations["apps_performance_api_list_transaction_spans"]["responses"][200]["content"]["application/json"];
@@ -99,9 +99,7 @@ export class TransactionGroupDetailService {
   // Keep the last spans while the same group reloads, so the card holds its size.
   spans = linkedSignal<LoadedSpans, Spans | undefined>({
     source: () => ({
-      value: this.#spansResource.hasValue()
-        ? this.#spansResource.value()
-        : undefined,
+      value: resourceValue(this.#spansResource),
       loading: this.#spansResource.isLoading(),
       id: this.#params()?.id,
     }),

@@ -232,12 +232,12 @@
       i18n-title
       title="Monitor not found"
       i18n-message
-      message="It may have been deleted, or it belongs to a project you can't access."
+      message="It may have been deleted, or it belongs to a project you cannot access."
       [headingLevel]="1"
     />
-  } @else if (monitorLoading()) {
+  } @else {
     <gt-record-skeleton [tabs]="3" i18n-label label="Loading monitor">
-      <!-- With no checks the chart draws its empty slots: the real frame. -->
+      <!-- With no checks the chart draws its empty slots, matching the loaded frame. -->
       <gt-monitor-chart slot="summary" stretch />
     </gt-record-skeleton>
   }

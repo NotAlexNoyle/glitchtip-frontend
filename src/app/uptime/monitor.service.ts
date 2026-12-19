@@ -142,7 +142,6 @@ export class MonitorService extends StatefulService<MonitorState> {
         this.monitorEnvironment() === undefined),
   );
   activeMonitor = computed(() => resourceValue(this.monitorResource));
-  activeMonitorLoading = computed(() => this.monitorResource.isLoading());
   activeMonitorFailed = loadState(this.monitorResource).failed;
 
   reloadAlerts() {
