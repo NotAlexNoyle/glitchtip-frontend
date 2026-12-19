@@ -1,4 +1,4 @@
-import { Signal, computed, linkedSignal } from "@angular/core";
+import { Signal, computed, linkedSignal, signal } from "@angular/core";
 
 /**
  * Keeps the previously emitted value while `source` is momentarily undefined,
@@ -68,5 +68,24 @@ export function loadState(res: {
     loaded,
     failed: computed(() => !loaded() && !!res.error()),
     reloading: computed(() => loaded() && res.isLoading()),
+  };
+}
+
+/** Load flags for an imperative request; starts loading so a picker never flashes empty. */
+export function requestState() {
+  const status = signal<"loading" | "loaded" | "failed">("loading");
+  return {
+    loaded: computed(() => status() === "loaded"),
+    failed: computed(() => status() === "failed"),
+    async track<T>(request: Promise<{ data?: T }>): Promise<T | undefined> {
+      status.set("loading");
+      // A network failure rejects; treat it like an error response.
+      const data = await request.then(
+        (res) => res.data,
+        () => undefined,
+      );
+      status.set(data ? "loaded" : "failed");
+      return data;
+    },
   };
 }

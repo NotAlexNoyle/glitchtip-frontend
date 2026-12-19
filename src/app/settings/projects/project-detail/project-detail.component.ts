@@ -155,9 +155,8 @@ export class ProjectDetailComponent implements OnInit {
   updateNameError = this.#service.updateNameError;
   updatePlatformLoading = this.#service.updatePlatformLoading;
   updatePlatformError = this.#service.updatePlatformError;
-  accessLoaded = this.#orgService.accessLoaded;
   /** A failed org load leaves every gate closed: show the project read-only. */
-  orgFailed = this.#orgService.activeOrganizationFailed;
+  accessSettled = this.#orgService.accessSettled;
   canWriteProject = this.#orgService.canWriteProject;
   canAdminProject = this.#orgService.canAdminProject;
 

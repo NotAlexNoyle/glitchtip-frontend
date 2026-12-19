@@ -9,6 +9,7 @@ import {
 import { TeamsService } from "src/app/api/teams/teams.service";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { map } from "rxjs/operators";
+import { OrganizationsService } from "src/app/api/organizations.service";
 import { OrganizationDetailService } from "src/app/api/organizations/organization-detail.service";
 import { components } from "src/app/api/api-schema";
 import { MatSnackBar } from "@angular/material/snack-bar";
@@ -77,6 +78,7 @@ export class TeamMembersComponent implements OnInit {
   }
   filteredAddTeamMembers = this.organizationsService.filteredAddTeamMembers;
   canModifyTeam = this.teamsService.canModifyTeam;
+  accessSettled = inject(OrganizationsService).accessSettled;
   roleName = roleName;
   leaveText = $localize`Leave`;
   removeText = $localize`Remove`;

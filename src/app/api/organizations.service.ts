@@ -73,8 +73,12 @@ export class OrganizationsService {
     const org = this.activeOrganization();
     return !!org && org.slug === this.selectedOrganizationSlug();
   });
-  /** A failed 30s refresh also counts: activeOrganization is undefined then. */
+  /** A failed refresh also clears activeOrganization. */
   activeOrganizationFailed = loadState(this.activeOrganizationResource).failed;
+  /** Wait on this before rendering gated controls, so read-only fields don't turn into inputs. */
+  accessSettled = computed(
+    () => this.accessLoaded() || this.activeOrganizationFailed(),
+  );
   initialLoad = computed(
     () => this.organizationsLoaded() && this.activeOrganizationLoaded(),
   );

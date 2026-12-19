@@ -65,6 +65,7 @@ export class MemberDetailComponent implements OnInit, OnDestroy {
   private dialog = inject(MatDialog);
 
   member = this.memberDetailService.member;
+  accessSettled = this.organizationsService.accessSettled;
   memberTeams = this.memberDetailService.memberTeams;
   failed = this.memberDetailService.failed;
   notFound = this.memberDetailService.notFound;

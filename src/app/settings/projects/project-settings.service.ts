@@ -11,7 +11,7 @@ import { StatefulService } from "src/app/shared/stateful-service/signal-state.se
 import { apiErrorMessage, client } from "src/app/shared/api/api";
 import { components } from "src/app/api/api-schema";
 import { apiResource } from "src/app/shared/api/api-resource-factory";
-import { loadState } from "src/app/shared/signal.utils";
+import { loadState, requestState } from "src/app/shared/signal.utils";
 import { TeamKey, sameTeamKey } from "src/app/api/teams/teams.service";
 
 type ProjectKey = components["schemas"]["ProjectKeySchema"];
@@ -77,15 +77,9 @@ export class ProjectSettingsService extends StatefulService<ProjectSettingsState
     () => this.loadedProjectsOnTeam()?.length,
   );
   readonly projectsOnTeamFailed = loadState(this.projectsOnTeamResource).failed;
-  readonly #notOnTeamStatus = signal<"loading" | "loaded" | "failed">(
-    "loading",
-  );
-  readonly projectsNotOnTeamLoaded = computed(
-    () => this.#notOnTeamStatus() === "loaded",
-  );
-  readonly projectsNotOnTeamFailed = computed(
-    () => this.#notOnTeamStatus() === "failed",
-  );
+  readonly #notOnTeamRequest = requestState();
+  readonly projectsNotOnTeamLoaded = this.#notOnTeamRequest.loaded;
+  readonly projectsNotOnTeamFailed = this.#notOnTeamRequest.failed;
   reloadProjectsOnTeam() {
     this.projectsOnTeamResource.reload();
   }
@@ -169,22 +163,16 @@ export class ProjectSettingsService extends StatefulService<ProjectSettingsState
   }
 
   async retrieveProjectsNotOnTeam(orgSlug: string, teamSlug: string) {
-    this.#notOnTeamStatus.set("loading");
-    // A network failure rejects; treat it like an error response.
-    const data = await client
-      .GET("/api/0/organizations/{organization_id_or_slug}/projects/", {
+    const data = await this.#notOnTeamRequest.track(
+      client.GET("/api/0/organizations/{organization_id_or_slug}/projects/", {
         params: {
           path: this.organizationsService.orgPath(orgSlug),
           query: {
             query: `!team:${teamSlug}`,
           },
         },
-      })
-      .then(
-        (res) => res.data,
-        () => undefined,
-      );
-    this.#notOnTeamStatus.set(data ? "loaded" : "failed");
+      }),
+    );
     if (data) {
       this.setProjectsNotOnTeam(data);
     }

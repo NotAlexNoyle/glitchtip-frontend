@@ -64,6 +64,7 @@ export class MembersComponent {
   members = this.membersService.members;
   membersLoaded = this.organizationDetailService.membersLoaded;
   membersFailed = this.organizationDetailService.membersFailed;
+  accessSettled = this.organizationsService.accessSettled;
   canWriteMember = this.organizationsService.canWriteMember;
   canAdminMember = this.organizationsService.canAdminMember;
   /** Only owners outrank managers, so only they can act on an owner. */

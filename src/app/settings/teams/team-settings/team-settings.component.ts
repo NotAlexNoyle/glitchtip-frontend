@@ -56,6 +56,7 @@ export class TeamSettingsComponent {
   }
   loading = this.teamsService.loading;
   errors = this.teamsService.errors;
+  accessSettled = this.organizationsService.accessSettled;
   canWriteTeam = this.organizationsService.canWriteTeam;
   canAdminTeam = this.organizationsService.canAdminTeam;
   form = new FormGroup({

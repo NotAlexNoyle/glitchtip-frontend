@@ -20,7 +20,7 @@
         (retry)="retry()"
       />
     </gt-panel>
-  } @else if (!membersLoaded()) {
+  } @else if (!membersLoaded() || !accessSettled()) {
     <gt-panel flush>
       <gt-skeleton-rows
         [columns]="['1fr', '6rem', '5rem']"
