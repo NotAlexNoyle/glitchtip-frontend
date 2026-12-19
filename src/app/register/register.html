@@ -36,7 +36,9 @@
             >
               <gt-form-error [errors]="formErrors()"></gt-form-error>
               <div class="auth-field">
-                <label class="auth-label" for="register-email" i18n>Email</label>
+                <label class="auth-label" for="register-email" i18n
+                  >Email</label
+                >
                 <mat-form-field appearance="outline" subscriptSizing="dynamic">
                   <input
                     id="register-email"
@@ -75,7 +77,8 @@
                   <mat-error>
                     @if (password?.errors?.minlength) {
                       <span i18n
-                        >Your password should be at least 8 characters long</span
+                        >Your password should be at least 8 characters
+                        long</span
                       >
                     }
                     @if (password?.errors?.required) {

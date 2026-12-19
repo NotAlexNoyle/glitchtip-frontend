@@ -1,4 +1,3 @@
-<ng-template #bar><gt-skeleton width="8rem" /></ng-template>
 <section class="l-body">
   <header class="page-header">
     <h2 class="section-header-text" i18n>System Info</h2>
@@ -16,11 +15,9 @@
         (retry)="retry()"
       />
     } @else {
-      <mat-card-content [attr.aria-busy]="!settled()">
+      <mat-card-content>
         @if (!settled()) {
-          <span class="cdk-visually-hidden" role="status" i18n
-            >Loading configuration</span
-          >
+          <gt-loading-region i18n-label label="Loading configuration" />
         }
         <dl>
           <dt i18n class="body-text-strong">Server timezone</dt>
@@ -28,13 +25,13 @@
             @if (settled()) {
               {{ serverTimeZone() }}
             } @else {
-              <ng-container *ngTemplateOutlet="bar" />
+              <gt-skeleton width="8rem" />
             }
           </dd>
           <dt i18n class="body-text-strong">Organization creation</dt>
           <dd>
             @if (!settled()) {
-              <ng-container *ngTemplateOutlet="bar" />
+              <gt-skeleton width="8rem" />
             } @else if (enableOrganizationCreate()) {
               <ng-container i18n>Enabled</ng-container>
             } @else {
@@ -44,7 +41,7 @@
           <dt i18n class="body-text-strong">User registration</dt>
           <dd>
             @if (!settled()) {
-              <ng-container *ngTemplateOutlet="bar" />
+              <gt-skeleton width="8rem" />
             } @else if (enableUserRegistration()) {
               <ng-container i18n>Enabled</ng-container>
             } @else {
@@ -56,7 +53,7 @@
             @if (settled()) {
               {{ version() }}
             } @else {
-              <ng-container *ngTemplateOutlet="bar" />
+              <gt-skeleton width="8rem" />
             }
           </dd>
           <dt i18n class="body-text-strong">GlitchTip instance name</dt>
@@ -66,7 +63,7 @@
                 {{ instanceName() }}
               </markdown>
             } @else {
-              <ng-container *ngTemplateOutlet="bar" />
+              <gt-skeleton width="8rem" />
             }
           </dd>
         </dl>

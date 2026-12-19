@@ -1,17 +1,26 @@
 <!-- Both choices save on click, like the theme: no Save buttons. -->
 <gt-settings-section #defaultSection i18n-title title="Project alerts" panel>
-  <mat-button-toggle-group
-    #defaultGroup="matButtonToggleGroup"
-    class="gt-segmented"
-    hideSingleSelectionIndicator
-    [value]="subscribeByDefaultLoaded() ? subscribeByDefault() : null"
-    [disabled]="!subscribeByDefaultLoaded() || subscribeByDefaultLoading()"
-    [attr.aria-labelledby]="defaultSection.titleId"
-    (change)="toggleDefaultNotifications(defaultGroup, $event.value)"
-  >
-    <mat-button-toggle [value]="true" i18n>On</mat-button-toggle>
-    <mat-button-toggle [value]="false" i18n>Off</mat-button-toggle>
-  </mat-button-toggle-group>
+  @if (subscribeByDefaultFailed()) {
+    <gt-load-error
+      i18n-title
+      title="Your alert setting could not be loaded"
+      [headingLevel]="3"
+      (retry)="retryDefault()"
+    />
+  } @else {
+    <mat-button-toggle-group
+      #defaultGroup="matButtonToggleGroup"
+      class="gt-segmented"
+      hideSingleSelectionIndicator
+      [value]="subscribeByDefaultLoaded() ? subscribeByDefault() : null"
+      [disabled]="!subscribeByDefaultLoaded() || subscribeByDefaultLoading()"
+      [attr.aria-labelledby]="defaultSection.titleId"
+      (change)="toggleDefaultNotifications(defaultGroup, $event.value)"
+    >
+      <mat-button-toggle [value]="true" i18n>On</mat-button-toggle>
+      <mat-button-toggle [value]="false" i18n>Off</mat-button-toggle>
+    </mat-button-toggle-group>
+  }
   <gt-form-error slot="error" [errors]="subscribeByDefaultError()" />
 </gt-settings-section>
 
@@ -75,7 +84,7 @@
                 >Default
                 <span
                   >({{
-                    subscribeByDefault() ? onText : offText // i18n(ph="default")
+                    subscribeByDefault() ? onText : offText  // i18n(ph="default")
                   }})</span
                 ></mat-button-toggle
               >

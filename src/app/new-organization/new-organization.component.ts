@@ -28,7 +28,6 @@ import { LoadErrorComponent } from "../shared/load-error/load-error.component";
   styleUrls: ["./new-organization.component.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    LoadErrorComponent,
     Autofocus,
     MatCardModule,
     ReactiveFormsModule,
@@ -36,6 +35,7 @@ import { LoadErrorComponent } from "../shared/load-error/load-error.component";
     MatInputModule,
     LoadingButtonComponent,
     FormSkeletonComponent,
+    LoadErrorComponent,
   ],
 })
 export class NewOrganizationsComponent {
@@ -65,15 +65,16 @@ export class NewOrganizationsComponent {
   contextFailed = computed(
     () => this.settingsService.failed() || this.userService.failed(),
   );
-  retry() {
-    this.settingsService.reload();
-    this.userService.reload();
-  }
 
   loading = signal(false);
   form = new FormGroup({
     name: new FormControl("", [Validators.required, Validators.maxLength(200)]),
   });
+
+  retry() {
+    this.settingsService.reload();
+    this.userService.reload();
+  }
 
   onSubmit() {
     this.error.set(null);

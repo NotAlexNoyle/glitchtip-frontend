@@ -77,9 +77,6 @@ export class Register
   billingEnabled = this.settings.billingEnabled;
   settingsSettled = this.settings.settled;
   settingsFailed = this.settings.failed;
-  retry() {
-    this.settings.reload();
-  }
   form = new FormGroup({
     email: new FormControl("", [Validators.required, Validators.email]),
     password: new FormControl("", [
@@ -122,6 +119,10 @@ export class Register
 
   get password2() {
     return this.form.get("password2");
+  }
+
+  retry() {
+    this.settings.reload();
   }
 
   async onSubmit() {
