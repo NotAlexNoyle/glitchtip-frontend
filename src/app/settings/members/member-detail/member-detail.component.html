@@ -3,7 +3,7 @@
     <gt-back-link i18n-backLinkText backLinkText="Members" />
   </ng-container>
 </gt-top-app-bar>
-@if (member(); as member) {
+@if (accessSettled() && member(); as member) {
   <section class="l-body">
     <gt-page-header
       compact
@@ -157,11 +157,7 @@
       <span slot="description" i18n
         >Members of a team get email alerts for the team's projects.</span
       >
-      <gt-skeleton-rows
-        [rows]="3"
-        i18n-label
-        label="Loading member"
-      />
+      <gt-skeleton-rows [rows]="3" i18n-label label="Loading member" />
     </gt-settings-section>
   </section>
 }

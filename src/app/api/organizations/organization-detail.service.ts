@@ -14,7 +14,11 @@ import { apiErrorMessage, client, handleError } from "../../shared/api/api";
 import { apiResource } from "../../shared/api/api-resource-factory";
 import { components } from "../api-schema";
 import { StatefulService } from "src/app/shared/stateful-service/signal-state.service";
-import { loadState, resourceValue } from "src/app/shared/signal.utils";
+import {
+  loadState,
+  requestState,
+  resourceValue,
+} from "src/app/shared/signal.utils";
 
 type Member = components["schemas"]["OrganizationUserSchema"];
 
@@ -110,10 +114,9 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
   });
 
   readonly organizationTeams = computed(() => this.state().organizationTeams);
-  /** Starts as loading so the picker never flashes "No teams". */
-  readonly #teamsStatus = signal<"loading" | "loaded" | "failed">("loading");
-  readonly teamsLoaded = computed(() => this.#teamsStatus() === "loaded");
-  readonly teamsFailed = computed(() => this.#teamsStatus() === "failed");
+  readonly #teamsRequest = requestState();
+  readonly teamsLoaded = this.#teamsRequest.loaded;
+  readonly teamsFailed = this.#teamsRequest.failed;
 
   readonly errors = computed(() => this.state().errors);
   readonly loading = computed(() => this.state().loading);
@@ -286,19 +289,13 @@ export class OrganizationDetailService extends StatefulService<OrganizationsStat
   }
 
   async retrieveOrganizationTeams(orgSlug: string) {
-    this.#teamsStatus.set("loading");
-    // A network failure rejects; treat it like an error response.
-    const data = await client
-      .GET("/api/0/organizations/{organization_id_or_slug}/teams/", {
+    const data = await this.#teamsRequest.track(
+      client.GET("/api/0/organizations/{organization_id_or_slug}/teams/", {
         params: {
           path: this.organizationsService.orgPath(orgSlug),
         },
-      })
-      .then(
-        (res) => res.data,
-        () => undefined,
-      );
-    this.#teamsStatus.set(data ? "loaded" : "failed");
+      }),
+    );
     if (data) {
       this.setOrganizationTeams(data as any);
     }

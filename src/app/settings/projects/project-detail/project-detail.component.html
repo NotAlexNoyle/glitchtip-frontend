@@ -76,11 +76,7 @@
     <mat-tab-nav-panel #settingsPanel>
       @switch (tab()) {
         @case ("general") {
-          <!-- Wait for access too, so read-only fields don't turn into inputs. -->
-          @if (
-            (accessLoaded() || orgFailed()) && activeProject();
-            as project
-          ) {
+          @if (accessSettled() && activeProject(); as project) {
             @if (project.isMember === false) {
               <gt-panel class="project-note">
                 <p i18n>
