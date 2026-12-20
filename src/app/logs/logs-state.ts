@@ -60,8 +60,7 @@ export class LogsService {
         },
       },
     }));
-    // Undefined until the first load; a failed request counts as no options.
-    // Kept so filters don't flip to disabled on reload.
+    // Undefined until first load, [] on failure, kept across reloads.
     return keepPreviousValue(() =>
       resource.error() ? [] : resource.value()?.map(({ name }) => name),
     );
@@ -109,9 +108,13 @@ export class LogsService {
   // Latched: a new cursor or filter drops the resource value, but the lines stay.
   #loaded = signal(false);
   loaded = computed(() => this.#loaded() || this.#logsResource.hasValue());
-  failed = computed(() => !this.loaded() && !!this.#logsResource.error());
-  // A later page failed; the lines already shown stay.
-  reloadFailed = computed(() => this.loaded() && !!this.#logsResource.error());
+  // A failed filter change replaces the lines; a failed later page keeps them.
+  failed = computed(
+    () => !!this.#logsResource.error() && !this.params()?.cursor,
+  );
+  reloadFailed = computed(
+    () => !!this.#logsResource.error() && !!this.params()?.cursor,
+  );
 
   // Pagination
   paginator = computed(() => this.#logsResource.paginator());
