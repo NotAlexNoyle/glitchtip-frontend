@@ -59,9 +59,6 @@ export class OrganizationComponent implements OnDestroy, OnInit {
 
   activeOrganizationDetail = this.organizationsService.activeOrganization;
   orgFailed = this.organizationsService.activeOrganizationFailed;
-  retryOrg() {
-    this.organizationsService.refreshActiveOrganization();
-  }
   initialLoad$ = toObservable(this.organizationDetailService.initialLoad);
   activeOrganizationDetail$ = toObservable(this.activeOrganizationDetail);
   loading = this.organizationDetailService.loading;
@@ -81,6 +78,10 @@ export class OrganizationComponent implements OnDestroy, OnInit {
       validators: [Validators.required],
     }),
   });
+
+  retryOrg() {
+    this.organizationsService.refreshActiveOrganization();
+  }
 
   ngOnInit() {
     // Ignore first load, on subsequent inits refresh org data

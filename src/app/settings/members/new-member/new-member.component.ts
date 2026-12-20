@@ -105,9 +105,6 @@ export class NewMemberComponent implements OnInit, OnDestroy {
   readonly canGrantOwner = this.#orgs.canAdminOrg;
   accessLoaded = this.#orgs.accessLoaded;
   orgFailed = this.#orgs.activeOrganizationFailed;
-  retryOrg() {
-    this.#orgs.refreshActiveOrganization();
-  }
   readonly roles = computed(() =>
     this.canGrantOwner()
       ? MEMBER_ROLES
@@ -115,6 +112,10 @@ export class NewMemberComponent implements OnInit, OnDestroy {
   );
   roleName = roleName;
   roleDescription = roleDescription;
+
+  retryOrg() {
+    this.#orgs.refreshActiveOrganization();
+  }
 
   ngOnInit(): void {
     this.route.params

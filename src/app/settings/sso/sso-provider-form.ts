@@ -78,14 +78,8 @@ export class SsoProviderFormComponent {
   isEdit = computed(() => !!this.providerId());
   accessLoaded = this.#orgService.accessLoaded;
   orgFailed = this.#orgService.activeOrganizationFailed;
-  retryOrg() {
-    this.#orgService.refreshActiveOrganization();
-  }
   loaded = this.#ssoService.loaded;
   failed = this.#ssoService.failed;
-  retryProviders() {
-    this.#ssoService.reload();
-  }
   provider = computed(() =>
     this.#ssoService
       .providers()
@@ -151,6 +145,14 @@ export class SsoProviderFormComponent {
       serverUrl.updateValueAndValidity();
       clientSecret.updateValueAndValidity();
     });
+  }
+
+  retryOrg() {
+    this.#orgService.refreshActiveOrganization();
+  }
+
+  retryProviders() {
+    this.#ssoService.reload();
   }
 
   async onSubmit() {

@@ -51,14 +51,8 @@ export class SsoComponent {
   providers = this.#ssoService.providers;
   accessLoaded = this.#orgService.accessLoaded;
   orgFailed = this.#orgService.activeOrganizationFailed;
-  retryOrg() {
-    this.#orgService.refreshActiveOrganization();
-  }
   loaded = this.#ssoService.loaded;
   failed = this.#ssoService.failed;
-  retryProviders() {
-    this.#ssoService.reload();
-  }
   /** The same for every provider; the server builds it with its own host. */
   loginUrl = computed(() => this.providers()[0]?.loginUrl ?? "");
 
@@ -69,6 +63,14 @@ export class SsoComponent {
         this.canWriteOrg() ? this.orgSlug() : null,
       );
     });
+  }
+
+  retryOrg() {
+    this.#orgService.refreshActiveOrganization();
+  }
+
+  retryProviders() {
+    this.#ssoService.reload();
   }
 
   providerLabel(provider: SsoProvider) {

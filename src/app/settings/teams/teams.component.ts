@@ -56,9 +56,6 @@ export class TeamsComponent {
   orgSlug = input.required<string>({ alias: "org-slug" });
   activeOrganization = this.organizationsService.activeOrganization;
   orgFailed = this.organizationsService.activeOrganizationFailed;
-  retryOrg() {
-    this.organizationsService.refreshActiveOrganization();
-  }
   yourTeams = computed(() =>
     this.activeOrganization()?.teams.filter((team) => team.isMember),
   );
@@ -129,6 +126,10 @@ export class TeamsComponent {
     effect(() => {
       this.teamsService.setTeamsOrgSlug(this.orgSlug());
     });
+  }
+
+  retryOrg() {
+    this.organizationsService.refreshActiveOrganization();
   }
 
   openCreateTeamDialog() {

@@ -72,10 +72,6 @@ export class TeamMembersComponent implements OnInit {
   membersFailed = this.teamsService.teamMembersFailed;
   pickerLoaded = this.organizationsService.membersLoaded;
   pickerFailed = this.organizationsService.membersFailed;
-  retryMembers() {
-    this.teamsService.reloadTeamMembers();
-    this.organizationsService.reloadMembers();
-  }
   filteredAddTeamMembers = this.organizationsService.filteredAddTeamMembers;
   canModifyTeam = this.teamsService.canModifyTeam;
   accessSettled = inject(OrganizationsService).accessSettled;
@@ -97,6 +93,11 @@ export class TeamMembersComponent implements OnInit {
   addMemberError = signal("");
   loading = signal(false);
   selectedTeamMember: number | null = null;
+
+  retryMembers() {
+    this.teamsService.reloadTeamMembers();
+    this.organizationsService.reloadMembers();
+  }
 
   ngOnInit() {
     this.route.params

@@ -80,15 +80,16 @@ export class ProjectSettingsService extends StatefulService<ProjectSettingsState
   readonly #notOnTeamRequest = requestState();
   readonly projectsNotOnTeamLoaded = this.#notOnTeamRequest.loaded;
   readonly projectsNotOnTeamFailed = this.#notOnTeamRequest.failed;
-  reloadProjectsOnTeam() {
-    this.projectsOnTeamResource.reload();
-  }
   readonly projectsNotOnTeam = computed(() => this.state().projectsNotOnTeam);
   readonly addRemoveLoading = computed(() => this.state().loading);
   readonly errors = computed(() => this.state().errors);
 
   constructor() {
     super(initialState);
+  }
+
+  reloadProjectsOnTeam() {
+    this.projectsOnTeamResource.reload();
   }
 
   async addProjectToTeam(

@@ -51,9 +51,6 @@ export class TeamSettingsComponent {
 
   team = this.teamsService.team;
   teamFailed = this.teamsService.teamFailed;
-  retry() {
-    this.teamsService.reloadTeam();
-  }
   loading = this.teamsService.loading;
   errors = this.teamsService.errors;
   accessSettled = this.organizationsService.accessSettled;
@@ -76,6 +73,10 @@ export class TeamSettingsComponent {
     effect(() => {
       this.form.patchValue({ slug: this.teamSlug() });
     });
+  }
+
+  retry() {
+    this.teamsService.reloadTeam();
   }
 
   async onSubmit() {

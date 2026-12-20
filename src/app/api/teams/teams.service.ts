@@ -76,10 +76,6 @@ export class TeamsService extends StatefulService<TeamsState> {
   readonly teamLoaded = this.#team.loaded;
   readonly teamFailed = this.#team.failed;
 
-  reloadTeam() {
-    this.teamResource.reload();
-  }
-
   private teamMembersKey = signal<TeamKey | null>(null, {
     equal: sameTeamKey,
   });
@@ -107,9 +103,6 @@ export class TeamsService extends StatefulService<TeamsState> {
   readonly teamMembersLoaded = this.#teamMembers.loaded;
   readonly teamMembersFailed = this.#teamMembers.failed;
 
-  reloadTeamMembers() {
-    this.teamMembersResource.reload();
-  }
   /** The loaded roster's size when it is this team's, else the team's count. */
   readonly teamMemberCount = computed(() =>
     this.teamMembersResource.hasValue() &&
@@ -141,6 +134,14 @@ export class TeamsService extends StatefulService<TeamsState> {
 
   constructor() {
     super(initialState);
+  }
+
+  reloadTeam() {
+    this.teamResource.reload();
+  }
+
+  reloadTeamMembers() {
+    this.teamMembersResource.reload();
   }
 
   setTeamsOrgSlug(orgSlug: string) {

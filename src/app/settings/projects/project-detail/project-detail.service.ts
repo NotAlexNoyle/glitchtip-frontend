@@ -73,13 +73,6 @@ export class ProjectDetailService extends StatefulService<State> {
   );
   readonly keysFailed = loadState(this.#projectKeysResource).failed;
 
-  reloadProject() {
-    this.#projectResource.reload();
-  }
-
-  reloadKeys() {
-    this.#projectKeysResource.reload();
-  }
   readonly deleteLoading = computed(() => this.state().deleteLoading);
   readonly deleteError = computed(() => this.state().deleteError);
   readonly updateNameLoading = computed(() => this.state().updateNameLoading);
@@ -93,6 +86,14 @@ export class ProjectDetailService extends StatefulService<State> {
 
   constructor() {
     super(initialState);
+  }
+
+  reloadProject() {
+    this.#projectResource.reload();
+  }
+
+  reloadKeys() {
+    this.#projectKeysResource.reload();
   }
 
   setParams(orgSlug: string, projectSlug: string) {

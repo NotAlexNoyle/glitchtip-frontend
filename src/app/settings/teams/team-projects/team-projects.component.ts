@@ -66,9 +66,6 @@ export class TeamProjectsComponent implements OnInit {
   pickerLoaded = this.projectsService.projectsNotOnTeamLoaded;
   pickerFailed = this.projectsService.projectsNotOnTeamFailed;
   listFailed = this.projectsService.projectsOnTeamFailed;
-  retryList() {
-    this.projectsService.reloadProjectsOnTeam();
-  }
   errors = this.projectsService.errors;
   project = new FormControl<string | null>(null);
   /** Add stays disabled until something is picked. */
@@ -79,6 +76,10 @@ export class TeamProjectsComponent implements OnInit {
       ? $localize`Add a project so this team's members get its alerts.`
       : $localize`Ask an organization manager or owner to add projects to this team.`,
   );
+
+  retryList() {
+    this.projectsService.reloadProjectsOnTeam();
+  }
 
   ngOnInit(): void {
     this.projectsService.setParams(this.orgSlug(), this.teamSlug());

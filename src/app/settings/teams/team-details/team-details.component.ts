@@ -61,7 +61,6 @@ export class TeamDetailsComponent {
     projects: this.projectSettingsService.projectsOnTeamCount(),
   }));
 
-  /** Tab count not yet loaded and not failed. */
   tabCountPending = computed<Record<string, boolean>>(() => ({
     members:
       this.tabCounts()["members"] === undefined &&

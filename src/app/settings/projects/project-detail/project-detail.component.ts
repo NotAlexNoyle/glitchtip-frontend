@@ -131,12 +131,6 @@ export class ProjectDetailComponent implements OnInit {
   projectFailed = this.#service.projectFailed;
   keysLoading = this.#service.keysLoading;
   keysFailed = this.#service.keysFailed;
-  retryProject() {
-    this.#service.reloadProject();
-  }
-  retryKeys() {
-    this.#service.reloadKeys();
-  }
   #alertsService = inject(ProjectAlertsService);
   #environmentsService = inject(ProjectEnvironmentsService);
   /** Undefined until loaded, and on a load error. DSN holds one thing: none. */
@@ -254,6 +248,14 @@ export class ProjectDetailComponent implements OnInit {
         );
       }
     });
+  }
+
+  retryProject() {
+    this.#service.reloadProject();
+  }
+
+  retryKeys() {
+    this.#service.reloadKeys();
   }
 
   clearFilter() {

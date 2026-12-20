@@ -75,7 +75,7 @@ export class OrganizationsService {
   });
   /** A failed refresh also clears activeOrganization. */
   activeOrganizationFailed = loadState(this.activeOrganizationResource).failed;
-  /** Wait on this before rendering gated controls, so read-only fields don't turn into inputs. */
+  /** Gate controls on this so read-only fields don't flip into inputs. */
   accessSettled = computed(
     () => this.accessLoaded() || this.activeOrganizationFailed(),
   );
