@@ -36,6 +36,10 @@ type EventDetail = components["schemas"]["IssueEventDetailSchema"];
 type IssueDetail = components["schemas"]["IssueDetailSchema"];
 type IssueEventSummary = components["schemas"]["IssueEventSchema"];
 type IssueListItem = components["schemas"]["IssueSchema"];
+/** A list row has no report count; the page shows it once the full issue loads. */
+type ShownIssue = Omit<IssueDetail, "userReportCount"> & {
+  userReportCount?: number;
+};
 
 /** One of an issue's events, as the event switcher lists it. */
 export type RecentEvent = Pick<
@@ -127,14 +131,14 @@ export class IssueDetailService extends StatefulService<IssueDetailState> {
     null,
   );
   // value() throws once a load has failed, so read it only when there is one.
-  readonly issue = computed<IssueDetail | null | undefined>(() => {
+  readonly issue = computed<ShownIssue | null | undefined>(() => {
     if (this.#issueResource.hasValue()) return this.#issueResource.value();
     const preview = this.#preview();
     return preview &&
       !this.#issueResource.error() &&
       preview.visit === this.#visit() &&
       String(preview.issue.id) === this.issueID()
-      ? { ...preview.issue, userReportCount: undefined as unknown as number }
+      ? preview.issue
       : undefined;
   });
   /** True while the header shows list data and the full issue is still loading. */
@@ -692,7 +696,7 @@ export class IssueDetailService extends StatefulService<IssueDetailState> {
   /** Build event detail url string */
   private eventUrl(
     orgSlug: string | null,
-    issue: IssueDetail | null,
+    issue: ShownIssue | null,
     eventID: string,
   ) {
     if (orgSlug && issue) {

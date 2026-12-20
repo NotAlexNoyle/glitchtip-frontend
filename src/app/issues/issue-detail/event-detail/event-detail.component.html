@@ -109,12 +109,7 @@
               </a>
             }
             @if (recentLoading()) {
-              <gt-skeleton-rows
-                class="event-option__skeleton"
-                [rows]="1"
-                i18n-label
-                label="Loading events"
-              />
+              <gt-skeleton-rows [rows]="1" i18n-label label="Loading events" />
             } @else if (recentFailed()) {
               <p class="event-option__note" role="status" i18n>
                 Could not load events. Open again to retry.

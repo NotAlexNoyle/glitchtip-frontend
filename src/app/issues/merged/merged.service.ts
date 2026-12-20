@@ -38,7 +38,8 @@ export class MergedService {
   loaded = this.#state.loaded;
   failed = this.#state.failed;
   reloading = this.#state.reloading;
-  unmerging = signal(false);
+  #unmerging = signal(false);
+  readonly unmerging = this.#unmerging.asReadonly();
 
   reload() {
     this.hashesResource.reload();
@@ -70,21 +71,22 @@ export class MergedService {
       console.warn("Attempted to unmerge all hashes on an issue.");
       return;
     }
-    this.unmerging.set(true);
-    const { response, error } = await client
-      .DELETE(
-        "/api/0/organizations/{organization_id_or_slug}/issues/{issue_id}/hashes/",
-        {
-          params: {
-            path: {
-              ...this.organizationsService.orgPath(orgSlug),
-              issue_id: issueID,
-            },
-            query: { id: hashIDs },
+    this.#unmerging.set(true);
+    const request = client.DELETE(
+      "/api/0/organizations/{organization_id_or_slug}/issues/{issue_id}/hashes/",
+      {
+        params: {
+          path: {
+            ...this.organizationsService.orgPath(orgSlug),
+            issue_id: issueID,
           },
+          query: { id: hashIDs },
         },
-      )
-      .finally(() => this.unmerging.set(false));
+      },
+    );
+    const { response, error } = await request.finally(() =>
+      this.#unmerging.set(false),
+    );
     if (error) {
       this.snackbar.open($localize`Unable to unmerge selected hashes.`);
     }
