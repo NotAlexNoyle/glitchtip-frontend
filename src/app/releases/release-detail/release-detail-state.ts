@@ -70,9 +70,6 @@ export class ReleaseDetailService {
   );
   release = computed(() => resourceValue(this.#releaseResource));
   releaseFailed = loadState(this.#releaseResource).failed;
-  reloadRelease() {
-    this.#releaseResource.reload();
-  }
   releaseFiles = computed(() => this.#releaseFilesData() ?? []);
   errors = computed(() => this.#releaseFilesResource.serverError()?.detail);
   paginator = computed(() => getPaginator(this.#pagination()));
@@ -87,4 +84,8 @@ export class ReleaseDetailService {
         this.#releaseResource.hasValue()) ||
       !this.loading(),
   );
+
+  reloadRelease() {
+    this.#releaseResource.reload();
+  }
 }

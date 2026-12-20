@@ -40,19 +40,23 @@
       </gt-settings-section>
     }
   } @else if (monitorFailed()) {
-    <gt-load-error
-      i18n-title
-      title="This monitor could not be loaded"
-      (retry)="retry()"
-    />
+    <gt-panel>
+      <gt-load-error
+        i18n-title
+        title="This monitor could not be loaded"
+        (retry)="retry()"
+      />
+    </gt-panel>
   } @else if (monitor() === null) {
-    <gt-empty-state
-      icon="search"
-      i18n-title
-      title="Monitor not found"
-      i18n-message
-      message="It may have been deleted, or it belongs to a project you cannot access."
-    />
+    <gt-panel>
+      <gt-empty-state
+        icon="search"
+        i18n-title
+        title="Monitor not found"
+        i18n-message
+        message="It may have been deleted, or it belongs to a project you cannot access."
+      />
+    </gt-panel>
   } @else {
     <gt-form-skeleton [fields]="5" i18n-label label="Loading monitor" />
   }

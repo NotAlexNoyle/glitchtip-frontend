@@ -22,6 +22,7 @@ import { OrganizationsService } from "src/app/api/organizations.service";
 import { FormSkeletonComponent } from "src/app/shared/skeleton/form-skeleton.component";
 import { LoadErrorComponent } from "src/app/shared/load-error/load-error.component";
 import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.component";
+import { PanelComponent } from "src/app/shared/panel/panel.component";
 
 @Component({
   selector: "gt-monitor-update",
@@ -31,6 +32,7 @@ import { EmptyStateComponent } from "src/app/shared/empty-state/empty-state.comp
     FormSkeletonComponent,
     LoadErrorComponent,
     EmptyStateComponent,
+    PanelComponent,
     RouterModule,
     MonitorFormComponent,
     PageHeaderComponent,

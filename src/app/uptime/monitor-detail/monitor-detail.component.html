@@ -221,20 +221,25 @@
       }
     </mat-tab-nav-panel>
   } @else if (monitorFailed()) {
-    <gt-load-error
-      i18n-title
-      title="This monitor could not be loaded"
-      (retry)="retryMonitor()"
-    />
+    <gt-panel>
+      <gt-load-error
+        i18n-title
+        title="This monitor could not be loaded"
+        [headingLevel]="1"
+        (retry)="retryMonitor()"
+      />
+    </gt-panel>
   } @else if (monitor() === null) {
-    <gt-empty-state
-      icon="search"
-      i18n-title
-      title="Monitor not found"
-      i18n-message
-      message="It may have been deleted, or it belongs to a project you cannot access."
-      [headingLevel]="1"
-    />
+    <gt-panel>
+      <gt-empty-state
+        icon="search"
+        i18n-title
+        title="Monitor not found"
+        i18n-message
+        message="It may have been deleted, or it belongs to a project you cannot access."
+        [headingLevel]="1"
+      />
+    </gt-panel>
   } @else {
     <gt-record-skeleton [tabs]="3" i18n-label label="Loading monitor">
       <!-- With no checks the chart draws its empty slots, matching the loaded frame. -->

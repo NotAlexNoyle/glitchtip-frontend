@@ -144,15 +144,6 @@ export class MonitorService extends StatefulService<MonitorState> {
   activeMonitor = computed(() => resourceValue(this.monitorResource));
   activeMonitorFailed = loadState(this.monitorResource).failed;
 
-  reloadAlerts() {
-    this.monitorUptimeAlertsResource.reload();
-    this.#environmentsResource.reload();
-  }
-
-  reloadActiveMonitor() {
-    this.monitorResource.reload();
-  }
-
   associatedProjectSlug = computed(() => {
     const projects = this.organizationsService.activeOrganizationProjects();
     const monitor = this.activeMonitor();
@@ -172,6 +163,15 @@ export class MonitorService extends StatefulService<MonitorState> {
 
   constructor() {
     super(initialState);
+  }
+
+  reloadAlerts() {
+    this.monitorUptimeAlertsResource.reload();
+    this.#environmentsResource.reload();
+  }
+
+  reloadActiveMonitor() {
+    this.monitorResource.reload();
   }
 
   createMonitor(monitor: MonitorInput) {
