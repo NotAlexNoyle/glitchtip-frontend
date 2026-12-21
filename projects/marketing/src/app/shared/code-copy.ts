@@ -16,15 +16,19 @@ export function addCodeCopyButtons(host: HTMLElement): void {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "doc-copy";
-    button.textContent = "content_copy";
     button.setAttribute("aria-label", "Copy code");
+    // The icon is a font ligature; hide its name so screen readers say the label.
+    const icon = document.createElement("span");
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "content_copy";
+    button.appendChild(icon);
     button.addEventListener("click", () => {
       void navigator.clipboard?.writeText(code)?.then(() => {
-        button.textContent = "check";
+        icon.textContent = "check";
         button.classList.add("is-copied");
         button.setAttribute("aria-label", "Copied");
         setTimeout(() => {
-          button.textContent = "content_copy";
+          icon.textContent = "content_copy";
           button.classList.remove("is-copied");
           button.setAttribute("aria-label", "Copy code");
         }, 1500);
