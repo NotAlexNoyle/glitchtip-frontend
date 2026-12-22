@@ -1,6 +1,9 @@
 import {
   Component,
+  DestroyRef,
+  ElementRef,
   OnInit,
+  afterNextRender,
   inject,
   signal,
   ChangeDetectionStrategy,
@@ -12,6 +15,7 @@ import { MatToolbar } from "@angular/material/toolbar";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule, MatIconRegistry } from "@angular/material/icon";
 import { SupportChatService } from "./shared/support-chat.service";
+import { fadeInLazyImages } from "./shared/lazy-image-fade";
 
 @Component({
   selector: "mkt-root",
@@ -31,11 +35,19 @@ export class AppComponent implements OnInit {
   private matIconRegistry = inject(MatIconRegistry);
   private supportChat = inject(SupportChatService);
   private viewportScroller = inject(ViewportScroller);
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private destroyRef = inject(DestroyRef);
 
   title = "glitchtip-marketing";
   registerLink = this.links.registerLink;
   loginLink = this.links.loginLink;
   mobileMenuOpen = signal(false);
+
+  constructor() {
+    afterNextRender(() =>
+      fadeInLazyImages(this.host.nativeElement, this.destroyRef),
+    );
+  }
 
   toggleMobileMenu() {
     this.mobileMenuOpen.update((v) => !v);
