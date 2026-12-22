@@ -300,7 +300,7 @@ GlitchTip's tables are partitioned, so its queries take far more locks than Post
 
 The change needs a restart and costs about 24 MB of shared memory. A streaming replica must be set at least as high as its primary.
 
-More partitions mean more locks, so shorter [retention](#data-retention) and [cold storage](#cold-storage) both ease the pressure — cold storage most, since archiving to Parquet shortens how far back PostgreSQL keeps partitions at all. `PARTITION_HASH_BUCKETS` (Default 2 since 6.2.4; 4 in earlier versions) sets hash sub-partitions per time partition; leave it alone unless you host many organizations, and scale `max_locks_per_transaction` in proportion.
+More partitions mean more locks, so shorter [retention](/documentation/install/#data-retention) and [cold storage](/documentation/install/#cold-storage) both ease the pressure — cold storage most, since archiving to Parquet shortens how far back PostgreSQL keeps partitions at all. `PARTITION_HASH_BUCKETS` (Default 2 since 6.2.4; 4 in earlier versions) sets hash sub-partitions per time partition; leave it alone unless you host many organizations, and scale `max_locks_per_transaction` in proportion.
 
 ### Advanced database permissions
 
@@ -354,7 +354,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE glitchtip_maintainer IN SCHEMA public
 
 ### File storage
 
-Storage is necessary to enable file uploads, such as sourcemaps, and is also used by [cold storage](#cold-storage) when enabled. GlitchTip can support both local storage and remote storage via [django-storages](https://django-storages.readthedocs.io/en/latest/). Many providers offer S3-compatible object storage (DigitalOcean Spaces, Cloudflare R2, Backblaze B2, MinIO, etc.).
+Storage is necessary to enable file uploads, such as sourcemaps, and is also used by [cold storage](/documentation/install/#cold-storage) when enabled. GlitchTip can support both local storage and remote storage via [django-storages](https://django-storages.readthedocs.io/en/latest/). Many providers offer S3-compatible object storage (DigitalOcean Spaces, Cloudflare R2, Backblaze B2, MinIO, etc.).
 
 GlitchTip maps environment variables to django-storages configuration. If you find that your configuration option is supported by django-storages but not GlitchTip, please submit a [merge request](https://gitlab.com/glitchtip/glitchtip-backend/-/merge_requests).
 
