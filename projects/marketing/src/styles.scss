@@ -248,6 +248,8 @@ a {
 
   img {
     width: 100%;
+    // Width and height attributes only give the ratio, so space is kept before load.
+    height: auto;
     margin: 20px 0;
     border-radius: var(--mat-sys-corner-large, 16px);
     border: 1px solid var(--mat-sys-outline-variant);

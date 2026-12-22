@@ -1,7 +1,6 @@
 import {
   ApplicationConfig,
   provideZonelessChangeDetection,
-  SecurityContext,
 } from "@angular/core";
 import {
   provideRouter,
@@ -17,9 +16,7 @@ import {
   provideClientHydration,
   withNoIncrementalHydration,
 } from "@angular/platform-browser";
-import { provideMarkdown } from "ngx-markdown";
 import { provideHttpClient, withFetch } from "@angular/common/http";
-import { SANITIZE } from "ngx-markdown";
 
 const scrollConfig: InMemoryScrollingOptions = {
   scrollPositionRestoration: "top",
@@ -34,13 +31,6 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideRouter(routes, inMemoryScrollingFeature),
     provideHttpClient(withFetch()),
-    provideMarkdown({
-      // Necessary so attributes don't get scrubbed from html elements
-      sanitize: {
-        provide: SANITIZE,
-        useValue: SecurityContext.STYLE,
-      },
-    }),
     provideClientHydration(withNoIncrementalHydration()),
     { provide: TitleStrategy, useClass: SeoTitleStrategy },
   ],

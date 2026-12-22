@@ -6,7 +6,7 @@ import {
 } from "@angular/core";
 import { PageShellComponent } from "../shared/page-shell/page-shell.component";
 import { ActivatedRoute } from "@angular/router";
-import { MarkdownComponent } from "ngx-markdown";
+import { MarkdownComponent } from "../shared/markdown/markdown.component";
 
 @Component({
   imports: [PageShellComponent, MarkdownComponent],
