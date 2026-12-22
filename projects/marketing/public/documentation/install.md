@@ -4,7 +4,7 @@ GlitchTip can be run with Docker. We recommend [Docker Compose](documentation/in
 
 Not sure which? Elestio, Pikapods, and Nodion all support GlitchTip via a revenue share program.
 
-### System Requirements
+## System Requirements
 
 GlitchTip requires PostgreSQL (14+) and a single service (or separate web and worker services for scaling). Valkey (or redis) 7+ is optional.
 
@@ -90,7 +90,7 @@ Database migrations will automatically happen.
 
 PikaPods is an affordable and managed hosting provider aimed at running open source applications.
 
-Sign up and run GlitchTip on PikaPods [here](https://www.pikapods.com/pods?run=glitchtip). Set the required environment variables including `EMAIL_URL`. If you don't need email, you may set it to `consolemail://` and email will output to logs. See configuration [docs](https://glitchtip.com/documentation/install#configuration).
+Sign up and [run GlitchTip on PikaPods](https://www.pikapods.com/pods?run=glitchtip). Set the required environment variables including `EMAIL_URL`. If you don't need email, you may set it to `consolemail://` and email will output to logs. See configuration [docs](https://glitchtip.com/documentation/install#configuration).
 
 ## Elestio
 
@@ -100,7 +100,7 @@ Sign up and run GlitchTip on PikaPods [here](https://www.pikapods.com/pods?run=g
 
 Elestio is a managed hosting provider that supports multiple cloud providers, many worldwide regions, and on-premise. Elestio comes with email server support out of box, making it easier to configure.
 
-Sign up and run GlitchTip on Elestio [here](https://elest.io/open-source/glitchtip). They have detailed documentation about [running GlitchTip](https://elest.io/open-source/glitchtip/resources/installation-guide). Consider adding a volume if you plan to store many events. After setting it up, go to the service URL, login, and create an organization.
+Sign up and [run GlitchTip on Elestio](https://elest.io/open-source/glitchtip). They have detailed documentation about [running GlitchTip](https://elest.io/open-source/glitchtip/resources/installation-guide). Consider adding a volume if you plan to store many events. After setting it up, go to the service URL, login, and create an organization.
 
 Elestio, by default, will configure and upgrade GlitchTip for you. Larger or complex instances may benefit from adjusting the configuration via environment variables. To edit these, go to your GlitchTip service, Overview, Software, Update config. The syntax is the same as Docker Compose.
 
@@ -114,7 +114,7 @@ See configuration [docs](https://glitchtip.com/documentation/install#configurati
 
 Nodion is a managed hosting provider that offers easy deployment and management of open source applications with automated backups and monitoring.
 
-Sign up and run GlitchTip on Nodion [here](https://www.nodion.com/en/deploy/glitchtip/).
+Sign up and [run GlitchTip on Nodion](https://www.nodion.com/en/deploy/glitchtip/).
 
 Nodion allows adjusting many environment variables for configuration. See configuration [docs](https://glitchtip.com/documentation/install#configuration).
 
@@ -126,7 +126,7 @@ Nodion allows adjusting many environment variables for configuration. See config
 
 Railway is a modern app hosting platform that makes it easy to deploy GlitchTip. The template deploys GlitchTip in all-in-one mode with PostgreSQL and Redis, and is ready to use immediately — no manual environment variable setup required.
 
-Sign up and deploy GlitchTip on Railway [here](https://railway.com/new/template/glitchtip?utm_medium=integration&utm_source=button&utm_campaign=glitchtip). After deployment, configure email and other optional settings via environment variables. See [Configuration](https://glitchtip.com/documentation/install#configuration).
+Sign up and [deploy GlitchTip on Railway](https://railway.com/new/template/glitchtip?utm_medium=integration&utm_source=button&utm_campaign=glitchtip). After deployment, configure email and other optional settings via environment variables. See [Configuration](https://glitchtip.com/documentation/install#configuration).
 
 Railway supports S3-compatible object storage ("buckets") for file uploads such as sourcemaps. Services can be scaled both vertically and horizontally.
 
@@ -144,7 +144,7 @@ To update, click the update button in Railway for each service (GlitchTip, Postg
 
 RepoCloud provides a one-click deployment for open source applications, including GlitchTip.
 
-Sign up and run GlitchTip on RepoCloud [here](https://repocloud.io/?ref=ek83qs8).
+Sign up and [run GlitchTip on RepoCloud](https://repocloud.io/?ref=ek83qs8).
 
 ## Helm
 
@@ -174,14 +174,14 @@ This method is not recommended and assumes the reader knows how to deploy Django
 
 To upgrade, follow the same steps with the latest version tag. Include migrating the database and collectstatic.
 
-# Configuration
+## Configuration
 
 Required environment variables:
 
 - `SECRET_KEY` set to any random string
 - Set up email:
-- `EMAIL_URL`: SMTP string. It will look something like `"smtp://email:password@smtp_url:port"`. See format examples [here](https://django-environ.readthedocs.io/en/latest/tips.html#email-settings). Pay extra attention if the URL contains unsafe characters (eg. @ or /) and see how to handle them [in django-environ's documentation](https://django-environ.readthedocs.io/en/latest/tips.html#using-unsafe-characters-in-urls)
-- Alternatively, use the Mailgun API by setting `MAILGUN_API_KEY`. Set `EMAIL_BACKEND` to `anymail.backends.mailgun.EmailBackend`. For more look [here](https://anymail.dev/en/stable/esps/mailgun/).
+- `EMAIL_URL`: SMTP string. It will look something like `"smtp://email:password@smtp_url:port"`. See the [EMAIL_URL format examples](https://django-environ.readthedocs.io/en/latest/tips.html#email-settings). Pay extra attention if the URL contains unsafe characters (eg. @ or /) and see how to handle them [in django-environ's documentation](https://django-environ.readthedocs.io/en/latest/tips.html#using-unsafe-characters-in-urls)
+- Alternatively, use the Mailgun API by setting `MAILGUN_API_KEY`. Set `EMAIL_BACKEND` to `anymail.backends.mailgun.EmailBackend`. See the [Anymail Mailgun guide](https://anymail.dev/en/stable/esps/mailgun/).
 - Alternatively, use the SendGrid API by setting `SENDGRID_API_KEY`. Set `EMAIL_BACKEND` to `anymail.backends.sendgrid.EmailBackend`.
 - GlitchTip supports additional email providers via [Anymail](https://anymail.dev): Postmark, Mailjet, Mandrill, SparkPost, Brevo, and Postal. Set the appropriate API key and `EMAIL_BACKEND`. See [Anymail documentation](https://anymail.dev/en/stable/) for details.
 - `DEFAULT_FROM_EMAIL` Default from email address. Example `info@example.com`
@@ -264,7 +264,7 @@ Scaling GlitchTip? Review these granian (web server) and django-vtasks (worker) 
 
 - `VTASKS_CONCURRENCY` (Default 20) Number of concurrent asyncio background tasks to run.
 - `DATABASE_POOL_MAX_SIZE` (Default 20) psycopg connection pool size, consider setting it the same as vtasks concurrency. Be aware of your postgres connection limit.
-- `GRANIAN_WORKERS` (Default 1) Number of granian web workers to run. GlitchTip uses ASGI (async Python). Setting this higher is only recommended when not scaling horizontally. See more granian settings [here](https://github.com/emmett-framework/granian)
+- `GRANIAN_WORKERS` (Default 1) Number of granian web workers to run. GlitchTip uses ASGI (async Python). Setting this higher is only recommended when not scaling horizontally. See the other [granian settings](https://github.com/emmett-framework/granian)
 
 ### Security headers
 
@@ -393,7 +393,7 @@ For local storage with Docker, use a volume. The compose sample includes an `upl
 
 ### Search Language
 
-GlitchTip uses PostgreSQL full-text search. It will use the default PostgreSQL "text_search_config". In most cases there is no need to modify this. However, you may wish to change it as described [here](https://www.postgresql.org/docs/18/textsearch-configuration.html). This only affects search terms, it does not affect the site language. For example, if your preferred reading language is French and your code and user base uses English, you should pick English.
+GlitchTip uses PostgreSQL full-text search. It will use the default PostgreSQL "text_search_config". In most cases there is no need to modify this. However, you may wish to change it as described in the [PostgreSQL text search configuration docs](https://www.postgresql.org/docs/18/textsearch-configuration.html). This only affects search terms, it does not affect the site language. For example, if your preferred reading language is French and your code and user base uses English, you should pick English.
 
 ## Django Admin
 

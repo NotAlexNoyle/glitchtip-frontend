@@ -8,6 +8,19 @@ const SITE_NAME = "GlitchTip";
 const DEFAULT_DESCRIPTION =
   "GlitchTip is an open source, Sentry API compatible error tracking platform.";
 const DEFAULT_IMAGE = `${SITE_URL}/assets/og-default.png`;
+export const ORGANIZATION = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+};
+export const WEBSITE = {
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  publisher: { "@id": ORGANIZATION["@id"] },
+};
 
 export interface PageSeo {
   title?: string;
@@ -15,7 +28,21 @@ export interface PageSeo {
   image?: string;
   type?: "website" | "article";
   publishedTime?: string;
+  author?: string;
+  // Page name for breadcrumbs when the title carries more, such as a section.
+  breadcrumb?: string;
+  // For example "noindex" on pages search engines should skip.
+  robots?: string;
+  // schema.org entities for the page; breadcrumbs are added for nested pages.
+  schema?: Record<string, unknown>[];
 }
+
+// Section names for breadcrumbs, keyed by first path segment.
+const SECTIONS: Record<string, string> = {
+  blog: "Blog",
+  documentation: "Documentation",
+  sdkdocs: "SDK documentation",
+};
 
 @Injectable({ providedIn: "root" })
 export class SeoService {
@@ -52,7 +79,80 @@ export class SeoService {
       this.meta.removeTag('property="article:published_time"');
     }
 
+    if (seo.robots) {
+      this.upsert("name", "robots", seo.robots);
+    } else {
+      this.meta.removeTag('name="robots"');
+    }
+
     this.setCanonical(url);
+    this.setSchema([
+      ...(seo.schema ?? []),
+      ...(type === "article"
+        ? [this.blogPosting(seo, { bareTitle, description, image, url })]
+        : []),
+      ...this.breadcrumbs(path, seo.breadcrumb ?? bareTitle),
+    ]);
+  }
+
+  private blogPosting(
+    seo: PageSeo,
+    page: {
+      bareTitle: string;
+      description: string;
+      image: string;
+      url: string;
+    },
+  ) {
+    return {
+      "@type": "BlogPosting",
+      headline: page.bareTitle,
+      description: page.description,
+      image: page.image,
+      url: page.url,
+      mainEntityOfPage: page.url,
+      datePublished: seo.publishedTime,
+      publisher: ORGANIZATION,
+      author: seo.author
+        ? { "@type": "Person", name: seo.author }
+        : ORGANIZATION,
+    };
+  }
+
+  private breadcrumbs(path: string, title: string) {
+    const [section, page] = path.split("/").filter(Boolean);
+    if (!page || !SECTIONS[section]) return [];
+    const crumbs = [
+      ["Home", "/"],
+      [SECTIONS[section], `/${section}/`],
+      [title, `/${section}/${page}/`],
+    ];
+    return [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: crumbs.map(([name, href], i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name,
+          item: SITE_URL + href,
+        })),
+      },
+    ];
+  }
+
+  private setSchema(entities: Record<string, unknown>[]) {
+    this.document.getElementById("seo-schema")?.remove();
+    if (!entities.length) return;
+    const script = this.document.createElement("script");
+    script.id = "seo-schema";
+    script.type = "application/ld+json";
+    const json = JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": entities,
+    });
+    // Escape "<" so post titles can never close the script tag.
+    script.textContent = json.replace(/</g, "\\u003c");
+    this.document.head.appendChild(script);
   }
 
   private upsert(attr: "name" | "property", key: string, value: string) {

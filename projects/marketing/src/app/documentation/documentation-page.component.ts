@@ -13,7 +13,6 @@ import { isPlatformBrowser } from "@angular/common";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { RendererObject } from "marked";
 import { MarkdownComponent } from "../shared/markdown/markdown.component";
-import { SeoService } from "../shared/seo.service";
 import { HighlightService } from "../shared/highlight.service";
 import { addCodeCopyButtons } from "../shared/code-copy";
 import { DOC_ORDER } from "./docs-nav";
@@ -65,7 +64,6 @@ interface DocRef {
 })
 export class DocumentationPageComponent implements OnInit {
   private route = inject(ActivatedRoute);
-  private seo = inject(SeoService);
   private highlight = inject(HighlightService);
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
   private platformId = inject(PLATFORM_ID);
@@ -108,9 +106,6 @@ export class DocumentationPageComponent implements OnInit {
         this.toc.set([]);
         this.activeId.set(null);
         this.headings = [];
-        this.seo.setPageSeo({
-          title: `${this.titleFromSlug(slug)} — Documentation`,
-        });
         this.setPager(slug);
         this.src.set(`/documentation/${slug}.md`);
       });
@@ -307,12 +302,5 @@ export class DocumentationPageComponent implements OnInit {
     if (!STRICT_HOSTNAME.test(url.hostname)) return null;
     if (url.hostname.includes("xn--")) return null;
     return url.origin;
-  }
-
-  private titleFromSlug(slug: string): string {
-    return slug
-      .split("-")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
   }
 }

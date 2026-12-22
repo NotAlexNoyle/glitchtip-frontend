@@ -1,6 +1,6 @@
 GlitchTip recommends using [@micro-sentry/angular](https://github.com/taiga-family/micro-sentry). Alternatively, users who want performance data need to use `@sentry/angular`.
 
-# @micro-sentry
+## @micro-sentry
 
 @micro-sentry features a very small bundle size and is easy to configure.
 
@@ -24,7 +24,7 @@ import { MicroSentryModule } from '@micro-sentry/angular';
 })
 ```
 
-# @sentry/angular
+## @sentry/angular
 
 @sentry/angular has more features including performance tracking. The package adds up to [578 KB](https://bundlephobia.com/result?p=@sentry/angular) to your JS bundle size.
 
@@ -57,7 +57,7 @@ bootstrapApplication(AppComponent, {
 
 Providing `Sentry.createErrorHandler()` as the Angular `ErrorHandler` ensures component errors are captured automatically.
 
-## Source Maps
+### Source Maps
 
 Upload source maps for readable stack traces. Use the [GlitchTip CLI](/documentation/cli):
 
@@ -66,7 +66,7 @@ glitchtip-cli sourcemaps inject ./dist
 glitchtip-cli sourcemaps upload ./dist --org my-org --project my-project
 ```
 
-## Tips
+### Tips
 
 - Set `tracesSampleRate` to a low value in production to save disk space.
 - Use `release` and `environment` options to track which deployments introduce errors.
