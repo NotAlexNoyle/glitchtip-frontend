@@ -1,14 +1,12 @@
 import {
   Component,
-  ViewChild,
-  AfterViewChecked,
   OnInit,
   input,
   inject,
   signal,
   ChangeDetectionStrategy,
 } from "@angular/core";
-import { MatTabGroup, MatTabsModule } from "@angular/material/tabs";
+import { MatTabsModule } from "@angular/material/tabs";
 import { LinksService } from "../../links.service";
 import { environment } from "src/environments/environment";
 import {
@@ -58,12 +56,11 @@ import { planOptions, selfHostedPlanOptions } from "./payment-plans";
     "./payment.component.scss",
   ],
 })
-export class PaymentComponent implements AfterViewChecked, OnInit {
+export class PaymentComponent implements OnInit {
   private links = inject(LinksService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
-  @ViewChild("tabs", { static: false }) tabs?: MatTabGroup;
   readonly pricingPage = input<boolean>(false);
   billingEmail = environment.billingEmail;
   registerLink = this.links.registerLink;
@@ -93,9 +90,5 @@ export class PaymentComponent implements AfterViewChecked, OnInit {
         replaceUrl: true,
       });
     }
-  }
-
-  ngAfterViewChecked() {
-    this.tabs?.realignInkBar();
   }
 }

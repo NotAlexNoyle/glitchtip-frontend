@@ -17,7 +17,6 @@ import {
   provideClientHydration,
   withNoIncrementalHydration,
 } from "@angular/platform-browser";
-import { provideAnimationsAsync } from "@angular/platform-browser/animations/async";
 import { provideMarkdown } from "ngx-markdown";
 import { provideHttpClient, withFetch } from "@angular/common/http";
 import { SANITIZE } from "ngx-markdown";
@@ -34,7 +33,6 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
     provideRouter(routes, inMemoryScrollingFeature),
-    provideAnimationsAsync(),
     provideHttpClient(withFetch()),
     provideMarkdown({
       // Necessary so attributes don't get scrubbed from html elements
