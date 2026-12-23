@@ -9,7 +9,7 @@ import {
   ChangeDetectionStrategy,
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { isPlatformBrowser } from "@angular/common";
+import { Location, isPlatformBrowser } from "@angular/common";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { RendererObject } from "marked";
 import { MarkdownComponent } from "../shared/markdown/markdown.component";
@@ -68,6 +68,7 @@ export class DocumentationPageComponent implements OnInit {
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
   private platformId = inject(PLATFORM_ID);
   private destroyRef = inject(DestroyRef);
+  private location = inject(Location);
 
   protected readonly src = signal<string | null>(null);
   protected readonly toc = signal<TocItem[]>([]);
@@ -82,7 +83,7 @@ export class DocumentationPageComponent implements OnInit {
       const id = this.slugify(text);
       return (
         `<h${depth} class="anchor">` +
-        `<a id="${id}" href="/documentation/${this.pageSlug()}#${id}">` +
+        `<a id="${id}" href="/documentation/${this.pageSlug()}/#${id}">` +
         text +
         "</a></h" +
         depth +
@@ -137,7 +138,7 @@ export class DocumentationPageComponent implements OnInit {
       behavior: smooth ? "smooth" : "auto",
       block: "start",
     });
-    history.replaceState(null, "", `/documentation/${this.pageSlug()}#${id}`);
+    this.location.replaceState(`/documentation/${this.pageSlug()}#${id}`);
   }
 
   private setPager(slug: string): void {

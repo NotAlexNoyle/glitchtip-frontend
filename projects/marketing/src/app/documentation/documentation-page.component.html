@@ -37,7 +37,7 @@
         @for (item of toc(); track item.id) {
           <li [class.is-sub]="item.depth === 3">
             <a
-              [href]="'/documentation/' + pageSlug() + '#' + item.id"
+              [href]="'/documentation/' + pageSlug() + '/#' + item.id"
               [class.is-active]="activeId() === item.id"
               (click)="onTocClick($event, item.id)"
               >{{ item.text }}</a

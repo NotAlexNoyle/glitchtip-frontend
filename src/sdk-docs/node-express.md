@@ -40,5 +40,5 @@ app.get("/debug-glitchtip", function (req, res) {
 
 ## Tips
 
-- Set `tracesSampleRate` to a low value in production. Each HTTP request is a transaction — even 1% gives useful [performance data](/documentation/performance).
+- Set `tracesSampleRate` to a low value in production. Each HTTP request is a transaction — even 1% gives useful [performance data](/documentation/performance/).
 - Use `release` and `environment` options to track deployments.

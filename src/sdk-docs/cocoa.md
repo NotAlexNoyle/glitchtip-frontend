@@ -46,7 +46,7 @@ func application(_ application: UIApplication,
 
 ## Debug Symbols
 
-Upload dSYM files for readable crash stack traces using the [GlitchTip CLI](/documentation/cli):
+Upload dSYM files for readable crash stack traces using the [GlitchTip CLI](/documentation/cli/):
 
 ```bash
 glitchtip-cli debug-files upload ./build --org my-org --project my-project

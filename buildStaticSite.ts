@@ -103,7 +103,7 @@ function generateRoutesIndexAndRSS(): void {
       rssItems.push(`
         <item>
           <title>${frontmatter.title}</title>
-          <link>${domain}${url}</link>
+          <link>${domain}${url}/</link>
           <pubDate>${date.toUTCString()}</pubDate>
           <guid isPermaLink="false">${url}</guid>
         </item>
@@ -133,7 +133,7 @@ function generateRoutesIndexAndRSS(): void {
     <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
       <channel>
         <title>GlitchTip Blog</title>
-        <link>${domain}/blog</link>
+        <link>${domain}/blog/</link>
         <description>GlitchTip open source error monitoring</description>
         <atom:link href="${domain}/blog/rss.xml" rel="self" type="application/rss+xml" />
         ${rssItems.join("\n")}

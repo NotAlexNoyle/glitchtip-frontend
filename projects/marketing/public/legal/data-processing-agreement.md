@@ -1,6 +1,6 @@
 # Data Processing Agreement
 
-_This Data Processing Agreement (“DPA”) forms part of GlitchTip’s [Terms of Service](/legal/tos) and applies automatically in the circumstances described in the Data Processing section of those Terms. No signature or separate acceptance is required._
+_This Data Processing Agreement (“DPA”) forms part of GlitchTip’s [Terms of Service](/legal/tos/) and applies automatically in the circumstances described in the Data Processing section of those Terms. No signature or separate acceptance is required._
 
 Version 1.1 — Last Updated October 20, 2026
 
@@ -14,11 +14,11 @@ This page is the Cover Page for purposes of the DPA Standard Terms. Every refere
 
 ### Agreement
 
-The GlitchTip [Terms of Service](/legal/tos), as accepted by Customer.
+The GlitchTip [Terms of Service](/legal/tos/), as accepted by Customer.
 
 ### Approved Subprocessors
 
-[https://glitchtip.com/documentation/hosted-architecture#core-infrastructure-third-party-processors](/documentation/hosted-architecture#core-infrastructure-third-party-processors)
+[https://glitchtip.com/documentation/hosted-architecture#core-infrastructure-third-party-processors](/documentation/hosted-architecture/#core-infrastructure-third-party-processors)
 
 ### Provider Security Contact
 
@@ -26,7 +26,7 @@ support@glitchtip.com
 
 ### Security Policy
 
-The technical and organizational security measures described in Annex II below. The [Architecture & Security](/documentation/hosted-architecture) page gives more background, but it is informational and is not part of the Security Policy.
+The technical and organizational security measures described in Annex II below. The [Architecture & Security](/documentation/hosted-architecture/) page gives more background, but it is informational and is not part of the Security Policy.
 
 ### Notices
 
@@ -84,7 +84,7 @@ The Service is: GlitchTip, a hosted error tracking and application monitoring pl
 
 - Customer’s end users or customers
 - Customer’s employees
-- Contractors and other authorized users of the Customer who log into and manage the GlitchTip platform, to the extent their personal data appears in data the Customer sends to the Service. Their account and sign-in data is covered by our [Privacy Policy](/legal/privacy) instead.
+- Contractors and other authorized users of the Customer who log into and manage the GlitchTip platform, to the extent their personal data appears in data the Customer sends to the Service. Their account and sign-in data is covered by our [Privacy Policy](/legal/privacy/) instead.
 
 ### Categories of Personal Data
 

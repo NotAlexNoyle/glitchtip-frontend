@@ -2,11 +2,11 @@
 
 This page outlines the infrastructure, security controls, and data policies for the Hosted GlitchTip SaaS. Our architecture is designed for data residency, transparency, and security. Our controls are informed by the HIPAA Security Rule, SOC 2, and ISO 27001, but we have not been audited or certified against any of them.
 
-For HIPAA-specific information including BAA availability, see our [HIPAA page](/hipaa).
+For HIPAA-specific information including BAA availability, see our [HIPAA page](/hipaa/).
 
 ## Core Infrastructure & Third-Party Processors
 
-For the data your applications send to GlitchTip, Burke Software acts as a data processor; for account and billing data it is the controller (see our [Privacy Policy](/legal/privacy)). We do not sell user data, and we share it only with this minimized set of sub-processors:
+For the data your applications send to GlitchTip, Burke Software acts as a data processor; for account and billing data it is the controller (see our [Privacy Policy](/legal/privacy/)). We do not sell user data, and we share it only with this minimized set of sub-processors:
 
 - Hosting (US): DigitalOcean NYC1 (New York, USA) - https://app.glitchtip.com
 - Hosting (EU): DigitalOcean FRA1 (Frankfurt, Germany) - https://eu.glitchtip.com
@@ -16,7 +16,7 @@ For the data your applications send to GlitchTip, Burke Software acts as a data 
 - Customer Support: Chatwoot (hosted customer-support platform) - receives emails sent to support@glitchtip.com for both regions, and runs the in-app support chat on the US instance. For signed-in chat users it receives the user's ID, email, current organization, and plan. Support conversations are deleted 60 days after their last activity. Chatwoot stores data in the United States.
 - Payments: Stripe (PCI-DSS Service Provider Level 1) - a global payment processor. Stripe receives only the billing details needed to process a subscription (e.g. name and billing contact); error events, logs, and PHI are never transmitted to Stripe.
 
-If we add or replace a sub-processor, we will notify account holders by email at least 10 business days in advance and record the change below. Customers then have 30 days after notice to object, and may terminate if the objection can't be resolved, as provided in our [Data Processing Agreement](/legal/data-processing-agreement).
+If we add or replace a sub-processor, we will notify account holders by email at least 10 business days in advance and record the change below. Customers then have 30 days after notice to object, and may terminate if the objection can't be resolved, as provided in our [Data Processing Agreement](/legal/data-processing-agreement/).
 
 **Sub-processor changes:**
 
@@ -26,9 +26,9 @@ If we add or replace a sub-processor, we will notify account holders by email at
 
 ## Data Processing Agreement (DPA)
 
-Our Data Processing Agreement forms part of our [Terms of Service](/legal/tos) and applies automatically — if we process personal data on your behalf, whether you act as the data controller or as a processor for your own customer, it is already in effect. You don't need to sign anything for it to apply. It covers the personal data we process on your behalf under the GDPR, UK GDPR, and CCPA, and documents our role as a processor (or subprocessor), the sub-processors listed above, its technical and organizational security measures, and — for data leaving the EEA or UK — the EU Standard Contractual Clauses (Module 2, Controller-to-Processor, or Module 3, Processor-to-Processor) and the UK International Data Transfer Addendum.
+Our Data Processing Agreement forms part of our [Terms of Service](/legal/tos/) and applies automatically — if we process personal data on your behalf, whether you act as the data controller or as a processor for your own customer, it is already in effect. You don't need to sign anything for it to apply. It covers the personal data we process on your behalf under the GDPR, UK GDPR, and CCPA, and documents our role as a processor (or subprocessor), the sub-processors listed above, its technical and organizational security measures, and — for data leaving the EEA or UK — the EU Standard Contractual Clauses (Module 2, Controller-to-Processor, or Module 3, Processor-to-Processor) and the UK International Data Transfer Addendum.
 
-- **Read the agreement**: [Data Processing Agreement](/legal/data-processing-agreement)
+- **Read the agreement**: [Data Processing Agreement](/legal/data-processing-agreement/)
 
 The published terms are our standard terms for every plan. This page describes our setup in more detail than the DPA and changes as the service evolves; the security measures in the DPA's Annex II are the binding ones.
 
@@ -39,7 +39,7 @@ For organizations with data residency requirements, GlitchTip offers a fully ind
 - **EU Instance**: [eu.glitchtip.com](https://eu.glitchtip.com)
 - **US Instance**: [app.glitchtip.com](https://app.glitchtip.com)
 
-Data on the EU instance — including error events, user accounts, and transactional email — is stored and processed in the EU. The two instances are completely separate; there is no data replication between regions. Some processing happens outside the EU: Cloudflare's network (below), our payment processor Stripe for billing details, our support platform Chatwoot (US) for support messages, and Burke Software itself, a US company, when we access the service to operate or support it. These transfers are covered by the Standard Contractual Clauses in our [Data Processing Agreement](/legal/data-processing-agreement).
+Data on the EU instance — including error events, user accounts, and transactional email — is stored and processed in the EU. The two instances are completely separate; there is no data replication between regions. Some processing happens outside the EU: Cloudflare's network (below), our payment processor Stripe for billing details, our support platform Chatwoot (US) for support messages, and Burke Software itself, a US company, when we access the service to operate or support it. These transfers are covered by the Standard Contractual Clauses in our [Data Processing Agreement](/legal/data-processing-agreement/).
 
 The EU instance sits behind Cloudflare as a reverse proxy and WAF, filtering malicious traffic and absorbing DDoS attempts before requests reach the origin. The US instance uses Cloudflare for DNS only, keeping it out of the request path entirely (so on the HIPAA-eligible US instance, Cloudflare has no access to request contents or PHI). Because Cloudflare runs a global anycast network, a visitor outside the EU may have their in-transit connection routed through a non-EU Cloudflare edge — for example, a US point of presence — before it reaches Frankfurt, and Cloudflare's reverse proxy and WAF process the request there. All data at rest remains in FRA1.
 
@@ -108,7 +108,7 @@ Upon verification of an incident, the Technical Lead will:
 
 ### 3. Notification
 
-If Burke Software becomes aware of a breach of customer data, it will notify the affected customer's designated contact without undue delay and no later than 72 hours after becoming aware, as required by our [Data Processing Agreement](/legal/data-processing-agreement).
+If Burke Software becomes aware of a breach of customer data, it will notify the affected customer's designated contact without undue delay and no later than 72 hours after becoming aware, as required by our [Data Processing Agreement](/legal/data-processing-agreement/).
 
 The notification will include:
 
@@ -122,7 +122,7 @@ Following resolution, a root cause analysis is conducted to update policy and pr
 
 ## HIPAA Compliance
 
-For HIPAA BAA information and compliance plan options, see our [HIPAA page](/hipaa).
+For HIPAA BAA information and compliance plan options, see our [HIPAA page](/hipaa/).
 
 ## Vulnerability Disclosure
 

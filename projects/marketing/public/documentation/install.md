@@ -1,6 +1,6 @@
 # GlitchTip Installation Guide
 
-GlitchTip can be run with Docker. We recommend [Docker Compose](documentation/install#docker-compose), [PikaPods](documentation/install#pikapods), [Elestio](documentation/install#elestio), [Nodion](documentation/install#nodion), [Railway](documentation/install#railway), or [RepoCloud](documentation/install#repocloud). A [Helm](documentation/install#helm) chart is available for Kubernetes.
+GlitchTip can be run with Docker. We recommend [Docker Compose](/documentation/install/#docker-compose), [PikaPods](/documentation/install/#pikapods), [Elestio](/documentation/install/#elestio), [Nodion](/documentation/install/#nodion), [Railway](/documentation/install/#railway), or [RepoCloud](/documentation/install/#repocloud). A [Helm](/documentation/install/#helm) chart is available for Kubernetes.
 
 Not sure which? Elestio, Pikapods, and Nodion all support GlitchTip via a revenue share program.
 
@@ -90,7 +90,7 @@ Database migrations will automatically happen.
 
 PikaPods is an affordable and managed hosting provider aimed at running open source applications.
 
-Sign up and [run GlitchTip on PikaPods](https://www.pikapods.com/pods?run=glitchtip). Set the required environment variables including `EMAIL_URL`. If you don't need email, you may set it to `consolemail://` and email will output to logs. See configuration [docs](https://glitchtip.com/documentation/install#configuration).
+Sign up and [run GlitchTip on PikaPods](https://www.pikapods.com/pods?run=glitchtip). Set the required environment variables including `EMAIL_URL`. If you don't need email, you may set it to `consolemail://` and email will output to logs. See configuration [docs](https://glitchtip.com/documentation/install/#configuration).
 
 ## Elestio
 
@@ -104,7 +104,7 @@ Sign up and [run GlitchTip on Elestio](https://elest.io/open-source/glitchtip). 
 
 Elestio, by default, will configure and upgrade GlitchTip for you. Larger or complex instances may benefit from adjusting the configuration via environment variables. To edit these, go to your GlitchTip service, Overview, Software, Update config. The syntax is the same as Docker Compose.
 
-See configuration [docs](https://glitchtip.com/documentation/install#configuration).
+See configuration [docs](https://glitchtip.com/documentation/install/#configuration).
 
 ## Nodion
 
@@ -116,7 +116,7 @@ Nodion is a managed hosting provider that offers easy deployment and management 
 
 Sign up and [run GlitchTip on Nodion](https://www.nodion.com/en/deploy/glitchtip/).
 
-Nodion allows adjusting many environment variables for configuration. See configuration [docs](https://glitchtip.com/documentation/install#configuration).
+Nodion allows adjusting many environment variables for configuration. See configuration [docs](https://glitchtip.com/documentation/install/#configuration).
 
 ## Railway
 
@@ -126,13 +126,13 @@ Nodion allows adjusting many environment variables for configuration. See config
 
 Railway is a modern app hosting platform that makes it easy to deploy GlitchTip. The template deploys GlitchTip in all-in-one mode with PostgreSQL and Redis, and is ready to use immediately — no manual environment variable setup required.
 
-Sign up and [deploy GlitchTip on Railway](https://railway.com/new/template/glitchtip?utm_medium=integration&utm_source=button&utm_campaign=glitchtip). After deployment, configure email and other optional settings via environment variables. See [Configuration](https://glitchtip.com/documentation/install#configuration).
+Sign up and [deploy GlitchTip on Railway](https://railway.com/new/template/glitchtip?utm_medium=integration&utm_source=button&utm_campaign=glitchtip). After deployment, configure email and other optional settings via environment variables. See [Configuration](https://glitchtip.com/documentation/install/#configuration).
 
 Railway supports S3-compatible object storage ("buckets") for file uploads such as sourcemaps. Services can be scaled both vertically and horizontally.
 
 ### Upgrading on Railway
 
-The template uses a major version Docker image tag, which receives all minor updates automatically. Minor updates are safe and non-breaking. Major version upgrades happen roughly once a year and may include breaking changes such as dropping support for older PostgreSQL versions — check the [GlitchTip blog](https://glitchtip.com/blog) for release notes before upgrading the major version tag.
+The template uses a major version Docker image tag, which receives all minor updates automatically. Minor updates are safe and non-breaking. Major version upgrades happen roughly once a year and may include breaking changes such as dropping support for older PostgreSQL versions — check the [GlitchTip blog](https://glitchtip.com/blog/) for release notes before upgrading the major version tag.
 
 To update, click the update button in Railway for each service (GlitchTip, PostgreSQL, Redis). Railway also supports auto-updates, which can be enabled per service. Database migrations run automatically on startup.
 
@@ -166,7 +166,7 @@ This method is not recommended and assumes the reader knows how to deploy Django
 2. Download the latest frontend code at `wget https://gitlab.com/api/v4/projects/15449363/jobs/artifacts/<VERSION HERE>/download?job=build-assets -O assets.zip`. Replace the VERSION HERE with the same version from step 1. It must be exact, including the "v".
 3. Extract the zip file and move the `dist/glitchtip-frontend/browser` directory to the glitchtip-backend's dist folder. If you installed glitchtip to `/opt/glitchtip` then this might look like `unzip assets.zip; mv dist/glitchtip-frontend/browser /opt/glitchtip/dist`. Note the `mv` command will move the directory called "browser".
 4. Create a Python virtual environment (or other preferred way to run Python). Install [uv](https://docs.astral.sh/uv/) and run `uv sync` to install Python dependencies.
-5. Set required [environment variables](https://glitchtip.com/documentation/install#configuration).
+5. Set required [environment variables](https://glitchtip.com/documentation/install/#configuration).
 6. Migrate the database with `./manage.py migrate`
 7. Collect static files `./manage.py collectstatic`
 8. Configure the Django application with your favorite web server such as nginx or apache. Ensure SSL is configured. See `./bin/*` for run scripts to use or as examples.
@@ -202,8 +202,8 @@ Optional environment variables:
 - `ENABLE_ORGANIZATION_CREATION` (Default False) When False, only superusers will be able to create new organizations after the first. When True, any user can create a new organization.
 - `GLITCHTIP_ENABLE_UPTIME` (Default True) Set to False to disable uptime monitoring.
 - `GLITCHTIP_UPTIME_ALLOW_PRIVATE_IPS` (Default False) Allow uptime monitors to target private/internal IPs (RFC1918, loopback, link-local). Set to True if monitoring services on an internal network. Default False prevents SSRF attacks against internal infrastructure.
-- `GLITCHTIP_ENABLE_LOGS` (Default True) Enables [log ingestion](/documentation/logs) and the logs UI. Logs are sent via the OpenTelemetry Protocol (OTLP). Set to False to disable.
-- `GLITCHTIP_ENABLE_MCP` (Default False) Enable the built-in [MCP server](/documentation/mcp) for AI-assisted debugging and monitoring.
+- `GLITCHTIP_ENABLE_LOGS` (Default True) Enables [log ingestion](/documentation/logs/) and the logs UI. Logs are sent via the OpenTelemetry Protocol (OTLP). Set to False to disable.
+- `GLITCHTIP_ENABLE_MCP` (Default False) Enable the built-in [MCP server](/documentation/mcp/) for AI-assisted debugging and monitoring.
 - `GLITCHTIP_INSTANCE_NAME` Custom instance name displayed in the UI. Supports markdown. Example: `"[My Company's](https://example.com) GlitchTip"`
 - `ALLOWED_HOSTS` (Default `*`) Comma-separated list of allowed hostnames. Restrict this in production for added security.
 - `CSRF_TRUSTED_ORIGINS` Comma-separated list of trusted origins for CSRF. Required when using a reverse proxy with a different domain.
@@ -300,7 +300,7 @@ GlitchTip's tables are partitioned, so its queries take far more locks than Post
 
 The change needs a restart and costs about 24 MB of shared memory. A streaming replica must be set at least as high as its primary.
 
-More partitions mean more locks, so shorter [retention](#data-retention) and [cold storage](#cold-storage) both ease the pressure — cold storage most, since archiving to Parquet shortens how far back PostgreSQL keeps partitions at all. `PARTITION_HASH_BUCKETS` (Default 2 since 6.2.4; 4 in earlier versions) sets hash sub-partitions per time partition; leave it alone unless you host many organizations, and scale `max_locks_per_transaction` in proportion.
+More partitions mean more locks, so shorter [retention](/documentation/install/#data-retention) and [cold storage](/documentation/install/#cold-storage) both ease the pressure — cold storage most, since archiving to Parquet shortens how far back PostgreSQL keeps partitions at all. `PARTITION_HASH_BUCKETS` (Default 2 since 6.2.4; 4 in earlier versions) sets hash sub-partitions per time partition; leave it alone unless you host many organizations, and scale `max_locks_per_transaction` in proportion.
 
 ### Advanced database permissions
 
@@ -354,7 +354,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE glitchtip_maintainer IN SCHEMA public
 
 ### File storage
 
-Storage is necessary to enable file uploads, such as sourcemaps, and is also used by [cold storage](#cold-storage) when enabled. GlitchTip can support both local storage and remote storage via [django-storages](https://django-storages.readthedocs.io/en/latest/). Many providers offer S3-compatible object storage (DigitalOcean Spaces, Cloudflare R2, Backblaze B2, MinIO, etc.).
+Storage is necessary to enable file uploads, such as sourcemaps, and is also used by [cold storage](/documentation/install/#cold-storage) when enabled. GlitchTip can support both local storage and remote storage via [django-storages](https://django-storages.readthedocs.io/en/latest/). Many providers offer S3-compatible object storage (DigitalOcean Spaces, Cloudflare R2, Backblaze B2, MinIO, etc.).
 
 GlitchTip maps environment variables to django-storages configuration. If you find that your configuration option is supported by django-storages but not GlitchTip, please submit a [merge request](https://gitlab.com/glitchtip/glitchtip-backend/-/merge_requests).
 

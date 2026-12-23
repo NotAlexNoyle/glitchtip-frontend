@@ -7,7 +7,7 @@ export interface DocLink {
   title: string;
   /** Slug of an internal markdown doc page (rendered by DocumentationPage). */
   slug?: string;
-  /** External destination: an in-app router path ('/hipaa') or an https URL. */
+  /** External destination: an in-app path ('/hipaa/') or an https URL. */
   href?: string;
   /** Meta description for a doc page. */
   description?: string;
@@ -52,7 +52,7 @@ export const DOCS_NAV: DocGroup[] = [
         description:
           "Send your app's errors to GlitchTip. It records each one as an issue with the full details and notifies you.",
       },
-      { href: "/sdkdocs", title: "SDK integration" },
+      { href: "/sdkdocs/", title: "SDK integration" },
       {
         slug: "performance",
         title: "Performance monitoring",
@@ -123,7 +123,7 @@ export const DOCS_NAV: DocGroup[] = [
         href: "https://app.glitchtip.com/api/docs",
         title: "API documentation",
       },
-      { href: "/hipaa", title: "HIPAA compliance" },
+      { href: "/hipaa/", title: "HIPAA compliance" },
     ],
   },
 ];
