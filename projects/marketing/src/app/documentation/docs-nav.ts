@@ -31,6 +31,10 @@ export const DOCS_NAV: DocGroup[] = [
           "Answers to common GlitchTip questions: cutting monthly event usage with sampling, GDPR compliance, and where we offer hosting.",
       },
       {
+        href: "https://app.glitchtip.com/register",
+        title: "Sign up for GlitchTip",
+      },
+      {
         slug: "getting-started",
         title: "Getting started",
         description:
