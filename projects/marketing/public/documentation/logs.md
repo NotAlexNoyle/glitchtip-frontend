@@ -20,12 +20,13 @@ The easiest way to send logs to GlitchTip is with an MIT sentry SDK. GlitchTip a
 
 ```python
 import sentry_sdk
+from sentry_sdk.integrations.logging import LoggingIntegration
 
 sentry_sdk.init(
     dsn="https://your-dsn@your-glitchtip.example.com/1",
     traces_sample_rate=0.01,  # 1% of transactions — adjust to your needs
     auto_session_tracking=False,  # GlitchTip does not support sessions
-    enable_logs=True,
+    integrations=[LoggingIntegration()],
 )
 ```
 
@@ -39,8 +40,6 @@ import * as Sentry from "@sentry/browser";
 Sentry.init({
   dsn: "https://your-dsn@your-glitchtip.example.com/1",
   tracesSampleRate: 0.01,
-  autoSessionTracking: false,
-  enableLogs: true,
 });
 ```
 

@@ -12,7 +12,7 @@ import * as Sentry from "@sentry/react-native";
 Sentry.init({
   dsn: "YOUR_DSN",
   tracesSampleRate: 0.01, // 1% of transactions
-  autoSessionTracking: false, // GlitchTip does not support sessions
+  enableAutoSessionTracking: false, // GlitchTip does not support sessions
 });
 ```
 

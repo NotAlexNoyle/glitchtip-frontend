@@ -6,7 +6,7 @@ Not sure which? Elestio, Pikapods, and Nodion all support GlitchTip via a revenu
 
 ## System Requirements
 
-GlitchTip requires PostgreSQL (14+) and a single service (or separate web and worker services for scaling). Valkey (or redis) 7+ is optional.
+GlitchTip requires PostgreSQL (15+) and a single service. Valkey (or redis) 7+ is optional.
 
 - Recommended system requirements: 512 MB RAM, x86 or arm64 CPU
 - Minimum system requirements: 256 MB RAM when using all-in-one setup. Careful configuration will allow 128 MB + swap.
@@ -151,7 +151,7 @@ Sign up and [run GlitchTip on RepoCloud](https://repocloud.io/?ref=ek83qs8).
 Installing GlitchTip with Helm for Kubernetes is a good option for high throughput sites and users who are very comfortable using Kubernetes.
 
 1. Add our Helm chart repo `helm repo add glitchtip https://gitlab.com/api/v4/projects/16325141/packages/helm/stable`
-2. Review our [values.yaml](https://gitlab.com/glitchtip/glitchtip-helm-chart/-/blob/master/values.yaml) and [values.sample.yaml](https://gitlab.com/glitchtip/glitchtip-helm-chart/-/blob/master/values.sample.yaml). At a minimum, decide if using helm postgresql and set env.secret.SECRET_KEY
+2. Review our [values.yaml](https://gitlab.com/glitchtip/glitchtip-helm-chart/-/blob/master/charts/glitchtip/values.yaml). At a minimum, decide if using helm postgresql and set glitchtip.secretKey
 3. Install the chart `helm install glitchtip glitchtip/glitchtip -f your-values.yaml`. You'll need to specify your own values.yml file or make use of `--set`.
 
 For postgresql, we recommend an externally managed database and providing only the `DATABASE_URL` environment variable.
@@ -160,17 +160,16 @@ For high availability, production servers we recommend using multiple Kubernetes
 
 ## Installing Without Docker
 
-This method is not recommended and assumes the reader knows how to deploy Django, background task workers, SSL, and a web server. It requires manual upgrades.
+This method is not recommended and assumes the reader knows how to deploy Django, SSL, and a web server. It requires manual upgrades.
 
 1. `git clone` or download the latest Django backend [release tag](https://gitlab.com/glitchtip/glitchtip-backend/-/tags). Take note of the version number.
 2. Download the latest frontend code at `wget https://gitlab.com/api/v4/projects/15449363/jobs/artifacts/<VERSION HERE>/download?job=build-assets -O assets.zip`. Replace the VERSION HERE with the same version from step 1. It must be exact, including the "v".
 3. Extract the zip file and move the `dist/glitchtip-frontend/browser` directory to the glitchtip-backend's dist folder. If you installed glitchtip to `/opt/glitchtip` then this might look like `unzip assets.zip; mv dist/glitchtip-frontend/browser /opt/glitchtip/dist`. Note the `mv` command will move the directory called "browser".
 4. Create a Python virtual environment (or other preferred way to run Python). Install [uv](https://docs.astral.sh/uv/) and run `uv sync` to install Python dependencies.
 5. Set required [environment variables](https://glitchtip.com/documentation/install/#configuration).
-6. Migrate the database with `./manage.py migrate`
+6. Migrate the database with `./manage.py init_database`
 7. Collect static files `./manage.py collectstatic`
 8. Configure the Django application with your favorite web server such as nginx or apache. Ensure SSL is configured. See `./bin/*` for run scripts to use or as examples.
-9. Start the background worker with your preferred init system. For example systemd or supervisor. See `./bin/run-worker` for the worker command.
 
 To upgrade, follow the same steps with the latest version tag. Include migrating the database and collectstatic.
 
@@ -194,8 +193,7 @@ Optional environment variables:
 - `VALKEY_SSL_CA_CERTS` Path to a PEM file containing the CA certificate used to verify the Valkey server's certificate. Required when connecting over TLS to a server with a self-signed or private CA. Mount the CA into the container and set this to its path (e.g. `/etc/ssl/certs/valkey-ca/ca.crt`).
 - `VALKEY_SSL_CERTFILE` / `VALKEY_SSL_KEYFILE` Paths to client certificate and key files, for mutual TLS (mTLS). Both must be set together. Only needed if the server requires client certificate authentication.
 - `VALKEY_SSL_CERT_REQS` Set to `none` to skip certificate verification entirely — encrypted but unvalidated. Useful for self-signed setups where mounting the CA isn't practical. Defaults to `required`.
-- `DATABASE_URL` Set PostgreSQL connect string. PostgreSQL 14 and above are supported.
-- `CACHE_URL` use alternative cache backend for django, defaults to `VALKEY_URL`
+- `DATABASE_URL` Set PostgreSQL connect string. PostgreSQL 15 and above are supported.
 - Content Security Policy (CSP) headers are enabled by default. In most cases there is no need to change these. However, you may add environment variables as documented in the [Django security documentation](https://docs.djangoproject.com/en/stable/ref/settings/#secure-csp) to modify them. GlitchTip supports setting these via environment variables using the `CSP_` prefix. For example, set `CSP_DEFAULT_SRC='self',scripts.example.com` to modify the default CSP header. Note the usage of comma separated values and single quotes on certain values such as 'self'.
 - `ENABLE_USER_REGISTRATION` (Default True) When True, any user will be able to register through the self-signup. When False, user self-signup is disabled after the first user is registered. Subsequent users must use social apps if enabled or be created by a superuser on the backend and organization invitations may only be sent to existing users.
 - `ENABLE_SOCIAL_APPS_USER_REGISTRATION` (Default `ENABLE_USER_REGISTRATION`) When True, any user will be able to register through social apps. When False, unregistered user login is disabled after the first user is registered. Subsequent users must use the self-signup or be created by a superuser on the backend.
@@ -209,9 +207,8 @@ Optional environment variables:
 - `CSRF_TRUSTED_ORIGINS` Comma-separated list of trusted origins for CSRF. Required when using a reverse proxy with a different domain.
 - `BASE_PATH` Set when running GlitchTip under a subpath (e.g. `/glitchtip`).
 - `PROXY_ENV` (Default False) Set to True to trust HTTP_PROXY, HTTPS_PROXY, and NO_PROXY environment variables.
-- `GLITCHTIP_EMBED_WORKER` (Default False) Run the background worker within the web server process instead of separately. Equivalent to `SERVER_ROLE=all_in_one`.
 - `SKIP_INIT` (Default False) Skip automatic database migrations and partition maintenance on startup. Useful in environments with pre/post upgrade hooks (e.g., the Helm chart sets this by default).
-- `LOG_LEVEL` (Default WARNING) Python log level. Set to `INFO` or `DEBUG` for troubleshooting.
+- `LOG_LEVEL` (Default INFO) Python log level. Set to `DEBUG` for troubleshooting.
 - `ENABLE_OBSERVABILITY_API` (Default False) Enable Prometheus metrics endpoint.
 
 ### Data Retention
@@ -251,7 +248,7 @@ GLITCHTIP_ENABLE_DUCKDB=true
 
 | Variable | Default | Description |
 |---|---|---|
-| `DUCKDB_MEMORY_LIMIT` | `128MB` | Memory limit for DuckDB queries. Prevents OOM during archival by spilling to disk. Set to empty string to disable. |
+| `DUCKDB_MEMORY_LIMIT` | 25% of memory, up to `256MB` | Memory limit for DuckDB queries. Prevents OOM during archival by spilling to disk. Set to empty string to disable. |
 | `DUCKDB_TEMP_DIRECTORY` | `/tmp` | Writable directory for DuckDB spill-to-disk |
 
 **Cleanup:**
@@ -278,11 +275,9 @@ By default, Valkey is used for the task queue, cache, and sessions. Valkey data 
 
 - `SESSION_COOKIE_AGE` The age of session cookies, in seconds. Defaults to [Django default](https://docs.djangoproject.com/en/4.0/ref/settings/#std-setting-SESSION_COOKIE_AGE)
 
-Sentinel is supported for high availability. Set `CACHE_SENTINEL_URL` to override the cache location with a sentinel topology. The task queue (django-vtasks) reuses the cache connection, so no separate broker configuration is needed.
+Sentinel is supported for high availability. Set `VALKEY_URL` to a sentinel URL. The task queue (django-vtasks) reuses the cache connection, so no separate broker configuration is needed.
 
-- `CACHE_SENTINEL_URL` Set to host:port of the sentinel instance(s). Comma-separated for multiple. Do not include the protocol nor password. For example `valkey:26379` or `sentinel1:26379,sentinel2:26379`.
-- `CACHE_SENTINEL_SERVICE_NAME` (Default `mymaster`) Sentinel service name.
-- `CACHE_SENTINEL_DB` (Default 0) Sentinel database number.
+- `VALKEY_URL` Format `sentinel://host:port/service_name/db`. Comma-separated hosts for multiple. For example `sentinel://valkey:26379/mymaster/0` or `sentinel://sentinel1:26379,sentinel2:26379/mymaster/0`.
 
 ### PostgreSQL tuning
 

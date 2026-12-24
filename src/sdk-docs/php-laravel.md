@@ -15,6 +15,18 @@ This adds to your `.env` file:
 - `SENTRY_LARAVEL_DSN` — Your GlitchTip DSN
 - `SENTRY_TRACES_SAMPLE_RATE` — Transaction sampling rate (use `0.01` for 1%)
 
+On Laravel 11 and later, report unhandled exceptions in `bootstrap/app.php`:
+
+```php
+use Sentry\Laravel\Integration;
+
+return Application::configure(basePath: dirname(__DIR__))
+    // ...
+    ->withExceptions(function (Exceptions $exceptions) {
+        Integration::handles($exceptions);
+    })->create();
+```
+
 Verify your setup with a test route:
 
 ```php

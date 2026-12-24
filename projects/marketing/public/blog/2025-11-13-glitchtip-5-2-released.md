@@ -40,7 +40,7 @@ GitLab user tytan652 contributed a highly requested feature to control social au
 
 GitLab user vanschelven, from Bugsink, notified us of a new DOS mitigation in brotli. Our Renovate bot updated brotli and core contributor bufke applied the fix. Our existing mitigation already limited memory usage to under 1GB, but this patch greatly improves it. Users concerned about DOS attacks should upgrade as soon as possible. Read me about the brotli DOS vulnerability and mitigation [here](https://github.com/advisories/GHSA-2qfp-q593-8484).
 
-See a full list of contributors on our [GlitchTip group](https://gitlab.com/groups/glitchtip/-/contribution_analytics?start_date=2025-08-07) on GitLab. Thank you to all contributors, especially those making the more important and less headline worthy changes that make GlitchTip better!
+See everyone who contributed in the [backend](https://gitlab.com/glitchtip/glitchtip-backend/-/graphs/master) and [frontend](https://gitlab.com/glitchtip/glitchtip-frontend/-/graphs/master) contributor graphs on GitLab. Thank you to all contributors, especially those making the more important and less headline worthy changes that make GlitchTip better!
 
 ## Helm migrate away from Bitnami images
 
