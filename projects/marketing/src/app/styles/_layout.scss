@@ -3,3 +3,13 @@
   width: min(100% - 2 * var(--mkt-pad), #{$max});
   margin-inline: auto;
 }
+
+// A section that opens on a hairline with its eyebrow h2, like a newspaper section.
+@mixin section-opener($eyebrow-gap: var(--gt-space-5)) {
+  padding-top: var(--gt-space-5);
+  border-top: 1px solid var(--mat-sys-outline-variant);
+
+  > h2 {
+    margin: 0 0 $eyebrow-gap;
+  }
+}

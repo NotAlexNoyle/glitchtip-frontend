@@ -1,0 +1,51 @@
+@use "controls";
+
+// Search is an outlined field like every other input, so it reads as the
+// place to type, and a fill can't be mistaken for a hovered control.
+.gt-filter-search {
+  display: flex;
+  align-items: center;
+  gap: var(--gt-space-1, 4px);
+  @include controls.outlined-input;
+  padding-inline-start: var(--gt-space-2, 8px);
+  background: var(--mat-sys-surface);
+
+  .gt-bar-divider {
+    margin-inline: 0;
+  }
+
+  .gt-filter-search__icon {
+    @include controls.icon-size(18px);
+    flex: none;
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  .gt-filter-search__input {
+    @include controls.bare-input;
+
+    &::placeholder {
+      color: var(--mat-sys-on-surface-variant);
+    }
+
+    // type="search" keeps the phone keyboard's Search key; drop the browser's
+    // own clear glyph, which the theme can't style.
+    &::-webkit-search-cancel-button {
+      appearance: none;
+    }
+  }
+
+  // Clear filters sits in the field's own spare room, so nothing shifts.
+  .gt-filter-search__clear {
+    @include controls.icon-button-size(28px, 18px);
+    flex: none;
+    // The glyph lands 8px from the edge, mirroring the search icon.
+    margin-inline-end: 3px;
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  // Syntax help is link text, not a ? icon: the ? is Help & Support in the nav.
+  .gt-filter-search__syntax {
+    flex: none;
+    color: var(--mat-sys-on-surface);
+  }
+}

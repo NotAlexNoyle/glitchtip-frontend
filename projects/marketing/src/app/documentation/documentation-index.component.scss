@@ -1,20 +1,137 @@
+@use "../../../../../src/assets/styles/variables" as vars;
 @use "../../../../../src/assets/styles/controls" as controls;
+@use "../styles/link-run" as link;
+@use "../styles/layout";
+
 .doc-landing__lede {
   max-width: 62ch;
   color: var(--mat-sys-on-surface-variant);
 }
 
+// Space between the page sections.
+.doc-paths,
+.doc-quickstart,
+.doc-browse {
+  margin-top: var(--gt-space-7);
+}
+
+.doc-quickstart,
+.doc-browse {
+  @include layout.section-opener;
+}
+
+// Hosted and self-hosted side by side, each under its own rule.
+.doc-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gt-space-6);
+
+  @media screen and (max-width: vars.$small) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.doc-path {
+  display: flex;
+  flex-direction: column;
+  @include layout.section-opener(var(--gt-space-3));
+}
+
+.doc-path__title {
+  margin: 0;
+  font: var(--mat-sys-title-large);
+  font-weight: 500;
+  color: var(--mat-sys-on-surface);
+}
+
+.doc-path__body {
+  max-width: 44ch;
+  margin: var(--gt-space-2) 0 var(--gt-space-5);
+  font: var(--mat-sys-body-large);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.doc-path__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gt-space-3) var(--gt-space-5);
+  margin-top: auto;
+}
+
+.doc-path__installs {
+  @include link.link-run;
+  align-items: baseline;
+  flex-basis: 100%;
+  font: var(--mat-sys-label-large);
+}
+
+.doc-path__installs-label {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.doc-path__link {
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-on-surface);
+
+  &::after {
+    content: " \2192";
+  }
+}
+
+// Three numbered steps, one per row.
+.doc-steps {
+  display: grid;
+  gap: var(--gt-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-step {
+  display: grid;
+  grid-template-columns: var(--gt-space-6) minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.doc-step__n {
+  font: var(--mat-sys-title-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.doc-step__title {
+  font: var(--mat-sys-title-medium);
+  font-weight: 500;
+  color: var(--mat-sys-on-surface);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.doc-step__body {
+  max-width: 62ch;
+  margin: var(--gt-space-1) 0 0;
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.doc-sdks {
+  @include link.link-run;
+  margin-top: var(--gt-space-3);
+}
+
 .doc-landing__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  // Four groups fit one row beside the rail.
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--gt-space-5);
-  margin-top: var(--gt-space-6);
 }
 
 .doc-card {
-  padding: var(--gt-space-5) 0;
-
-  h2 {
+  h3 {
     // Type comes from the .marketing-small-heading tier on the element.
     margin: 0 0 var(--gt-space-1);
   }
@@ -32,7 +149,13 @@
   }
 
   li {
-    margin: var(--gt-space-2) 0;
+    margin: var(--gt-space-3) 0;
+  }
+
+  .doc-card__blurb {
+    display: block;
+    font: var(--mat-sys-body-small);
+    color: var(--mat-sys-on-surface-variant);
   }
 
   a {

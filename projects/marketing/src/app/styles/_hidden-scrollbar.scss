@@ -6,3 +6,13 @@
     display: none;
   }
 }
+
+// A thin, low-contrast scrollbar for long side lists, so it's clear they scroll.
+@mixin quiet-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--mat-sys-outline-variant) transparent;
+
+  &:hover {
+    scrollbar-color: var(--mat-sys-outline) transparent;
+  }
+}

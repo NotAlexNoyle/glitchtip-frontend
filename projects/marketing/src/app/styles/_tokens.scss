@@ -24,6 +24,9 @@
   // Minimum touch target for icon buttons and other small controls.
   --mkt-tap: #{touch.$target};
 
+  // Docs shell: the nav rail pinned to the left edge, like the product's sidenav.
+  --mkt-docs-rail: 280px;
+  --mkt-container-docs: 1120px; // page plus on-this-page list, beside the rail
   // Post cover: dateline and headline beside subway bands. Type scales with the cover, not the page.
   --mkt-cover-height: clamp(240px, 26vw, 300px);
   --mkt-cover-title: clamp(26px, 4.4cqi, 44px);

@@ -6,16 +6,15 @@
 // Between the nav and the page.
 $docs-gutter: clamp(var(--gt-space-5), 4vw, var(--gt-space-7));
 
+// The product's frame: a nav rail pinned left, the page beside it; narrow screens use the page frame.
 .docs {
-  @include container;
   min-height: 60vh;
-  padding: var(--mkt-page-top) 0 var(--mkt-section);
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr);
-  gap: $docs-gutter;
+  grid-template-columns: var(--mkt-docs-rail) minmax(0, 1fr);
 
   @media screen and (max-width: vars.$medium) {
     display: block;
+    @include container;
   }
 }
 
@@ -48,8 +47,7 @@ $docs-gutter: clamp(var(--gt-space-5), 4vw, var(--gt-space-7));
   }
 }
 
-// Breadcrumb (shared idiom with the blog post). Kept to a single line inside the
-// sub-bar: it scrolls horizontally rather than wrapping on narrow screens.
+// One line in the sub-bar: it scrolls sideways rather than wrapping on narrow screens.
 .doc-crumbs {
   display: flex;
   align-items: center;
@@ -83,13 +81,16 @@ $docs-gutter: clamp(var(--gt-space-5), 4vw, var(--gt-space-7));
 .docs__sidebar {
   @media screen and (min-width: vars.$medium + 1px) {
     position: sticky;
-    top: 84px;
+    top: 64px; // under the sticky toolbar
     align-self: start;
-    max-height: calc(100vh - 104px);
+    height: calc(100vh - 64px);
+    padding: var(--mkt-page-top) var(--gt-space-4) var(--gt-space-6);
     overflow-y: auto;
     overscroll-behavior: contain;
+    background: var(--mat-sys-surface-container);
+    border-right: 1px solid var(--mat-sys-outline-variant);
 
-    @include hidden-scrollbar;
+    @include quiet-scrollbar;
   }
 
   @media screen and (max-width: vars.$medium) {
@@ -195,11 +196,19 @@ $docs-gutter: clamp(var(--gt-space-5), 4vw, var(--gt-space-7));
 
 .docs__main {
   min-width: 0;
+  padding-block: var(--mkt-page-top) var(--mkt-section);
 
-  // Hairline rule separating the nav from the content. Lives on the (tall) main
-  // column so it runs the full content height, not just the short sticky aside.
   @media screen and (min-width: vars.$medium + 1px) {
-    border-left: 1px solid var(--mat-sys-outline-variant);
-    padding-left: $docs-gutter;
+    padding-inline: $docs-gutter;
+
+    > :not(router-outlet) {
+      display: block;
+      max-width: var(--mkt-container-docs);
+    }
+
+    // No breadcrumb (docs home): drop the empty row so the title lines up with other pages.
+    > .docs__subbar:not(:has(.doc-crumbs)) {
+      display: none;
+    }
   }
 }

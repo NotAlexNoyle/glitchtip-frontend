@@ -4,12 +4,21 @@ import {
   ElementRef,
   OnInit,
   afterNextRender,
+  computed,
   inject,
   signal,
   ChangeDetectionStrategy,
 } from "@angular/core";
-import { ViewportScroller } from "@angular/common";
-import { RouterLink, RouterOutlet } from "@angular/router";
+import { toSignal } from "@angular/core/rxjs-interop";
+import { filter, map } from "rxjs";
+import { Location, ViewportScroller } from "@angular/common";
+import {
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from "@angular/router";
 import { LinksService } from "./links.service";
 import { MatToolbar } from "@angular/material/toolbar";
 import { MatButtonModule } from "@angular/material/button";
@@ -22,6 +31,7 @@ import { fadeInLazyImages } from "./shared/lazy-image-fade";
   imports: [
     RouterOutlet,
     RouterLink,
+    RouterLinkActive,
     MatToolbar,
     MatButtonModule,
     MatIconModule,
@@ -42,6 +52,20 @@ export class AppComponent implements OnInit {
   registerLink = this.links.registerLink;
   loginLink = this.links.loginLink;
   mobileMenuOpen = signal(false);
+
+  // SDK guides live in the docs shell, so they count as Documentation too.
+  private router = inject(Router);
+  private url = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.router.url),
+    ),
+    // Before the first navigation ends, router.url is "/"; the location has the real path.
+    { initialValue: inject(Location).path() },
+  );
+  protected readonly inDocs = computed(() =>
+    /^\/(documentation|sdkdocs)(\/|$|[?#])/.test(this.url()),
+  );
 
   constructor() {
     afterNextRender(() =>

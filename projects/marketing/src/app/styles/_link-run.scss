@@ -1,0 +1,17 @@
+// A wrapping run of plain links, like the quickstart's SDK row.
+@mixin link-run {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gt-space-2) var(--gt-space-4);
+  margin: 0;
+  font: var(--mat-sys-body-medium);
+
+  a {
+    color: var(--mat-sys-on-surface);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

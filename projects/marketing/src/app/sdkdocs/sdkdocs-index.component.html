@@ -1,30 +1,86 @@
-<mkt-page-shell>
-  <div class="centered-block">
-    <h1 class="fancy marketing-heading">SDK Documentation</h1>
-    <p class="marketing-body">
-      After you have created a GlitchTip account, you will need to install an
-      SDK in order to connect your project to GlitchTip so that your site can
-      report events to us. These instructions will help you install the SDK.
-    </p>
-    <ul class="unstyled">
-      @for (platform of platforms; track platform.id) {
-        <li>
-          <h2 class="marketing-title">{{ platform.name }}</h2>
-          <ul>
-            @for (integration of platform.integrations; track integration.id) {
-              <li>
-                <a [routerLink]="[integration.id]">{{ integration.name }}</a>
-              </li>
-            }
-          </ul>
-        </li>
-      }
-    </ul>
-    <h2 class="marketing-small-heading">Can't find your platform?</h2>
-    <p class="marketing-body">
-      See our
-      <a [routerLink]="['all-sdks']">general SDK setup instructions</a> for
-      getting started with any Sentry-compatible SDK.
-    </p>
+<div class="sdk-index">
+  <h1 class="fancy marketing-heading">SDK documentation</h1>
+  <p class="marketing-body sdk-index__lede">
+    Pick your platform. Each guide installs the open source SDK and points it at
+    your project's DSN. No account yet?
+    <a [href]="registerLink">Create a free account</a> or
+    <a routerLink="/documentation/install/">self-host</a>.
+  </p>
+
+  <div class="sdk-filter">
+    <!-- The field's tooltip and overlay code stays off the first paint. -->
+    @defer (on idle) {
+      <form
+        gtFilterSearch
+        [formGroup]="searchForm"
+        [control]="searchForm.controls.query"
+        label="Filter platforms"
+        placeholder="Filter platforms"
+        (cleared)="searchForm.reset()"
+      ></form>
+    } @placeholder {
+      <div class="gt-filter-search">
+        <mat-icon class="gt-filter-search__icon" aria-hidden="true"
+          >search</mat-icon
+        >
+        <input
+          class="gt-filter-search__input"
+          type="search"
+          aria-label="Filter platforms"
+          placeholder="Filter platforms"
+          readonly
+        />
+      </div>
+    }
+    <span class="sdk-filter__count" aria-live="polite"
+      >{{ count() }} {{ count() === 1 ? "guide" : "guides" }}</span
+    >
   </div>
-</mkt-page-shell>
+
+  @if (!query()) {
+    <section class="sdk-section" aria-labelledby="sdk-popular-title">
+      <h2 id="sdk-popular-title" class="marketing-eyebrow">Popular</h2>
+      <p class="sdk-popular">
+        @for (sdk of popular; track sdk.slug) {
+          <a [routerLink]="sdk.slug">{{ sdk.name }}</a>
+        }
+      </p>
+    </section>
+  }
+
+  <section class="sdk-section" aria-labelledby="sdk-all-title">
+    <h2 id="sdk-all-title" class="marketing-eyebrow">All platforms</h2>
+    @if (rows().length) {
+      <ul class="sdk-rows">
+        @for (row of rows(); track row.id) {
+          <li class="sdk-row" [id]="row.id">
+            @if (row.base) {
+              <a class="sdk-row__name" [routerLink]="row.base.id">{{
+                row.name
+              }}</a>
+            } @else {
+              <span class="sdk-row__name">{{ row.name }}</span>
+            }
+            @if (row.frameworks.length) {
+              <p class="sdk-row__guides">
+                @for (guide of row.frameworks; track guide.id) {
+                  <a [routerLink]="guide.id">{{ guide.name }}</a>
+                }
+              </p>
+            }
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="sdk-index__empty">No platform matches "{{ query() }}".</p>
+    }
+  </section>
+
+  <section class="sdk-section">
+    <h2 class="marketing-eyebrow">Can't find your platform?</h2>
+    <p class="sdk-index__fallback">
+      Any Sentry-compatible SDK works with GlitchTip. See the
+      <a [routerLink]="['all-sdks']">general SDK setup instructions</a>.
+    </p>
+  </section>
+</div>

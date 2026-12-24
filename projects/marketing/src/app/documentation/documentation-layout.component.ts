@@ -77,7 +77,9 @@ export class DocumentationLayoutComponent {
       leaf = leaf.firstChild;
     }
     const slug = leaf?.snapshot?.params?.["slug"];
-    this.crumb.set(slug ? (findDoc(slug) ?? null) : null);
+    // SDK guides share this shell but are not doc pages.
+    const isDoc = this.router.url.startsWith("/documentation");
+    this.crumb.set(slug && isDoc ? (findDoc(slug) ?? null) : null);
   }
 
   protected isGroupOpen(title: string): boolean {
