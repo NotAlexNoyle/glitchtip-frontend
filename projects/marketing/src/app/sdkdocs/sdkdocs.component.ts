@@ -1,12 +1,15 @@
+import { isPlatformBrowser } from "@angular/common";
 import {
-  AfterViewChecked,
   Component,
+  ElementRef,
   OnInit,
+  PLATFORM_ID,
   ViewEncapsulation,
   inject,
   ChangeDetectionStrategy,
 } from "@angular/core";
 
+import { addCodeCopyButtons } from "../shared/code-copy";
 import { HighlightService } from "../shared/highlight.service";
 import { MarkdownComponent } from "../shared/markdown/markdown.component";
 import { ActivatedRoute } from "@angular/router";
@@ -21,17 +24,15 @@ import { flattenedPlatforms } from "src/app/settings/projects/new-project/platfo
   changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.Emulated,
 })
-export class SDKDocsComponent implements AfterViewChecked, OnInit {
+export class SDKDocsComponent implements OnInit {
   private highlightService = inject(HighlightService);
   private route = inject(ActivatedRoute);
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private platformId = inject(PLATFORM_ID);
 
   slug: string | null = null;
   title?: string;
   notFound = false;
-
-  ngAfterViewChecked() {
-    this.highlightService.highlightAll();
-  }
 
   ngOnInit() {
     const { params, data } = this.route.snapshot;
@@ -41,5 +42,13 @@ export class SDKDocsComponent implements AfterViewChecked, OnInit {
     this.title = flattenedPlatforms.find(
       (platform) => platform.id === sdk,
     )?.name;
+  }
+
+  onReady() {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    this.highlightService.highlightAll();
+    addCodeCopyButtons(this.host.nativeElement);
   }
 }
