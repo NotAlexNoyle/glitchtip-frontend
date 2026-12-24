@@ -1,0 +1,91 @@
+@use "../../../../../src/assets/styles/variables" as vars;
+@use "../styles/link-run" as link;
+@use "../styles/layout";
+
+.sdk-index__lede {
+  max-width: 62ch;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.sdk-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gt-space-3) var(--gt-space-4);
+  margin-top: var(--gt-space-6);
+}
+
+// The product's search field, at a width that fits the column.
+.sdk-filter > .gt-filter-search {
+  flex: 0 1 360px;
+}
+
+.sdk-filter__count {
+  font: var(--mat-sys-label-large);
+  font-variant-numeric: tabular-nums;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.sdk-section {
+  margin-top: var(--gt-space-7);
+  @include layout.section-opener;
+}
+
+.sdk-popular {
+  @include link.link-run;
+  font: var(--mat-sys-body-large);
+}
+
+.sdk-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Language on the left, its frameworks as one wrapping run on the right.
+.sdk-row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: var(--gt-space-1) var(--gt-space-5);
+  align-items: baseline;
+  padding: var(--gt-space-3) 0;
+
+  & + & {
+    border-top: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  @media screen and (max-width: vars.$small) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sdk-row__name {
+  font: var(--mat-sys-title-medium);
+  font-weight: 500;
+  color: var(--mat-sys-on-surface);
+  text-decoration: none;
+
+  &:is(a):hover {
+    text-decoration: underline;
+  }
+}
+
+.sdk-row__guides {
+  @include link.link-run;
+  font: var(--mat-sys-body-large);
+
+  a {
+    color: var(--mat-sys-on-surface-variant);
+
+    &:hover {
+      color: var(--mat-sys-on-surface);
+    }
+  }
+}
+
+.sdk-index__empty,
+.sdk-index__fallback {
+  margin: 0;
+  font: var(--mat-sys-body-large);
+  color: var(--mat-sys-on-surface-variant);
+}

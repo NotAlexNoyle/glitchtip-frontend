@@ -47,11 +47,16 @@
                     (click)="navOpen.set(false)"
                     ><span matListItemTitle>{{ item.title }}</span></a
                   >
+                } @else if (item.route) {
+                  <a
+                    mat-list-item
+                    [routerLink]="item.route"
+                    routerLinkActive="mdc-list-item--activated"
+                    (click)="navOpen.set(false)"
+                    ><span matListItemTitle>{{ item.title }}</span></a
+                  >
                 } @else {
-                  <!-- Anything without a slug lives outside the docs shell (the
-                       separate /sdkdocs section, /hipaa, or an external URL), so
-                       it opens in a new tab: the docs stay put as the way back,
-                       and the open_in_new marker sets that expectation. -->
+                  <!-- Outside the docs shell (/hipaa or external): a new tab keeps the docs as the way back. -->
                   <a
                     mat-list-item
                     [href]="item.href"

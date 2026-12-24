@@ -1,42 +1,142 @@
 <div class="doc-landing">
   <h1 class="fancy marketing-heading">Documentation</h1>
   <p class="marketing-body doc-landing__lede">
-    Everything you need to run GlitchTip: error tracking, performance and uptime
-    monitoring, self-hosting, and contributing. Pick a guide below or use the
-    navigation to jump straight in.
+    Set up error tracking, performance and uptime monitoring for your app,
+    hosted by us or on your own server.
   </p>
 
-  <div class="doc-landing__grid">
-    @for (group of nav; track group.title) {
-      <section class="doc-card">
-        <h2 class="marketing-small-heading">{{ group.title }}</h2>
-        <p class="doc-card__summary">{{ group.summary }}</p>
-        <ul>
-          @for (item of group.items; track item.title) {
-            <li>
-              @if (item.slug) {
-                <a [routerLink]="['/documentation', item.slug]">{{
-                  item.title
-                }}</a>
-              } @else {
-                <!-- Leaves the docs section (separate /sdkdocs, /hipaa, or an
-                     external URL): open in a new tab so this page stays as the
-                     way back, marked with the shared open_in_new icon. -->
-                <a
-                  class="doc-card__ext"
-                  [href]="item.href"
-                  target="_blank"
-                  rel="noopener"
-                  >{{ item.title
-                  }}<mat-icon class="doc-card__ext-icon"
-                    >open_in_new</mat-icon
-                  ></a
-                >
-              }
-            </li>
+  <!-- The two ways in: each path ends in one clear next step. -->
+  <div class="doc-paths">
+    <section class="doc-path" aria-labelledby="doc-path-hosted">
+      <h2 id="doc-path-hosted" class="marketing-eyebrow">Hosted</h2>
+      <p class="doc-path__title">Use GlitchTip in the cloud</p>
+      <p class="doc-path__body">
+        We run it for you, in the US or the EU. Start free and upgrade when you
+        need more.
+      </p>
+      <div class="doc-path__actions">
+        <a mat-flat-button color="primary" [href]="registerLink"
+          >Create a free account</a
+        >
+        <a class="doc-path__link" routerLink="/pricing/">See pricing</a>
+      </div>
+    </section>
+    <section class="doc-path" aria-labelledby="doc-path-self">
+      <h2 id="doc-path-self" class="marketing-eyebrow">Self-hosted</h2>
+      <p class="doc-path__title">Run it on your own server</p>
+      <p class="doc-path__body">
+        Open source and free to run. Self-host plans add support and fund
+        development.
+      </p>
+      <!-- Straight to the install section, skipping a click on the busiest docs page. -->
+      <div class="doc-path__actions">
+        <p class="doc-path__installs">
+          <span class="doc-path__installs-label">Install with</span>
+          @for (method of installs; track method.fragment) {
+            <a
+              routerLink="/documentation/install/"
+              [fragment]="method.fragment"
+              >{{ method.name }}</a
+            >
           }
-        </ul>
-      </section>
-    }
+        </p>
+        <a
+          class="doc-path__link"
+          routerLink="/pricing/"
+          [queryParams]="{ plan: 'self-hosted' }"
+          >Self-host plans</a
+        >
+      </div>
+    </section>
   </div>
+
+  <section class="doc-quickstart" aria-labelledby="doc-quickstart-title">
+    <h2 id="doc-quickstart-title" class="marketing-eyebrow"> Quickstart </h2>
+    <ol class="doc-steps">
+      <li class="doc-step">
+        <span class="doc-step__n" aria-hidden="true">1</span>
+        <div>
+          <a
+            class="doc-step__title"
+            routerLink="/documentation/getting-started/"
+            >Create a project</a
+          >
+          <p class="doc-step__body">
+            <a [href]="registerLink">Create a free account</a> or use your own
+            server. The project gives you a DSN, the address your app reports
+            to.
+          </p>
+        </div>
+      </li>
+      <li class="doc-step">
+        <span class="doc-step__n" aria-hidden="true">2</span>
+        <div>
+          <a class="doc-step__title" routerLink="/sdkdocs/">Install an SDK</a>
+          <p class="doc-step__body">
+            Use the open source SDK for your language and paste in the DSN. No
+            GlitchTip package needed.
+          </p>
+          <p class="doc-sdks">
+            @for (sdk of sdks; track sdk.slug) {
+              <a [routerLink]="['/sdkdocs', sdk.slug]">{{ sdk.name }}</a>
+            }
+            <a routerLink="/sdkdocs/">All SDKs &#8594;</a>
+          </p>
+        </div>
+      </li>
+      <li class="doc-step">
+        <span class="doc-step__n" aria-hidden="true">3</span>
+        <div>
+          <a
+            class="doc-step__title"
+            routerLink="/documentation/error-tracking/"
+            fragment="try-it-out"
+            >Send a test error</a
+          >
+          <p class="doc-step__body">
+            Raise one on purpose. It shows up as an issue with its stack trace,
+            grouped with any repeats.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="doc-browse" aria-labelledby="doc-browse-title">
+    <h2 id="doc-browse-title" class="marketing-eyebrow">All guides</h2>
+    <div class="doc-landing__grid">
+      @for (group of nav; track group.title) {
+        <section class="doc-card">
+          <h3 class="marketing-small-heading">{{ group.title }}</h3>
+          <p class="doc-card__summary">{{ group.summary }}</p>
+          <ul>
+            @for (item of group.items; track item.title) {
+              <li>
+                @if (item.slug) {
+                  <a [routerLink]="['/documentation', item.slug]">{{
+                    item.title
+                  }}</a>
+                } @else if (item.route) {
+                  <a [routerLink]="item.route">{{ item.title }}</a>
+                } @else {
+                  <!-- Leaves the docs section: new tab, so this page stays as the way back. -->
+                  <a
+                    class="doc-card__ext"
+                    [href]="item.href"
+                    target="_blank"
+                    rel="noopener"
+                    >{{ item.title
+                    }}<mat-icon class="doc-card__ext-icon"
+                      >open_in_new</mat-icon
+                    ></a
+                  >
+                }
+                <span class="doc-card__blurb">{{ item.blurb }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  </section>
 </div>

@@ -3,6 +3,7 @@ import { flattenedPlatforms } from "src/app/settings/projects/new-project/platfo
 import { NOT_FOUND_SEO, PageSeo } from "../shared/seo.service";
 import { SDKDocsIndexComponent } from "./sdkdocs-index.component";
 import { SDKDocsComponent } from "./sdkdocs.component";
+import { DocumentationLayoutComponent } from "../documentation/documentation-layout.component";
 
 const sdkSeo: ResolveFn<PageSeo> = (route) => {
   const sdk = route.paramMap.get("slug");
@@ -26,11 +27,17 @@ const sdkSeo: ResolveFn<PageSeo> = (route) => {
 export default [
   {
     path: "",
-    component: SDKDocsIndexComponent,
-    data: {
-      description:
-        "Set up a sentry SDK to send your app's errors and performance data to GlitchTip. Guides for JavaScript, Python, PHP, Ruby, Go, and more.",
-    },
+    component: DocumentationLayoutComponent,
+    children: [
+      {
+        path: "",
+        component: SDKDocsIndexComponent,
+        data: {
+          description:
+            "Set up a sentry SDK to send your app's errors and performance data to GlitchTip. Guides for JavaScript, Python, PHP, Ruby, Go, and more.",
+        },
+      },
+      { path: ":slug", component: SDKDocsComponent, resolve: { seo: sdkSeo } },
+    ],
   },
-  { path: ":slug", component: SDKDocsComponent, resolve: { seo: sdkSeo } },
 ] as Route[];

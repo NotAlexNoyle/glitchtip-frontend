@@ -87,10 +87,20 @@ $bar-height: 64px;
   // Bar and footer links are controls: label-large, as the product's nav.
   .nav-center a {
     font: var(--mat-sys-label-large);
-    color: var(--mat-sys-on-surface-variant);
+    // A step lighter than on-surface-variant so the current page stands out; still AA.
+    color: color-mix(
+      in srgb,
+      var(--mat-sys-on-surface-variant) 78%,
+      var(--mat-sys-surface)
+    );
     text-decoration: none;
 
     &:hover {
+      color: var(--mat-sys-on-surface);
+    }
+
+    // The current page is just full-strength text; red stays for actions.
+    &.is-current {
       color: var(--mat-sys-on-surface);
     }
   }

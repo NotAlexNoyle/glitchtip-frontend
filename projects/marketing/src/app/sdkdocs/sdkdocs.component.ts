@@ -12,14 +12,14 @@ import {
 import { addCodeCopyButtons } from "../shared/code-copy";
 import { HighlightService } from "../shared/highlight.service";
 import { MarkdownComponent } from "../shared/markdown/markdown.component";
-import { ActivatedRoute } from "@angular/router";
-import { PageShellComponent } from "../shared/page-shell/page-shell.component";
+import { ActivatedRoute, RouterLink } from "@angular/router";
 import { NotFoundComponent } from "../shared/not-found/not-found.component";
 import { flattenedPlatforms } from "src/app/settings/projects/new-project/platform-picker/platforms-for-picker";
 
 @Component({
-  imports: [MarkdownComponent, PageShellComponent, NotFoundComponent],
+  imports: [MarkdownComponent, NotFoundComponent, RouterLink],
   templateUrl: "./sdkdocs.component.html",
+  styleUrl: "./sdkdocs.component.scss",
   preserveWhitespaces: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.Emulated,

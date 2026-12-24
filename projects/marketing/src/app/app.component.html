@@ -10,13 +10,32 @@
       />
     </a>
     <div class="nav-center">
-      <a [routerLink]="['pricing']">Pricing</a>
-      <a [routerLink]="['blog']">Blog</a>
-      <a [routerLink]="['documentation']">
+      <a
+        [routerLink]="['pricing']"
+        routerLinkActive="is-current"
+        ariaCurrentWhenActive="page"
+        >Pricing</a
+      >
+      <a
+        [routerLink]="['blog']"
+        routerLinkActive="is-current"
+        ariaCurrentWhenActive="page"
+        >Blog</a
+      >
+      <a
+        [routerLink]="['documentation']"
+        [class.is-current]="inDocs()"
+        [attr.aria-current]="inDocs() ? 'page' : null"
+      >
         <span class="u-hidden-mobile">Documentation</span>
         <span class="u-visible-mobile">Docs</span>
       </a>
-      <a [routerLink]="['support']">Support</a>
+      <a
+        [routerLink]="['support']"
+        routerLinkActive="is-current"
+        ariaCurrentWhenActive="page"
+        >Support</a
+      >
     </div>
     <div class="nav-divider"></div>
     <div class="nav-right">
