@@ -1,4 +1,4 @@
-import { DatePipe, isPlatformBrowser } from "@angular/common";
+import { isPlatformBrowser } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import {
   Component,
@@ -19,6 +19,8 @@ import { MarkdownComponent } from "../shared/markdown/markdown.component";
 import { HighlightService } from "../shared/highlight.service";
 import { BlogPost } from "./blog-post.resolver";
 import { NotFoundComponent } from "../shared/not-found/not-found.component";
+import { PostCoverComponent } from "../shared/post-cover/post-cover.component";
+import { PostBylineComponent } from "../shared/post-byline/post-byline.component";
 
 interface BlogRef {
   title: string;
@@ -33,8 +35,9 @@ interface BlogRef {
     MarkdownComponent,
     PageShellComponent,
     RouterLink,
-    DatePipe,
     NotFoundComponent,
+    PostCoverComponent,
+    PostBylineComponent,
   ],
   templateUrl: "./blog-post.component.html",
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -55,8 +58,15 @@ export class BlogPostComponent implements OnInit {
   protected readonly title = computed(() => this.post().title);
   protected readonly cleanedMarkdown = computed(() => this.post().markdown);
   protected readonly postDate = computed(() => this.post().publishedTime);
+  protected readonly description = computed(() => this.post().description);
+  protected readonly author = computed(() => this.post().author);
+  // At about 230 words a minute, rounded up.
+  protected readonly readingMinutes = computed(() => {
+    const words = this.post().markdown.split(/\s+/).filter(Boolean).length;
+    return words ? Math.max(1, Math.ceil(words / 230)) : undefined;
+  });
 
-  private readonly slug = toSignal(
+  protected readonly slug = toSignal(
     this.route.paramMap.pipe(map((params) => params.get("slug") ?? "")),
     { requireSync: true },
   );

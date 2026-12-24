@@ -460,6 +460,52 @@ th {
   }
 }
 
+// Link back to a section index, above a page title.
+.mkt-back {
+  display: block;
+  width: fit-content;
+  margin-bottom: var(--gt-space-3);
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--mat-sys-on-surface);
+    text-decoration: underline;
+  }
+}
+
+// Breadcrumb trail above a page title; the current page truncates to one line.
+.mkt-crumbs {
+  display: flex;
+  gap: var(--gt-space-2);
+  margin-bottom: var(--gt-space-3);
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+  white-space: nowrap;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--mat-sys-on-surface);
+      text-decoration: underline;
+    }
+  }
+}
+
+.mkt-crumbs__sep {
+  opacity: 0.5;
+}
+
+.mkt-crumbs__current {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--mat-sys-on-surface);
+}
+
 // Prev/next pager (blog posts, docs pages).
 .mkt-pager {
   display: flex;

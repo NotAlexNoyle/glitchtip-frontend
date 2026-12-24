@@ -8,51 +8,21 @@
   @include side-pattern(var(--mkt-container-reading));
 }
 
-// Header block: breadcrumb + title + date, separated from the body by a
-// hairline (the same idiom as the docs sub-bar).
+// Back link, cover, summary, byline: one column, one left edge, same as the text.
 .blog-article__head {
-  margin-bottom: var(--gt-space-6);
-  padding-bottom: var(--gt-space-5);
-  border-bottom: 1px solid var(--mat-sys-outline-variant);
-
-  h1 {
-    margin: 0;
-  }
+  margin-bottom: var(--gt-space-7);
 }
 
-.blog-crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--gt-space-2);
-  margin-bottom: var(--gt-space-3);
-  font: var(--mat-sys-body-medium);
+.blog-article__dek {
+  margin: var(--gt-space-5) 0 0;
+  font: var(--mat-sys-title-large);
+  font-weight: 400;
+  line-height: 1.45;
   color: var(--mat-sys-on-surface-variant);
-
-  a {
-    color: var(--mat-sys-on-surface-variant);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--mat-sys-on-surface);
-      text-decoration: underline;
-    }
-  }
-
-  .blog-crumbs__sep {
-    opacity: 0.5;
-  }
-
-  .blog-crumbs__current {
-    color: var(--mat-sys-on-surface);
-  }
 }
 
-.blog-article__date {
-  display: block;
-  margin-top: var(--gt-space-3);
-  font: var(--mat-sys-body-small);
-  color: var(--mat-sys-on-surface-variant);
+.blog-article__byline {
+  margin-top: var(--gt-space-4);
 }
 
 // Prev/next nav uses the shared .mkt-pager primitive (styles.scss).

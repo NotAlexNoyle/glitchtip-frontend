@@ -11,6 +11,7 @@ import {
 import { PageShellComponent } from "../shared/page-shell/page-shell.component";
 import { RevealDirective } from "../shared/reveal.directive";
 import { RouterLink } from "@angular/router";
+import { PostCoverComponent } from "../shared/post-cover/post-cover.component";
 
 interface BlogItem {
   title: string;
@@ -26,7 +27,13 @@ interface YearGroup {
 
 @Component({
   selector: "app-blog-index",
-  imports: [RouterLink, PageShellComponent, RevealDirective, DatePipe],
+  imports: [
+    RouterLink,
+    PageShellComponent,
+    RevealDirective,
+    DatePipe,
+    PostCoverComponent,
+  ],
   templateUrl: "./blog-index.component.html",
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./blog-index.component.scss",

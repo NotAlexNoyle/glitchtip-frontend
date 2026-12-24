@@ -37,6 +37,7 @@ import { BrandNewsletterPreview } from "./previews/brand-newsletter.preview";
 import { BrandFeatureSwitcherPreview } from "./previews/brand-feature-switcher.preview";
 import { BrandMarkdownPreview } from "./previews/brand-markdown.preview";
 import { BrandNotFoundPreview } from "./previews/brand-not-found.preview";
+import { BrandPostCoverPreview } from "./previews/brand-post-cover.preview";
 import { BannersPreview } from "./previews/banners.preview";
 import { IconsPreview } from "./previews/icons.preview";
 import { SymbolsPreview } from "./previews/symbols.preview";
@@ -432,6 +433,14 @@ export const PREVIEWS: PreviewEntry[] = [
     group: "Components",
     section: "brand",
     component: BrandLinkRowPreview,
+    status: "stable",
+  },
+  {
+    id: "brand-post-cover",
+    label: "Post cover",
+    group: "Components",
+    section: "brand",
+    component: BrandPostCoverPreview,
     status: "stable",
   },
   {

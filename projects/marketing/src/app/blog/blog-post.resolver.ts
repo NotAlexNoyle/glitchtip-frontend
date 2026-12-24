@@ -11,6 +11,9 @@ export interface BlogPost extends PageSeo {
 
 export const blogPost: ResolveFn<BlogPost> = (route) => {
   const slug = route.paramMap.get("slug") ?? "";
+  // Post files are plain slugs; on the dev server "x.md" would refetch as "x.md.md" forever.
+  if (!/^[A-Za-z0-9-]+$/.test(slug))
+    return of({ ...NOT_FOUND_SEO, markdown: "" });
   return inject(HttpClient)
     .get(`/blog/${slug}.md`, { responseType: "text" })
     .pipe(
