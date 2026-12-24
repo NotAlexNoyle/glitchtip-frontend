@@ -4,7 +4,7 @@
   } @else {
     <div class="centered-block markdown-container mat-typography">
       <h1>Connect your {{ title }} project to GlitchTip</h1>
-      <mkt-markdown [src]="slug"></mkt-markdown>
+      <mkt-markdown [src]="slug" (ready)="onReady()"></mkt-markdown>
     </div>
   }
 </mkt-page-shell>

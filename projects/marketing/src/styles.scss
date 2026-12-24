@@ -264,61 +264,99 @@ th {
     font-size: 0.88em;
   }
 
-  // Look and tokens come from the product's code theme (_code.scss).
-  pre {
-    position: relative;
+  // Code frame: the product's code theme (_code.scss) under a language bar that holds the copy button.
+  .mkt-code {
     margin: var(--gt-space-5) 0;
+    border-radius: vars.$surface-radius;
+    background: var(--gt-code-bg);
+    overflow: hidden;
 
-    code {
-      padding: 0;
-      background: none;
+    pre {
+      position: relative;
+      margin: 0;
       border-radius: 0;
-      font-size: inherit;
+      background: none;
+    }
+
+    // Phones: edge to edge for a few more characters, except in .centered-block, which clips.
+    @media screen and (max-width: vars.$small) {
+      &:not(.centered-block *) {
+        margin-inline: calc(-1 * var(--mkt-pad));
+        border-radius: 0;
+
+        .mkt-code__bar,
+        pre {
+          padding-left: var(--mkt-pad);
+        }
+      }
+    }
+
+    // Lines run past the edge: fade it so the block reads as scrollable.
+    &.has-more pre {
+      mask-image: linear-gradient(to left, transparent, #000 var(--gt-space-7));
     }
   }
 
-  // Copy button injected onto code blocks by addCodeCopyButtons (blog + docs).
+  .mkt-code__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 36px;
+    padding: 0 var(--gt-space-2) 0 var(--gt-space-4);
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  .mkt-code__lang {
+    font: var(--mat-sys-label-medium);
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  pre code {
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    font-size: inherit;
+  }
+
+  // Copy button added to each code bar by addCodeCopyButtons (blog + docs).
   .doc-copy {
-    position: absolute;
-    top: 8px;
-    right: 8px;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border: 1px solid var(--mat-sys-outline-variant);
+    gap: var(--gt-space-1);
+    height: 28px;
+    margin-left: auto;
+    padding: 0 var(--gt-space-2);
+    border: none;
     border-radius: vars.$shape-radius;
-    background: var(--mat-sys-surface);
+    background: none;
+    font: var(--mat-sys-label-medium);
     color: var(--mat-sys-on-surface-variant);
     cursor: pointer;
-    opacity: 0.6;
     transition:
-      opacity 0.15s ease,
       color 0.15s ease,
-      border-color 0.15s ease;
+      background-color 0.15s ease;
 
+    &:hover,
+    &:focus-visible {
+      color: var(--mat-sys-on-surface);
+      background: var(--mat-sys-surface-container-highest);
+    }
+
+    &.is-copied {
+      color: var(--mkt-success);
+    }
+  }
+
+  .doc-copy__icon {
     font-family: "Material Symbols Outlined";
-    font-size: 18px;
+    font-size: 16px;
+    line-height: 1;
     font-feature-settings: "liga";
     font-variation-settings:
       "FILL" 0,
       "wght" 300,
       "GRAD" 0,
-      "opsz" 24;
-
-    &:hover,
-    &:focus-visible {
-      opacity: 1;
-      color: var(--mat-sys-on-surface);
-      border-color: var(--mat-sys-outline);
-    }
-
-    &.is-copied {
-      opacity: 1;
-      color: var(--mkt-success);
-      border-color: var(--mkt-success);
-    }
+      "opsz" 20;
   }
 
   // Callout / admonition: a styled blockquote for notes and warnings.
