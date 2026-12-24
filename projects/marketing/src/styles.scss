@@ -460,6 +460,21 @@ th {
   }
 }
 
+// "← All posts" style link back to a section index, above a page title.
+.mkt-back {
+  display: block;
+  width: fit-content;
+  margin-bottom: var(--gt-space-3);
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--mat-sys-on-surface);
+    text-decoration: underline;
+  }
+}
+
 // Prev/next pager (blog posts, docs pages).
 .mkt-pager {
   display: flex;

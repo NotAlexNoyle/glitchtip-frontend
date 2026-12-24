@@ -9,20 +9,17 @@
     </header>
 
     @if (featured(); as post) {
-      <a class="mkt-card blog-feature" [routerLink]="[post.route]" mktReveal>
-        <span class="marketing-eyebrow blog-feature__eyebrow">Latest</span>
-        <h2 class="mkt-card__title blog-feature__title">{{ post.title }}</h2>
-        @if (post.date) {
-          <time class="blog-feature__date" [dateTime]="post.date">{{
-            post.date | date: "longDate"
-          }}</time>
-        }
+      <a class="blog-feature" [routerLink]="[post.route]" mktReveal>
+        <mkt-post-cover
+          [title]="post.title"
+          [route]="post.route"
+          [date]="post.date"
+        />
         @if (post.description) {
           <p class="blog-feature__desc marketing-body">{{
             post.description
           }}</p>
         }
-        <span class="blog-feature__cta">Read post &#8594;</span>
       </a>
     }
 

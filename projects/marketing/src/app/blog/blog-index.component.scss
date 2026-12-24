@@ -8,8 +8,9 @@
   @include side-pattern(var(--mkt-container-reading));
 }
 
+// Title and lede introduce the latest post, so they sit close to it.
 .blog-index__head {
-  margin-bottom: var(--mkt-section);
+  margin-bottom: var(--gt-space-7);
 }
 
 .blog-index__lede {
@@ -18,53 +19,20 @@
   color: var(--mat-sys-on-surface-variant);
 }
 
-// Featured latest post; the title hover comes from the global .mkt-card class.
+// Latest post: the cover card, then its summary.
 .blog-feature {
   display: block;
-  // No side inset, so the text lines up with the page.
-  padding: clamp(var(--gt-space-5), 3vw, var(--gt-space-6)) 0;
   text-decoration: none;
+  color: inherit;
 
-  .blog-feature__eyebrow {
-    // Type/color come from the global .marketing-eyebrow token on the element.
-    display: inline-block;
-    margin-bottom: var(--gt-space-3);
-  }
-
-  .blog-feature__title {
-    margin: 0;
-    font: var(--mat-sys-headline-medium);
-    line-height: 1.2;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: var(--mat-sys-on-surface);
-    // Keep an over-long (or unbreakable) title from blowing out the card:
-    // break anywhere and clamp to a few lines with an ellipsis.
-    overflow-wrap: anywhere;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .blog-feature__date {
-    display: block;
-    margin-top: var(--gt-space-2);
-    font: var(--mat-sys-body-small);
-    color: var(--mat-sys-on-surface-variant);
+  &:hover,
+  &:focus-visible {
+    --cover-title-decoration: underline;
   }
 
   .blog-feature__desc {
     margin: var(--gt-space-4) 0 0;
     color: var(--mat-sys-on-surface-variant);
-  }
-
-  .blog-feature__cta {
-    display: inline-block;
-    margin-top: var(--gt-space-4);
-    font-weight: 500;
-    color: var(--mat-sys-on-surface);
   }
 }
 

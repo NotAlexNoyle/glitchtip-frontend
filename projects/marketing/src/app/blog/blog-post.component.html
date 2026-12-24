@@ -6,18 +6,22 @@
   <mkt-page-shell>
     <article class="blog-article">
       <header class="blog-article__head">
-        <nav class="blog-crumbs" aria-label="Breadcrumb">
-          <a routerLink="/blog">Blog</a>
-          <span class="blog-crumbs__sep">/</span>
-          <span class="blog-crumbs__current">{{ title() }}</span>
-        </nav>
+        <a class="mkt-back" routerLink="/blog/">&#8592; All posts</a>
 
-        <h1 class="fancy marketing-heading">{{ title() }}</h1>
-        @if (postDate(); as date) {
-          <time class="blog-article__date" [dateTime]="date">{{
-            date | date: "longDate"
-          }}</time>
+        <mkt-post-cover
+          [title]="title() ?? ''"
+          [route]="'/blog/' + slug()"
+          [date]="postDate()"
+          [level]="1"
+        />
+        @if (description(); as dek) {
+          <p class="blog-article__dek">{{ dek }}</p>
         }
+        <mkt-post-byline
+          class="blog-article__byline"
+          [author]="author()"
+          [minutes]="readingMinutes()"
+        />
       </header>
 
       <div class="markdown-container mat-typography">

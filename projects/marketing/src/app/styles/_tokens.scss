@@ -23,4 +23,11 @@
   --mkt-gutter: clamp(var(--gt-space-6), 5vw, 96px);
   // Minimum touch target for icon buttons and other small controls.
   --mkt-tap: #{touch.$target};
+
+  // Post cover: dateline and headline beside subway bands. Type scales with the cover, not the page.
+  --mkt-cover-height: clamp(240px, 26vw, 300px);
+  --mkt-cover-title: clamp(26px, 4.4cqi, 44px);
+  --mkt-cover-title-long: clamp(22px, 3.2cqi, 32px);
+  // Fine paper grain: one small noise tile, drawn once.
+  --mkt-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='2.4' numOctaves='1' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
