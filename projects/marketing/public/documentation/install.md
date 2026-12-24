@@ -208,7 +208,7 @@ Optional environment variables:
 - `BASE_PATH` Set when running GlitchTip under a subpath (e.g. `/glitchtip`).
 - `PROXY_ENV` (Default False) Set to True to trust HTTP_PROXY, HTTPS_PROXY, and NO_PROXY environment variables.
 - `SKIP_INIT` (Default False) Skip automatic database migrations and partition maintenance on startup. Useful in environments with pre/post upgrade hooks (e.g., the Helm chart sets this by default).
-- `LOG_LEVEL` (Default INFO) Python log level. Set to `DEBUG` for troubleshooting.
+- `LOG_LEVEL` (Default WARNING) Python log level. Set to `INFO` or `DEBUG` for troubleshooting.
 - `ENABLE_OBSERVABILITY_API` (Default False) Enable Prometheus metrics endpoint.
 
 ### Data Retention
@@ -301,11 +301,11 @@ More partitions mean more locks, so shorter [retention](/documentation/install/#
 
 A best practice is to assign the least privledged role needed to each GlitchTip service.
 
-- web - Read and write access to rows.
-- worker and migrate - Requires all permissions for the schema, including CREATE/DROP/ALTER table. It doesn't need to be a superuser or manage roles.
-  Both services manage partitions, therefore they need to be the same role (owner of tables).
+- `DATABASE_URL` - Read and write access to rows.
+- `MAINTENANCE_DATABASE_URL` - Requires all permissions for the schema, including CREATE/DROP/ALTER table. It doesn't need to be a superuser or manage roles.
+  Migrations and partition maintenance use this connection, therefore it needs to be the owner of tables.
 
-A simple example is to assign a single limited user to web.
+A simple example is to assign a single limited user to `DATABASE_URL`.
 
 ```sql
 CREATE ROLE glitchtip_app WITH LOGIN PASSWORD 'replace_with_app_password';
@@ -326,11 +326,12 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public
    GRANT EXECUTE ON FUNCTIONS TO glitchtip_app;
 ```
 
-Here's an example for the migrate/worker role.
+Here's an example for the `MAINTENANCE_DATABASE_URL` role.
 
 ```sql
 CREATE ROLE glitchtip_maintainer WITH LOGIN PASSWORD 'replace_with_maintainer_password';
-GRANT CONNECT ON DATABASE your_database_name TO glitchtip_maintainer;
+-- CREATE lets it add the extensions GlitchTip needs, such as pg_trgm.
+GRANT CONNECT, CREATE ON DATABASE your_database_name TO glitchtip_maintainer;
 GRANT CREATE, USAGE ON SCHEMA public TO glitchtip_maintainer;
 
 -- Grant full permissions for all existing tables, sequences, and functions.
@@ -345,6 +346,17 @@ ALTER DEFAULT PRIVILEGES FOR ROLE glitchtip_maintainer IN SCHEMA public
    GRANT ALL PRIVILEGES ON SEQUENCES TO glitchtip_maintainer;
 ALTER DEFAULT PRIVILEGES FOR ROLE glitchtip_maintainer IN SCHEMA public
    GRANT ALL PRIVILEGES ON FUNCTIONS TO glitchtip_maintainer;
+```
+
+The maintenance role creates the tables, so also give the app role access to them.
+
+```sql
+ALTER DEFAULT PRIVILEGES FOR ROLE glitchtip_maintainer IN SCHEMA public
+   GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO glitchtip_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE glitchtip_maintainer IN SCHEMA public
+   GRANT USAGE, SELECT ON SEQUENCES TO glitchtip_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE glitchtip_maintainer IN SCHEMA public
+   GRANT EXECUTE ON FUNCTIONS TO glitchtip_app;
 ```
 
 ### File storage

@@ -1,4 +1,4 @@
-Install the [swift-sentry](https://github.com/swift-sentry/swift-sentry) package.
+Install the [swift-sentry](https://github.com/swift-sentry/swift-sentry) package. Version 2 needs Swift 6.2 or later, and macOS 14 or later on a Mac.
 
 Add it to your `Package.swift`:
 

@@ -58,6 +58,8 @@ module.exports = withSentryConfig(module.exports, {
 });
 ```
 
+On SDK 10 or older, import `withSentryConfig` from `@sentry/nextjs`.
+
 Or upload manually with the [GlitchTip CLI](/documentation/cli/):
 
 ```bash

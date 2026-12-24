@@ -41,7 +41,6 @@ services:
       - "8000:8000"
     environment:
       <<: *default-environment
-      SERVER_ROLE: all_in_one
     restart: unless-stopped
     volumes:
       - uploads:/code/uploads

@@ -30,6 +30,8 @@ sentry_sdk.init(
 )
 ```
 
+On sentry-sdk 2.x, use `enable_logs=True` in place of the `integrations` line.
+
 Logs emitted through the standard `logging` module are forwarded automatically. You can also call `sentry_sdk.logger.info(...)` directly.
 
 ### JavaScript
