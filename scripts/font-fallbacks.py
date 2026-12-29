@@ -21,8 +21,6 @@ SYSTEM = "/System/Library/Fonts/Supplemental"
 PAIRS = [
     ("plex-sans/woff2/IBMPlexSans-Regular-Latin1.woff2", "Arial.ttf"),
     ("plex-sans/woff2/IBMPlexSans-Medium-Latin1.woff2", "Arial.ttf"),
-    ("plex-sans/woff2/IBMPlexSans-SemiBold-Latin1.woff2", "Arial Bold.ttf"),
-    ("plex-sans/woff2/IBMPlexSans-BoldItalic-Latin1.woff2", "Arial Bold Italic.ttf"),
     ("plex-mono/woff2/IBMPlexMono-Regular-Latin1.woff2", "Courier New.ttf"),
 ]
 
