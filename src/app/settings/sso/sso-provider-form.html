@@ -27,6 +27,24 @@
   } @else if (!isEdit() || provider()) {
     @if (provider(); as provider) {
       <gt-page-header i18n-title title="Edit provider" />
+      @if (provider.isApproved === false) {
+        <gt-settings-section i18n-title title="Waiting for approval" panel>
+          <span slot="description">
+            @if (billingEnabled()) {
+              <ng-container i18n
+                >Nobody can sign in with this provider until GlitchTip support
+                approves it. Contact support when you've finished setting it
+                up.</ng-container
+              >
+            } @else {
+              <ng-container i18n
+                >Nobody can sign in with this provider until an administrator of
+                this server approves it in Django admin.</ng-container
+              >
+            }
+          </span>
+        </gt-settings-section>
+      }
       <gt-settings-section
         #callbackSection
         i18n-title
@@ -128,7 +146,12 @@
           i18n-title
           title="Client secret"
         >
-          @if (isEdit()) {
+          @if (issuerChanged()) {
+            <span slot="description" i18n
+              >Enter the secret again to change the issuer URL. Nobody can sign
+              in with this provider until it's approved again.</span
+            >
+          } @else if (isEdit()) {
             <span slot="description" i18n
               >Leave blank to keep the current secret.</span
             >
@@ -183,9 +206,11 @@
         tone="danger"
       >
         <span slot="description" i18n
-          >Deletes <strong>{{ provider.name // i18n(ph="name") }}</strong
-          >. Accounts created through it stay, but can no longer sign in with
-          it. This cannot be undone.</span
+          >Deletes
+          <strong>{{
+            provider.name // i18n(ph="name")
+          }}</strong>. Accounts created through it stay, but can no longer sign
+          in with it. This cannot be undone.</span
         >
         @if (deleteError()) {
           <gt-form-error slot="error" [errors]="deleteError()" />

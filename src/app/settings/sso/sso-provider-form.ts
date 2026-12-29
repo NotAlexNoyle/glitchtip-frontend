@@ -22,6 +22,7 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatRadioModule } from "@angular/material/radio";
 import { OrganizationsService } from "src/app/api/organizations.service";
+import { SettingsService } from "src/app/api/settings.service";
 import { ConfirmDialogComponent } from "src/app/shared/confirm-dialog/confirm-dialog.component";
 import { CopyInputComponent } from "src/app/shared/copy-input/copy-input.component";
 import { BackLinkComponent } from "src/app/shared/detail/back-link/back-link.component";
@@ -34,6 +35,9 @@ import { SettingsSectionComponent } from "src/app/shared/settings-section/settin
 import { TopAppBar } from "src/app/shared/top-app-bar/top-app-bar";
 import { SSO_ICON } from "./sso-icon";
 import { SsoService } from "./sso.service";
+
+/** As the server compares them. */
+const trimUrl = (url: string) => url.trim().replace(/\/+$/, "");
 
 type ProviderChoice = "google" | "openid_connect";
 
@@ -70,6 +74,7 @@ export class SsoProviderFormComponent {
   providerId = input<string>(undefined, { alias: "provider-id" });
 
   icon = SSO_ICON;
+  billingEnabled = inject(SettingsService).billingEnabled;
   canWriteOrg = this.#orgService.canWriteOrg;
   isEdit = computed(() => !!this.providerId());
   loaded = this.#ssoService.loaded;
@@ -103,6 +108,19 @@ export class SsoProviderFormComponent {
     initialValue: this.form.controls.provider.value,
   });
 
+  #serverUrl = toSignal(this.form.controls.serverUrl.valueChanges, {
+    initialValue: "",
+  });
+  /** The server then withdraws the approval and wants the secret again. */
+  issuerChanged = computed(() => {
+    const provider = this.provider();
+    return (
+      !!provider &&
+      !this.isGoogle() &&
+      trimUrl(this.#serverUrl()) !== trimUrl(provider.serverUrl ?? "")
+    );
+  });
+
   saving = signal(false);
   error = signal<string | null>(null);
   planLimited = signal(false);
@@ -134,8 +152,11 @@ export class SsoProviderFormComponent {
     effect(() => {
       const { serverUrl, clientSecret } = this.form.controls;
       serverUrl.setValidators(this.isGoogle() ? [] : [Validators.required]);
-      clientSecret.setValidators(this.isEdit() ? [] : [Validators.required]);
-      serverUrl.updateValueAndValidity();
+      clientSecret.setValidators(
+        this.isEdit() && !this.issuerChanged() ? [] : [Validators.required],
+      );
+      // Quiet, because issuerChanged follows its value.
+      serverUrl.updateValueAndValidity({ emitEvent: false });
       clientSecret.updateValueAndValidity();
     });
   }

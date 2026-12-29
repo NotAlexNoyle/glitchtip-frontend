@@ -16,6 +16,7 @@ import { ListRowComponent } from "src/app/shared/list/list-row.component";
 import { ListRowLinkComponent } from "src/app/shared/list/list-row-link.component";
 import { PanelComponent } from "src/app/shared/panel/panel.component";
 import { SettingsSectionComponent } from "src/app/shared/settings-section/settings-section.component";
+import { StatusPillComponent } from "src/app/shared/status-pill/status-pill.component";
 import { TopAppBar } from "src/app/shared/top-app-bar/top-app-bar";
 import { SSO_ICON } from "./sso-icon";
 import { SsoProvider, SsoService } from "./sso.service";
@@ -34,6 +35,7 @@ import { SsoProvider, SsoService } from "./sso.service";
     ListComponent,
     ListRowComponent,
     ListRowLinkComponent,
+    StatusPillComponent,
     CopyInputComponent,
   ],
 })
@@ -47,6 +49,10 @@ export class SsoComponent {
   providers = this.#ssoService.providers;
   loaded = this.#ssoService.loaded;
   loadError = this.#ssoService.loadError;
+  /** Until then the login page has nothing to offer. */
+  anyApproved = computed(() =>
+    this.providers().some((p) => p.isApproved !== false),
+  );
   /** The same for every provider; the server builds it with its own host. */
   loginUrl = computed(() => this.providers()[0]?.loginUrl ?? "");
 

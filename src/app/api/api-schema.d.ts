@@ -4615,6 +4615,8 @@ export interface components {
             callbackUrl: string | null;
             /** Loginurl */
             loginUrl: string;
+            /** Isapproved */
+            isApproved: boolean;
             /** ID */
             id?: number | null;
             /** Name */

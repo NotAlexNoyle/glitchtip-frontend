@@ -44,27 +44,32 @@
               <a gtListRowLink [routerLink]="[provider.id]">{{
                 provider.name
               }}</a>
+              @if (provider.isApproved === false) {
+                <gt-status-pill i18n-label label="Waiting for approval" />
+              }
               <span slot="description">{{ providerLabel(provider) }}</span>
             </gt-list-row>
           }
         </gt-list>
       </gt-settings-section>
 
-      <gt-settings-section
-        #loginPageSection
-        i18n-title
-        title="Organization login page"
-        panel
-      >
-        <span slot="description" i18n
-          >Share this with your team. Providers here appear only on this page,
-          not on the main login page.</span
+      @if (anyApproved()) {
+        <gt-settings-section
+          #loginPageSection
+          i18n-title
+          title="Organization login page"
+          panel
         >
-        <gt-copy-input
-          [value]="loginUrl()"
-          [labelledBy]="loginPageSection.titleId"
-        />
-      </gt-settings-section>
+          <span slot="description" i18n
+            >Share this with your team. Providers here appear only on this page,
+            not on the main login page.</span
+          >
+          <gt-copy-input
+            [value]="loginUrl()"
+            [labelledBy]="loginPageSection.titleId"
+          />
+        </gt-settings-section>
+      }
     } @else {
       <gt-panel>
         <gt-empty-state
