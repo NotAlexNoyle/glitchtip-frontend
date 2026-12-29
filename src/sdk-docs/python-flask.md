@@ -14,7 +14,6 @@ sentry_sdk.init(
     dsn="YOUR_DSN",
     traces_sample_rate=0.01,  # 1% of transactions — adjust to your needs
     auto_session_tracking=False,  # GlitchTip does not support sessions
-    # enable_logs=True,  # Opt-in: send logs to GlitchTip (uses disk space)
 )
 
 app = Flask(__name__)

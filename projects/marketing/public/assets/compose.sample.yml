@@ -35,13 +35,12 @@ services:
     image: valkey/valkey:9
     restart: unless-stopped
   web:
-    image: glitchtip/glitchtip:6 # Check https://glitchtip.com/blog/ for new major versions
+    image: glitchtip/glitchtip:7 # Check https://glitchtip.com/blog/ for new major versions
     depends_on: *default-depends_on
     ports:
       - "8000:8000"
     environment:
       <<: *default-environment
-      SERVER_ROLE: all_in_one
     restart: unless-stopped
     volumes:
       - uploads:/code/uploads

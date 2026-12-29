@@ -16,7 +16,6 @@ import * as Sentry from "@sentry/nextjs";
 Sentry.init({
   dsn: "YOUR_DSN",
   tracesSampleRate: 0.01,
-  autoSessionTracking: false,
 });
 ```
 
@@ -49,7 +48,7 @@ export async function register() {
 Upload source maps for readable stack traces. In `next.config.js`:
 
 ```javascript
-const { withSentryConfig } = require("@sentry/nextjs");
+const { withSentryConfig } = require("@sentry/nextjs/config");
 
 module.exports = withSentryConfig(module.exports, {
   authToken: process.env.SENTRY_AUTH_TOKEN,
@@ -58,6 +57,8 @@ module.exports = withSentryConfig(module.exports, {
   sentryUrl: "https://your-glitchtip.example.com",
 });
 ```
+
+On SDK 10 or older, import `withSentryConfig` from `@sentry/nextjs`.
 
 Or upload manually with the [GlitchTip CLI](/documentation/cli/):
 

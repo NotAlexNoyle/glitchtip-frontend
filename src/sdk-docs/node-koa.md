@@ -13,7 +13,6 @@ const Sentry = require("@sentry/node");
 Sentry.init({
   dsn: "YOUR_DSN",
   tracesSampleRate: 0.01,
-  autoSessionTracking: false,
 });
 
 const app = new Koa();

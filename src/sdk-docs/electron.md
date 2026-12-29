@@ -11,7 +11,6 @@ import * as Sentry from "@sentry/electron";
 
 Sentry.init({
   dsn: "YOUR_DSN",
-  autoSessionTracking: false, // GlitchTip does not support sessions
 });
 ```
 

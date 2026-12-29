@@ -15,7 +15,6 @@ import App from "./App";
 Sentry.init({
   dsn: "YOUR_DSN",
   tracesSampleRate: 0.01, // 1% of transactions — adjust to your needs
-  autoSessionTracking: false, // GlitchTip does not support sessions
 });
 
 ReactDOM.createRoot(document.getElementById("root")).render(
