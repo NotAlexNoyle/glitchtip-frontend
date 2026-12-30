@@ -30,7 +30,6 @@ import { StatefulComponent } from "../shared/stateful-service/signal-state.compo
 import { LoginService, LoginState } from "./login.service";
 import { SettingsService } from "../api/settings.service";
 import { AuthSvgComponent } from "../shared/auth-svg/auth-svg.component";
-import { MatSnackBar } from "@angular/material/snack-bar";
 import { components } from "../api/api-schema";
 import { apiResource } from "../shared/api/api-resource-factory";
 
@@ -64,7 +63,6 @@ export class LoginComponent
   protected service: LoginService;
   private settings = inject(SettingsService);
   private activatedRoute = inject(ActivatedRoute);
-  private snackBar = inject(MatSnackBar);
 
   formErrors = this.service.formErrors;
   loading = this.service.loading;
@@ -112,10 +110,11 @@ export class LoginComponent
 
   ngOnInit() {
     this.activatedRoute.queryParams.subscribe((params) => {
-      if (params["socialLoginError"]) {
-        this.snackBar.open(
-          $localize`Unknown problem using Social Authentication`,
-        );
+      // The backend sets socialLoginError when it can't tell where the login
+      // started.
+      const error = params["error"] || params["socialLoginError"];
+      if (error) {
+        this.service.showSocialLoginError(error);
       }
     });
   }
@@ -129,7 +128,7 @@ export class LoginComponent
   }
 
   onSocialApp(socialApp: SocialApp) {
-    this.service.socialLogin(socialApp.provider);
+    this.service.socialLogin(socialApp.provider, this.orgSlug());
   }
 
   onSubmit() {

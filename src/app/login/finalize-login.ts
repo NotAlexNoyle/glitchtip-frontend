@@ -7,6 +7,7 @@ import {
 import { ActivatedRoute, Router } from "@angular/router";
 import { AuthService } from "../auth.service";
 import { LoginService } from "./login.service";
+import { SIGNUP_INCOMPLETE } from "../api/allauth/socialAuthError";
 
 // This component is used for waiting until the auth status
 // of a redirected social auth user is confirmed before
@@ -29,11 +30,22 @@ export class FinalizeLogin {
         } else {
           // Carry `next` to the login page, or the handoff it describes is
           // lost before the user gets a chance to authenticate.
-          const next = this.route.snapshot.queryParamMap.get("next");
-          this.router.navigate(
-            ["/login"],
-            next ? { queryParams: { next } } : {},
-          );
+          const params = this.route.snapshot.queryParamMap;
+          const next = params.get("next");
+          const org = params.get("org");
+          const error =
+            params.get("error") ||
+            (this.authService.hasPendingSocialSignup()
+              ? SIGNUP_INCOMPLETE
+              : null);
+          this.router.navigate(org ? ["/login", org] : ["/login"], {
+            queryParams: {
+              ...(next && { next }),
+              ...(error && { error }),
+            },
+            // Going back here would only lead to the login page again.
+            replaceUrl: true,
+          });
         }
       }
     });

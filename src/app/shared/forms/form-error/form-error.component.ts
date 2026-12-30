@@ -12,6 +12,7 @@ import { MatInputModule } from "@angular/material/input";
   imports: [MatInputModule],
   templateUrl: "./form-error.component.html",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { role: "alert" },
   // No margins: the slot or container it sits in spaces it.
   styles: `
     :host {

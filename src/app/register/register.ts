@@ -138,6 +138,6 @@ export class Register
   }
 
   onSocialApp(socialApp: SocialApp) {
-    this.service.socialRegister(socialApp.provider);
+    this.service.socialRegister(socialApp.provider, this.next());
   }
 }

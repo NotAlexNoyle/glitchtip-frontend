@@ -19,6 +19,8 @@ export class AuthService {
   readonly isAuthenticated = signal(initialIsAuthenticated === "true");
   readonly initialized = signal(false);
   readonly mfaFlows = signal<AuthFlow[]>([]);
+  /** A social login that needs more input before it can create an account. */
+  readonly hasPendingSocialSignup = signal(false);
   /**
    * Emit isAuthenticated immediately when true or else after initialized is set
    * This ensures social auth checks are done during login without delaying logged in users
@@ -54,6 +56,11 @@ export class AuthService {
       if (error.data.flows.find((flow) => flow.id === "mfa_authenticate")) {
         this.mfaFlows.set(error.data.flows);
       }
+      this.hasPendingSocialSignup.set(
+        error.data.flows.some(
+          (flow) => flow.id === "provider_signup" && !!flow.is_pending,
+        ),
+      );
       this.initialized.set(true);
       return;
     }
@@ -111,12 +118,23 @@ export class AuthService {
     return response;
   }
 
-  providerRedirect(
-    provider: string,
-    callbackUrl: string,
-    process: "login" | "connect",
-  ) {
-    this.authenticationService.providerRedirect(provider, callbackUrl, process);
+  /**
+   * Log in or sign up with a provider. The user comes back to /login/finalize,
+   * which shows an error if it failed.
+   *
+   * @param next Where to go once logged in
+   * @param org Organization login page to return to if it fails
+   */
+  socialLogin(provider: string, next?: string | null, org?: string | null) {
+    const query = new URLSearchParams({
+      ...(next && { next }),
+      ...(org && { org }),
+    }).toString();
+    this.authenticationService.providerRedirect(
+      provider,
+      "/login/finalize" + (query && `?${query}`),
+      "login",
+    );
   }
 
   async logout() {

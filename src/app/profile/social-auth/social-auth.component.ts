@@ -11,8 +11,10 @@ import { MatSelectModule } from "@angular/material/select";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { ActivatedRoute, Router } from "@angular/router";
 import { UserService } from "src/app/api/user/user.service";
 import { AuthenticationService } from "src/app/api/allauth/authentication.service";
+import { socialAuthErrorMessage } from "src/app/api/allauth/socialAuthError";
 import { AuthSvgComponent } from "../../shared/auth-svg/auth-svg.component";
 import { StatefulComponent } from "src/app/shared/stateful-service/signal-state.component";
 import { SocialAuthService, SocialAuthState } from "./social-auth.service";
@@ -50,6 +52,8 @@ export class SocialAuthComponent
   private authenticationService = inject(AuthenticationService);
   private snackBar = inject(MatSnackBar);
   private dialog = inject(MatDialog);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
 
   socialApps = this.service.socialApps;
   user = this.service.user;
@@ -72,6 +76,21 @@ export class SocialAuthComponent
 
   ngOnInit() {
     this.userService.getUserDetails();
+
+    const error = this.route.snapshot.queryParamMap.get("error");
+    if (error) {
+      this.snackBar.open(socialAuthErrorMessage(error), $localize`Dismiss`, {
+        duration: 0,
+      });
+      // The current URL is the next attempt's callback URL, so an old error
+      // would come back even if that attempt succeeds.
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { error: null, error_process: null },
+        queryParamsHandling: "merge",
+        replaceUrl: true,
+      });
+    }
   }
 
   addAccount() {

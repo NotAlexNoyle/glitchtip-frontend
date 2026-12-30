@@ -7,6 +7,7 @@ import {
   reduceParamErrors,
 } from "../api/allauth/errorMessages";
 import { handleAllAuthErrorResponse } from "../api/allauth/allauth.utils";
+import { socialAuthErrorMessage } from "../api/allauth/socialAuthError";
 import { StatefulService } from "../shared/stateful-service/signal-state.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { components } from "../api/allauth-schema";
@@ -123,18 +124,17 @@ export class LoginService extends StatefulService<LoginState> {
     }
   }
 
-  socialLogin(provider: string, callbackUrl = "/login/finalize") {
+  /** @param orgSlug Organization login page to return to if the login fails */
+  socialLogin(provider: string, orgSlug?: string | null) {
     this.setState({ loading: true, errors: [] });
-
-    // Include next parameter in callback URL if present
     const nextUrl = this.route.snapshot.queryParamMap.get("next");
-    if (nextUrl) {
-      const url = new URL(callbackUrl, window.location.origin);
-      url.searchParams.set("next", nextUrl);
-      callbackUrl = url.pathname + url.search;
-    }
+    this.authService.socialLogin(provider, nextUrl, orgSlug);
+  }
 
-    this.authService.providerRedirect(provider, callbackUrl, "login");
+  showSocialLoginError(code: string) {
+    this.setState({
+      errors: [{ code, message: socialAuthErrorMessage(code) }],
+    });
   }
 
   switchMethod() {
