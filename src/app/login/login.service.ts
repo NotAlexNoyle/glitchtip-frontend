@@ -79,7 +79,7 @@ export class LoginService extends StatefulService<LoginState> {
 
   /** User initiated request to bail on MFA */
   restartLogin() {
-    this.setState({ authFlows: null });
+    this.reset();
     this.authService.restartLogin();
   }
 
@@ -123,18 +123,22 @@ export class LoginService extends StatefulService<LoginState> {
     }
   }
 
-  socialLogin(provider: string, callbackUrl = "/login/finalize") {
+  socialLogin(provider: string, orgSlug?: string | null) {
     this.setState({ loading: true, errors: [] });
 
-    // Include next parameter in callback URL if present
+    const url = new URL("/login/finalize", window.location.origin);
     const nextUrl = this.route.snapshot.queryParamMap.get("next");
     if (nextUrl) {
-      const url = new URL(callbackUrl, window.location.origin);
       url.searchParams.set("next", nextUrl);
-      callbackUrl = url.pathname + url.search;
     }
-
-    this.authService.providerRedirect(provider, callbackUrl, "login");
+    if (orgSlug) {
+      url.searchParams.set("org", orgSlug);
+    }
+    this.authService.providerRedirect(
+      provider,
+      url.pathname + url.search,
+      "login",
+    );
   }
 
   switchMethod() {
@@ -143,8 +147,10 @@ export class LoginService extends StatefulService<LoginState> {
 
   async webAuthnAuthenticate() {
     const result = await this.authService.webAuthnAuthenticate();
-    if (result?.data?.meta.is_authenticated) {
+    if (result.data?.meta.is_authenticated) {
       this.redirect();
+    } else {
+      this.#endMfaIfRefused(result.error, result.response);
     }
     return result;
   }
@@ -154,11 +160,39 @@ export class LoginService extends StatefulService<LoginState> {
       await this.authService.mfaAuthenticate(code);
     if (data?.meta.is_authenticated) {
       this.redirect();
-    } else {
+    } else if (!this.#endMfaIfRefused(error, response)) {
       this.setState({
         errors: handleAllAuthErrorResponse(error, response),
       });
     }
     return data;
+  }
+
+  /**
+   * The server can drop a login while it waits for the second factor: it
+   * expired, or its SSO provider isn't allowed any more. No code helps then, so
+   * go back to the login page.
+   */
+  #endMfaIfRefused(error: object | undefined, response: { status: number }) {
+    const flows =
+      (error as { data?: { flows?: AuthFlow[] } } | undefined)?.data?.flows ??
+      [];
+    const refused =
+      response.status === 409 ||
+      (response.status === 401 &&
+        !flows.some((flow) => flow.id === "mfa_authenticate"));
+    if (refused) {
+      this.authService.mfaFlows.set([]);
+      this.setState({
+        authFlows: null,
+        errors: [
+          {
+            code: "login_refused",
+            message: $localize`That login expired or is no longer allowed. Log in again.`,
+          },
+        ],
+      });
+    }
+    return refused;
   }
 }

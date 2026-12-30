@@ -27,13 +27,23 @@ export class FinalizeLogin {
         if (this.authService.isAuthenticated()) {
           this.loginService.redirect();
         } else {
-          // Carry `next` to the login page, or the handoff it describes is
-          // lost before the user gets a chance to authenticate.
-          const next = this.route.snapshot.queryParamMap.get("next");
-          this.router.navigate(
-            ["/login"],
-            next ? { queryParams: { next } } : {},
-          );
+          const params = this.route.snapshot.queryParamMap;
+          // Back to the organization's own login page if they came from it
+          const org = params.get("org");
+          this.router.navigate(org ? ["/login", org] : ["/login"], {
+            queryParams: {
+              // Or the handoff it describes is lost before the user gets a
+              // chance to authenticate.
+              next: params.get("next"),
+              // Without an error or a second factor to ask for, the server is
+              // waiting for a different email address, which isn't supported.
+              socialLoginError:
+                params.get("error") ??
+                (this.loginService.requiresMfa() ? null : "signup_incomplete"),
+            },
+            // Or the back button would return here, and then forward again
+            replaceUrl: true,
+          });
         }
       }
     });

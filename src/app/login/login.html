@@ -7,6 +7,9 @@
   </gt-auth-brand>
   <main class="auth-page">
     <div class="auth-column">
+      @if (socialError()) {
+        <gt-form-error role="alert" [errors]="socialError()" />
+      }
       @if (requiresMFA()) {
         <img
           class="auth-logo"

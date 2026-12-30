@@ -147,10 +147,18 @@
           title="Client secret"
         >
           @if (issuerChanged()) {
-            <span slot="description" i18n
-              >Enter the secret again to change the issuer URL. Nobody can sign
-              in with this provider until it's approved again.</span
-            >
+            <span slot="description">
+              <ng-container i18n
+                >Enter the secret again to change the issuer URL.</ng-container
+              >
+              <!-- Older servers have no approval -->
+              @if (provider()?.isApproved !== undefined) {
+                <ng-container i18n
+                  >Nobody can sign in with this provider until it's approved
+                  again.</ng-container
+                >
+              }
+            </span>
           } @else if (isEdit()) {
             <span slot="description" i18n
               >Leave blank to keep the current secret.</span

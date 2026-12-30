@@ -36,8 +36,20 @@ import { TopAppBar } from "src/app/shared/top-app-bar/top-app-bar";
 import { SSO_ICON } from "./sso-icon";
 import { SsoService } from "./sso.service";
 
-/** As the server compares them. */
-const trimUrl = (url: string) => url.trim().replace(/\/+$/, "");
+/** Two URLs with the same result are the same issuer to the server. */
+export function normalizeIssuer(url: string) {
+  const trim = (value: string) =>
+    value
+      .trim()
+      .replace(/\/+$/, "")
+      .replace(/\/\.well-known\/openid-configuration$/, "")
+      .replace(/\/+$/, "");
+  try {
+    return trim(new URL(trim(url)).href);
+  } catch {
+    return trim(url);
+  }
+}
 
 type ProviderChoice = "google" | "openid_connect";
 
@@ -117,7 +129,8 @@ export class SsoProviderFormComponent {
     return (
       !!provider &&
       !this.isGoogle() &&
-      trimUrl(this.#serverUrl()) !== trimUrl(provider.serverUrl ?? "")
+      normalizeIssuer(this.#serverUrl()) !==
+        normalizeIssuer(provider.serverUrl ?? "")
     );
   });
 
@@ -173,16 +186,20 @@ export class SsoProviderFormComponent {
     this.planLimited.set(false);
     const provider = this.provider();
     if (provider?.id) {
-      const error = await this.#ssoService.update(provider.id, {
+      const result = await this.#ssoService.update(provider.id, {
         name: value.name,
         clientID: value.clientID,
         serverUrl,
         clientSecret: value.clientSecret || null,
       });
       this.saving.set(false);
-      if (error) {
-        this.error.set(error);
+      if ("error" in result) {
+        this.error.set(result.error);
       } else {
+        // The server may store the URL in another form
+        this.form.patchValue({
+          serverUrl: result.provider.serverUrl ?? "",
+        });
         this.form.controls.clientSecret.reset("");
       }
       return;

@@ -1,8 +1,8 @@
 import {
   Component,
-  OnInit,
   computed,
   inject,
+  signal,
   effect,
   ChangeDetectionStrategy,
 } from "@angular/core";
@@ -30,8 +30,8 @@ import { StatefulComponent } from "../shared/stateful-service/signal-state.compo
 import { LoginService, LoginState } from "./login.service";
 import { SettingsService } from "../api/settings.service";
 import { AuthSvgComponent } from "../shared/auth-svg/auth-svg.component";
-import { MatSnackBar } from "@angular/material/snack-bar";
 import { components } from "../api/api-schema";
+import { socialLoginErrorMessage } from "./social-login-error";
 import { apiResource } from "../shared/api/api-resource-factory";
 
 type SocialApp = components["schemas"]["SocialAppSchema"];
@@ -57,14 +57,13 @@ type SocialApp = components["schemas"]["SocialAppSchema"];
   changeDetection: ChangeDetectionStrategy.Eager,
   providers: [provideMarkdown()],
 })
-export class LoginComponent
-  extends StatefulComponent<LoginState, LoginService>
-  implements OnInit
-{
+export class LoginComponent extends StatefulComponent<
+  LoginState,
+  LoginService
+> {
   protected service: LoginService;
   private settings = inject(SettingsService);
   private activatedRoute = inject(ActivatedRoute);
-  private snackBar = inject(MatSnackBar);
 
   formErrors = this.service.formErrors;
   loading = this.service.loading;
@@ -79,11 +78,22 @@ export class LoginComponent
     ]),
   });
   instanceName = this.settings.instanceName;
-
   /** Set on an organization's own login page, /login/<org slug>. */
   orgSlug = toSignal(
     this.activatedRoute.paramMap.pipe(map((params) => params.get("org-slug"))),
   );
+  #socialErrorCode = toSignal(
+    this.activatedRoute.queryParamMap.pipe(
+      map((params) => params.get("socialLoginError")),
+    ),
+  );
+  #passwordTried = signal(false);
+  socialError = computed(() => {
+    const code = this.#socialErrorCode();
+    return code && !this.#passwordTried()
+      ? socialLoginErrorMessage(code, this.orgSlug() ? "organization" : "login")
+      : null;
+  });
   #orgLoginSettings = apiResource(this.orgSlug, (slug) => ({
     url: "/api/settings/{organization_slug}/",
     options: { params: { path: { organization_slug: slug } } },
@@ -110,16 +120,6 @@ export class LoginComponent
     this.service = service;
   }
 
-  ngOnInit() {
-    this.activatedRoute.queryParams.subscribe((params) => {
-      if (params["socialLoginError"]) {
-        this.snackBar.open(
-          $localize`Unknown problem using Social Authentication`,
-        );
-      }
-    });
-  }
-
   get email() {
     return this.form.get("email");
   }
@@ -129,11 +129,12 @@ export class LoginComponent
   }
 
   onSocialApp(socialApp: SocialApp) {
-    this.service.socialLogin(socialApp.provider);
+    this.service.socialLogin(socialApp.provider, this.orgSlug());
   }
 
   onSubmit() {
     if (this.form.valid) {
+      this.#passwordTried.set(true);
       this.service.login(this.form.value.email!, this.form.value.password!);
     }
   }

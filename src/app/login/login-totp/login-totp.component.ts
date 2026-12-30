@@ -6,7 +6,6 @@ import {
   ViewChild,
   AfterViewInit,
   inject,
-  Signal,
   effect,
 } from "@angular/core";
 import {
@@ -20,9 +19,8 @@ import { MatCheckboxModule } from "@angular/material/checkbox";
 import { MatButtonModule } from "@angular/material/button";
 import { MatInputModule } from "@angular/material/input";
 import { MatFormFieldModule } from "@angular/material/form-field";
-import { StatefulComponent } from "src/app/shared/stateful-service/signal-state.component";
 import { mapFormErrors } from "src/app/shared/forms/form.utils";
-import { LoginState, LoginService } from "../login.service";
+import { LoginService } from "../login.service";
 
 @Component({
   selector: "gt-login-totp",
@@ -38,14 +36,11 @@ import { LoginState, LoginService } from "../login.service";
     RouterLink,
   ],
 })
-export class LoginTotpComponent
-  extends StatefulComponent<LoginState, LoginService>
-  implements AfterViewInit
-{
+export class LoginTotpComponent implements AfterViewInit {
   private changeDetector = inject(ChangeDetectorRef);
-  private loginService: LoginService;
+  private loginService = inject(LoginService);
 
-  hasWebAuthn: Signal<boolean> | undefined;
+  hasWebAuthn = this.loginService.hasWebAuthn;
   @ViewChild("input") input!: ElementRef;
   form = new FormGroup({
     code: new FormControl("", [
@@ -57,12 +52,7 @@ export class LoginTotpComponent
   });
 
   constructor() {
-    const loginService = inject(LoginService);
-
-    effect(() => mapFormErrors(loginService.fieldErrors(), this.form));
-    super(loginService);
-    this.hasWebAuthn = loginService.hasWebAuthn;
-    this.loginService = loginService;
+    effect(() => mapFormErrors(this.loginService.fieldErrors(), this.form));
   }
 
   ngAfterViewInit() {

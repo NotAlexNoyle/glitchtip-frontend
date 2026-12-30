@@ -11,6 +11,8 @@ import { MatSelectModule } from "@angular/material/select";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
+import { ActivatedRoute } from "@angular/router";
+import { socialLoginErrorMessage } from "src/app/login/social-login-error";
 import { UserService } from "src/app/api/user/user.service";
 import { AuthenticationService } from "src/app/api/allauth/authentication.service";
 import { AuthSvgComponent } from "../../shared/auth-svg/auth-svg.component";
@@ -50,6 +52,7 @@ export class SocialAuthComponent
   private authenticationService = inject(AuthenticationService);
   private snackBar = inject(MatSnackBar);
   private dialog = inject(MatDialog);
+  private route = inject(ActivatedRoute);
 
   socialApps = this.service.socialApps;
   user = this.service.user;
@@ -72,6 +75,10 @@ export class SocialAuthComponent
 
   ngOnInit() {
     this.userService.getUserDetails();
+    const error = this.route.snapshot.queryParamMap.get("error");
+    if (error) {
+      this.snackBar.open(socialLoginErrorMessage(error, "connect"));
+    }
   }
 
   addAccount() {
@@ -82,7 +89,8 @@ export class SocialAuthComponent
     }
     this.authenticationService.providerRedirect(
       provider,
-      window.location.href,
+      // Without the query, which may hold the previous attempt's error
+      window.location.origin + window.location.pathname,
       "connect",
     );
   }

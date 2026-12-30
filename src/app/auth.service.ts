@@ -87,8 +87,9 @@ export class AuthService {
   }
 
   async webAuthnAuthenticate() {
-    const { data } =
+    const request =
       await this.authenticationService.getWebAuthnCredentialRequest();
+    const { data } = request;
     if (data) {
       const parseResult = await get(
         parseRequestOptionsFromJSON(data.data.request_options),
@@ -100,7 +101,7 @@ export class AuthService {
       }
       return webAuthnResult;
     }
-    return;
+    return request;
   }
 
   async signup(email: string, password: string) {

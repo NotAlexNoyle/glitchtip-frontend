@@ -51,7 +51,7 @@ export class RegisterService extends StatefulService<RegisterState> {
     return data;
   }
 
-  socialRegister(provider: string, callbackUrl = "/") {
+  socialRegister(provider: string, callbackUrl = "/login/finalize") {
     this.setState({ loading: true, errors: [] });
     this.authService.providerRedirect(provider, callbackUrl, "login");
   }

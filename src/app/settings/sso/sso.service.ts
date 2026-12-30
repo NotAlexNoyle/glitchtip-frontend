@@ -55,7 +55,10 @@ export class SsoService {
     };
   }
 
-  async update(id: number, payload: SsoProviderUpdateIn) {
+  async update(
+    id: number,
+    payload: SsoProviderUpdateIn,
+  ): Promise<{ provider: SsoProvider } | { error: string }> {
     const { data, error, response } = await client.PUT(
       "/api/0/organizations/{organization_id_or_slug}/social-apps/{social_app_id}/",
       {
@@ -64,10 +67,14 @@ export class SsoService {
       },
     );
     if (data) {
+      // The form compares its server URL with this one until the reload is done
+      this.#resource.update((providers) =>
+        providers?.map((provider) => (provider.id === id ? data : provider)),
+      );
       this.#resource.reload();
-      return null;
+      return { provider: data };
     }
-    return apiErrorMessage(error, response, this.#fallback());
+    return { error: apiErrorMessage(error, response, this.#fallback()) };
   }
 
   async delete(id: number) {
