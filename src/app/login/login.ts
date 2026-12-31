@@ -79,6 +79,10 @@ export class LoginComponent
     ]),
   });
   instanceName = this.settings.instanceName;
+  /** Until a hosted plan includes SSO, no organization there has a login page. */
+  offerOrganizationSso = computed(
+    () => this.settings.billingEnabled() !== true,
+  );
 
   /** Set on an organization's own login page, /login/<org slug>. */
   orgSlug = toSignal(

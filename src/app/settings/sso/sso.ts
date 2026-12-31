@@ -44,6 +44,7 @@ export class SsoComponent {
   orgSlug = input.required<string>({ alias: "org-slug" });
   icon = SSO_ICON;
   canWriteOrg = this.#orgService.canWriteOrg;
+  ssoAvailable = this.#orgService.ssoAvailable;
   providers = this.#ssoService.providers;
   loaded = this.#ssoService.loaded;
   loadError = this.#ssoService.loadError;

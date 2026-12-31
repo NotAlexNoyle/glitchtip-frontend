@@ -71,6 +71,7 @@ export class SsoProviderFormComponent {
 
   icon = SSO_ICON;
   canWriteOrg = this.#orgService.canWriteOrg;
+  ssoAvailable = this.#orgService.ssoAvailable;
   isEdit = computed(() => !!this.providerId());
   loaded = this.#ssoService.loaded;
   provider = computed(() =>

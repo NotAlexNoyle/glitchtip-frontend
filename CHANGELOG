@@ -1,5 +1,6 @@
 # Unreleased
 
+- Fix: Stop offering organization single sign-on when the plan doesn't include it. Managers could fill in the whole provider form only to be refused when saving. Self-hosted servers are unchanged.
 - Feat: Keep lists on screen while they reload. Issues, logs, releases, release files, performance transactions, uptime monitors and checks, and user reports now dim the previous rows under a single top progress bar on a filter, sort, or page change, instead of blanking out or swapping in a centered spinner.
 - Feat: Give every no-data view a consistent empty state with an icon, a short explanation, and an action where one helps — uptime monitors, releases, performance, project alerts, logs, API tokens, and social logins. Empty-state titles render as real headings, so screen-reader users can navigate to them.
 - Feat: Distinguish "no logs yet" from "no matching logs" — a first run points at SDK setup, while a search or filter that returns nothing suggests adjusting the filters.

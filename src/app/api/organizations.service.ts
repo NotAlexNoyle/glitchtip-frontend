@@ -79,6 +79,8 @@ export class OrganizationsService {
   );
   #hasScope = (...required: Scope[]) =>
     computed(() => required.some((scope) => this.access().has(scope)));
+  /** Whether the plan lets the org add SSO providers. Undefined until it loads. */
+  ssoAvailable = computed(() => this.activeOrganization()?.ssoAvailable);
   canWriteProject = this.#hasScope("project:write", "project:admin");
   canAdminProject = this.#hasScope("project:admin");
   canWriteTeam = this.#hasScope("team:write", "team:admin");

@@ -133,15 +133,17 @@
             }
           }
         </gt-panel>
-        <p class="auth-aside gt-prose">
-          @if (orgSlug()) {
+        @if (orgSlug()) {
+          <p class="auth-aside gt-prose">
             <a routerLink="/login" i18n>Use the main login page</a>
-          } @else {
+          </p>
+        } @else if (offerOrganizationSso()) {
+          <p class="auth-aside gt-prose">
             <a routerLink="/sso-login" i18n
               >Log in with your organization's single sign-on</a
             >
-          }
-        </p>
+          </p>
+        }
         @if (enableUserRegistration() || enableSocialAppsUserRegistration()) {
           <p class="auth-aside gt-prose">
             <ng-container i18n>New to GlitchTip?</ng-container>

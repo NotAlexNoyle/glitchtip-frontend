@@ -14,6 +14,16 @@
         message="Only organization managers and owners can manage single sign-on."
       />
     </gt-panel>
+  } @else if (!isEdit() && ssoAvailable() === false) {
+    <gt-panel>
+      <gt-empty-state
+        [icon]="icon"
+        i18n-title
+        title="Not included in your plan"
+        i18n-message
+        message="Contact support if your organization needs single sign-on."
+      />
+    </gt-panel>
   } @else if (notFound()) {
     <gt-panel>
       <gt-empty-state

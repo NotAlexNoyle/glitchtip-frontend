@@ -41,6 +41,7 @@ interface NavItem {
   route: string[];
   requiresFeature?: string;
   exactRoute?: boolean;
+  requiresSso?: boolean;
 }
 
 const COLLAPSED_KEY = "glitchtip-sidenav-collapsed";
@@ -144,6 +145,7 @@ export class MainNavComponent {
       name: $localize`Single sign-on`,
       icon: SSO_ICON,
       route: ["org_slug", "settings", "sso"],
+      requiresSso: true,
     },
   ];
 
@@ -179,7 +181,11 @@ export class MainNavComponent {
     );
   });
 
-  visibleOrgMenuItems = this.orgMenuItems;
+  visibleOrgMenuItems = computed(() =>
+    this.orgMenuItems.filter(
+      (item) => !item.requiresSso || this.organizationsService.ssoAvailable(),
+    ),
+  );
 
   // Remembered per browser; the mobile drawer always opens full width.
   isCollapsed = signal(

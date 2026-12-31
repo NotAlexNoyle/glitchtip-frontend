@@ -3,7 +3,7 @@
     <h1 class="gt-bar-title" i18n>Single sign-on</h1>
   </ng-container>
   <ng-container slot="right">
-    @if (canWriteOrg()) {
+    @if (canWriteOrg() && ssoAvailable()) {
       <a mat-flat-button color="primary" routerLink="new" id="new-provider" i18n
         >New provider</a
       >
@@ -65,6 +65,16 @@
           [labelledBy]="loginPageSection.titleId"
         />
       </gt-settings-section>
+    } @else if (ssoAvailable() === false) {
+      <gt-panel>
+        <gt-empty-state
+          [icon]="icon"
+          i18n-title
+          title="Not included in your plan"
+          i18n-message
+          message="Contact support if your organization needs single sign-on."
+        />
+      </gt-panel>
     } @else {
       <gt-panel>
         <gt-empty-state
