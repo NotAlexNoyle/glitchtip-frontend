@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  pointer-events: none;
+}
+
+svg {
+  display: block;
+  overflow: visible;
+}
+
+path {
+  fill: none;
+  stroke-width: var(--mkt-band, 24px);
+  stroke-linejoin: round;
+  mix-blend-mode: multiply;
+  stroke-dasharray: 1;
+  animation: band-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+}
+
+// Inside a scroll reveal, wait until the section is shown.
+:host-context(.is-reveal:not(.is-visible)) path {
+  animation-play-state: paused;
+}
+
+@keyframes band-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  path {
+    animation: none;
+  }
+}

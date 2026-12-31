@@ -114,12 +114,11 @@ interface ResolvedSwatch {
         <strong>The marketing site is intentionally light-only.</strong> Unlike
         the product app (fully dark-ready), marketing pins
         <code>color-scheme: light</code> in
-        <code>projects/marketing/src/styles.scss</code>. The grid-textured
-        banners and hero block art are tuned for a single light canvas. This is
-        a deliberate product-vs-marketing difference; don't add per-page dark
-        overrides. (This preview's dark toggle flips the shared Material tokens
-        so you can inspect them, but the shipped marketing site never renders
-        dark.)
+        <code>projects/marketing/src/styles.scss</code>. The home bands and
+        margin dots are tuned for a single light canvas. This is a deliberate
+        product-vs-marketing difference; don't add per-page dark overrides.
+        (This preview's dark toggle flips the shared Material tokens so you can
+        inspect them, but the shipped marketing site never renders dark.)
       </p>
     </div>
   `,

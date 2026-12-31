@@ -299,6 +299,11 @@
                 "glob": "**/*.png",
                 "input": "./node_modules/@egoistdeveloper/operating-system-logos/src/48x48/",
                 "output": "./static/assets/images/os-logos"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/marketing/public/assets/home/product",
+                "output": "assets/home/product"
               }
             ],
             "styles": [
